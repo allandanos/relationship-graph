@@ -89,7 +89,6 @@ export default function Graph3D({
       const isRoot = node.__isRoot as boolean;
       const connectionCount = (node.__connectionCount as number) ?? 0;
       const nodeId = node.id;
-      const avatarUrl = node.avatar as string | undefined;
 
       const isSelected = nodeId === selectedNodeId;
       const isNeighbor = highlightedNeighbors.has(nodeId);
@@ -99,22 +98,11 @@ export default function Graph3D({
       const color = getNodeColor(degree, isRoot, theme);
       const geometry = new THREE.SphereGeometry(size * 0.5, 20, 20);
 
-      let material: THREE.Material;
-
-      if (avatarUrl) {
-        const texture = loadTexture(avatarUrl);
-        material = new THREE.MeshBasicMaterial({
-          map: texture,
-          transparent: true,
-          opacity: isSelected || isNeighbor ? 1 : 0.9,
-        });
-      } else {
-        material = new THREE.MeshLambertMaterial({
-          color: new THREE.Color(color),
-          transparent: true,
-          opacity: isSelected || isNeighbor ? 1 : 0.85,
-        });
-      }
+      const material = new THREE.MeshLambertMaterial({
+        color: new THREE.Color(color),
+        transparent: true,
+        opacity: isSelected || isNeighbor ? 1 : 0.85,
+      });
 
       const mesh = new THREE.Mesh(geometry, material);
 
