@@ -23,6 +23,8 @@ interface Graph3DProps {
   theme: ThemeMode;
   selectedNodeId: string | null;
   highlightedNeighbors: Set<string>;
+  pathEdgeKeys: Set<string>;
+  neighborEdgeKeys: Set<string>;
   searchResults: Array<{ id: string }>;
   onNodeClick: (node: CustomerNode) => void;
   onBackgroundClick: () => void;
@@ -33,23 +35,11 @@ interface NodeObject3D {
   x?: number;
   y?: number;
   z?: number;
-  avatar?: string;
   [key: string]: unknown;
 }
 
-const textureLoader = new THREE.TextureLoader();
-textureLoader.setCrossOrigin("anonymous");
-
-const textureCache = new Map<string, THREE.Texture>();
-
-function loadTexture(url: string): THREE.Texture {
-  if (textureCache.has(url)) {
-    return textureCache.get(url)!;
-  }
-  const texture = textureLoader.load(url);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  textureCache.set(url, texture);
-  return texture;
+function edgePair(a: string, b: string): string {
+  return a < b ? `${a}::${b}` : `${b}::${a}`;
 }
 
 export default function Graph3D({
@@ -60,6 +50,8 @@ export default function Graph3D({
   theme,
   selectedNodeId,
   highlightedNeighbors,
+  pathEdgeKeys,
+  neighborEdgeKeys,
   searchResults,
   onNodeClick,
 }: Graph3DProps) {
@@ -163,14 +155,38 @@ export default function Graph3D({
       graphData={graphData}
       backgroundColor={getBackgroundColor(theme)}
       nodeThreeObject={nodeThreeObject}
-      linkWidth={(link) =>
-        ((link.strength as number) ?? 0.5) * 1.5
-      }
-      linkColor={() =>
-        theme === "dark"
+      linkWidth={(link) => {
+        const srcId =
+          typeof (link.source as NodeObject3D).id === "string"
+            ? (link.source as NodeObject3D).id
+            : String(link.source);
+        const tgtId =
+          typeof (link.target as NodeObject3D).id === "string"
+            ? (link.target as NodeObject3D).id
+            : String(link.target);
+        const pair = edgePair(srcId, tgtId);
+        if (pathEdgeKeys.has(pair)) return 2.5;
+        if (neighborEdgeKeys.has(pair)) return 2;
+        return ((link.strength as number) ?? 0.5) * 1.2;
+      }}
+      linkColor={(link) => {
+        const srcId =
+          typeof (link.source as NodeObject3D).id === "string"
+            ? (link.source as NodeObject3D).id
+            : String(link.source);
+        const tgtId =
+          typeof (link.target as NodeObject3D).id === "string"
+            ? (link.target as NodeObject3D).id
+            : String(link.target);
+        const pair = edgePair(srcId, tgtId);
+        if (pathEdgeKeys.has(pair))
+          return theme === "dark" ? "#fbbf24" : "#d97706";
+        if (neighborEdgeKeys.has(pair))
+          return theme === "dark" ? "#60a5fa" : "#3b82f6";
+        return theme === "dark"
           ? "rgba(148,163,184,0.15)"
-          : "rgba(100,116,139,0.12)"
-      }
+          : "rgba(100,116,139,0.12)";
+      }}
       linkOpacity={0.4}
       linkDirectionalParticles={0}
       onNodeClick={(node) => {

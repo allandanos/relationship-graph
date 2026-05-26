@@ -8,7 +8,11 @@ import { useDegreeFilter } from "@/hooks/useDegreeFilter";
 import { useGraphSearch } from "@/hooks/useGraphSearch";
 import { useNodeSelection } from "@/hooks/useNodeSelection";
 import { useTheme } from "@/hooks/useTheme";
-import { getNeighbors } from "@/lib/degree-traversal";
+import {
+  getNeighbors,
+  shortestPathEdgeKeys,
+  getNeighborEdgeKeys,
+} from "@/lib/degree-traversal";
 import GraphControls from "./GraphControls";
 import NodeDetail from "./NodeDetail";
 
@@ -46,8 +50,11 @@ export default function RelationshipGraph({
   const {
     selectedNode,
     highlightedNeighbors,
+    pathEdgeKeys,
+    neighborEdgeKeys,
     selectNode,
     setNeighbors,
+    setEdges,
     clearSelection,
   } = useNodeSelection();
   const { query, results, search, clear } = useGraphSearch(graph);
@@ -87,11 +94,19 @@ export default function RelationshipGraph({
   const handleNodeClick = useCallback(
     (node: CustomerNode) => {
       selectNode(node);
-      if (graph) {
-        setNeighbors(getNeighbors(graph, node.id));
+      if (graph && payload) {
+        const neighbors = getNeighbors(graph, node.id);
+        setNeighbors(neighbors);
+        const pathKeys = shortestPathEdgeKeys(
+          graph,
+          payload.rootCustomer,
+          node.id
+        );
+        const neighborKeys = getNeighborEdgeKeys(graph, node.id);
+        setEdges(pathKeys, neighborKeys);
       }
     },
-    [graph, selectNode, setNeighbors]
+    [graph, payload, selectNode, setNeighbors, setEdges]
   );
 
   const handleBackgroundClick = useCallback(() => {
@@ -113,9 +128,18 @@ export default function RelationshipGraph({
       };
       selectNode(node);
       setNeighbors(getNeighbors(graph, nodeId));
+      if (payload) {
+        const pathKeys = shortestPathEdgeKeys(
+          graph,
+          payload.rootCustomer,
+          nodeId
+        );
+        const neighborKeys = getNeighborEdgeKeys(graph, nodeId);
+        setEdges(pathKeys, neighborKeys);
+      }
       clear();
     },
-    [graph, selectNode, setNeighbors, clear]
+    [graph, payload, selectNode, setNeighbors, setEdges, clear]
   );
 
   if (loading) {
@@ -196,6 +220,8 @@ export default function RelationshipGraph({
           theme={theme}
           selectedNodeId={selectedNode?.id ?? null}
           highlightedNeighbors={highlightedNeighbors}
+          pathEdgeKeys={pathEdgeKeys}
+          neighborEdgeKeys={neighborEdgeKeys}
           searchResults={results}
           onNodeClick={handleNodeClick}
           onBackgroundClick={handleBackgroundClick}
@@ -209,6 +235,8 @@ export default function RelationshipGraph({
           theme={theme}
           selectedNodeId={selectedNode?.id ?? null}
           highlightedNeighbors={highlightedNeighbors}
+          pathEdgeKeys={pathEdgeKeys}
+          neighborEdgeKeys={neighborEdgeKeys}
           searchResults={results}
           onNodeClick={handleNodeClick}
           onBackgroundClick={handleBackgroundClick}

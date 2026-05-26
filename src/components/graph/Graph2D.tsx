@@ -23,6 +23,8 @@ interface Graph2DProps {
   theme: ThemeMode;
   selectedNodeId: string | null;
   highlightedNeighbors: Set<string>;
+  pathEdgeKeys: Set<string>;
+  neighborEdgeKeys: Set<string>;
   searchResults: Array<{ id: string }>;
   onNodeClick: (node: CustomerNode) => void;
   onBackgroundClick: () => void;
@@ -36,6 +38,12 @@ interface NodeObject {
   [key: string]: unknown;
 }
 
+interface LinkObject {
+  source: NodeObject;
+  target: NodeObject;
+  [key: string]: unknown;
+}
+
 export default function Graph2D({
   nodes,
   links,
@@ -44,25 +52,43 @@ export default function Graph2D({
   theme,
   selectedNodeId,
   highlightedNeighbors,
+  pathEdgeKeys,
+  neighborEdgeKeys,
   searchResults,
   onNodeClick,
   onBackgroundClick,
 }: Graph2DProps) {
   const avatarCache = useRef<Map<string, HTMLImageElement>>(new Map());
 
+  const pathEdgePairs = useMemo(() => pathEdgeKeys, [pathEdgeKeys]);
+  const neighborEdgePairs = useMemo(() => neighborEdgeKeys, [neighborEdgeKeys]);
+
+  function edgePair(a: string, b: string): string {
+    return a < b ? `${a}::${b}` : `${b}::${a}`;
+  }
+
   const graphData = useMemo(
     () => ({
       nodes: nodes.map((n) => ({
-        ...n,
+        id: n.id,
+        name: n.name,
+        email: n.email,
+        avatar: n.avatar,
+        type: n.type,
+        tags: n.tags,
+        metadata: n.metadata,
         __degree: degrees?.get(n.id) ?? -1,
         __isRoot: n.id === rootId,
         __connectionCount: links.filter(
-          (l) =>
-            (typeof l.source === "string" ? l.source : (l.source as NodeObject).id) === n.id ||
-            (typeof l.target === "string" ? l.target : (l.target as NodeObject).id) === n.id
+          (l) => l.source === n.id || l.target === n.id
         ).length,
       })),
-      links: links.map((l) => ({ ...l })),
+      links: links.map((l) => ({
+        source: l.source,
+        target: l.target,
+        type: l.type,
+        strength: l.strength,
+      })),
     }),
     [nodes, links, degrees, rootId]
   );
@@ -161,9 +187,57 @@ export default function Graph2D({
     [theme, selectedNodeId, highlightedNeighbors, searchIds, getAvatar]
   );
 
+  const paintLink = useCallback(
+    (link: LinkObject, ctx: CanvasRenderingContext2D) => {
+      const srcObj = link.source as NodeObject;
+      const tgtObj = link.target as NodeObject;
+      const srcId = srcObj.id;
+      const tgtId = tgtObj.id;
+      const pairKey = edgePair(srcId, tgtId);
+
+      const isPath = pathEdgePairs.has(pairKey);
+      const isNeighborEdge = neighborEdgePairs.has(pairKey);
+
+      const sx = (link.source as NodeObject).x ?? 0;
+      const sy = (link.source as NodeObject).y ?? 0;
+      const tx = (link.target as NodeObject).x ?? 0;
+      const ty = (link.target as NodeObject).y ?? 0;
+
+      if (isPath) {
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(tx, ty);
+        ctx.strokeStyle = theme === "dark" ? "#fbbf24" : "#d97706";
+        ctx.lineWidth = 2.5;
+        ctx.globalAlpha = 0.9;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      } else if (isNeighborEdge) {
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(tx, ty);
+        ctx.strokeStyle = theme === "dark" ? "#60a5fa" : "#3b82f6";
+        ctx.lineWidth = 1.8;
+        ctx.globalAlpha = 0.7;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(tx, ty);
+        ctx.strokeStyle = theme === "dark"
+          ? "rgba(148, 163, 184, 0.15)"
+          : "rgba(100, 116, 139, 0.12)";
+        ctx.lineWidth = getLinkWidth((link.strength as number) ?? 0.5);
+        ctx.stroke();
+      }
+    },
+    [theme, pathEdgePairs, neighborEdgePairs]
+  );
+
   return (
     <ForceGraph2D
-      graphData={graphData}
+      graphData={graphData as never}
       backgroundColor={getBackgroundColor(theme)}
       nodeCanvasObject={paintNode}
       nodePointerAreaPaint={(node: NodeObject, color: string, ctx: CanvasRenderingContext2D) => {
@@ -176,14 +250,9 @@ export default function Graph2D({
         ctx.fillStyle = color;
         ctx.fill();
       }}
-      linkWidth={(link) =>
-        getLinkWidth((link.strength as number) ?? 0.5)
-      }
-      linkColor={() =>
-        theme === "dark"
-          ? "rgba(148, 163, 184, 0.25)"
-          : "rgba(100, 116, 139, 0.2)"
-      }
+      linkCanvasObject={paintLink}
+      linkWidth={getLinkWidth(0.5)}
+      linkColor={() => "transparent"}
       linkDirectionalParticles={0}
       onNodeClick={(node) => {
         const n = node as unknown as CustomerNode & { id: string };

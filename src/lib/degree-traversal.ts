@@ -109,6 +109,56 @@ export function filterToDegree(
   return { nodes, links };
 }
 
+function edgePair(a: string, b: string): string {
+  return a < b ? `${a}::${b}` : `${b}::${a}`;
+}
+
+export function shortestPathEdgeKeys(
+  graph: Graph,
+  fromId: string,
+  toId: string
+): Set<string> {
+  if (fromId === toId) return new Set();
+
+  const visited = new Set<string>([fromId]);
+  const parent = new Map<string, string>([]);
+  const queue: string[] = [fromId];
+
+  while (queue.length > 0) {
+    const current = queue.shift()!;
+    if (current === toId) break;
+
+    graph.forEachNeighbor(current, (neighbor) => {
+      if (!visited.has(neighbor)) {
+        visited.add(neighbor);
+        parent.set(neighbor, current);
+        queue.push(neighbor);
+      }
+    });
+  }
+
+  const pairs = new Set<string>();
+  let node: string | undefined = toId;
+  while (node && parent.has(node)) {
+    const prev: string = parent.get(node)!;
+    pairs.add(edgePair(prev, node));
+    node = prev;
+  }
+
+  return pairs;
+}
+
+export function getNeighborEdgeKeys(
+  graph: Graph,
+  nodeId: string
+): Set<string> {
+  const pairs = new Set<string>();
+  graph.forEachEdge(nodeId, (_edge, _attrs, source, target) => {
+    pairs.add(edgePair(source, target));
+  });
+  return pairs;
+}
+
 export function getNeighbors(graph: Graph, nodeId: string): string[] {
   const neighbors: string[] = [];
   graph.forEachNeighbor(nodeId, (neighbor) => {
