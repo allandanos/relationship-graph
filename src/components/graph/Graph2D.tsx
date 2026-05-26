@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import ForceGraph2D from "react-force-graph-2d";
 import type { CustomerNode, ThemeMode, RelationshipType } from "@/types/graph";
 import {
@@ -48,19 +48,22 @@ export default function Graph2D({
   onNodeClick,
   onBackgroundClick,
 }: Graph2DProps) {
-  const graphData = {
-    nodes: nodes.map((n) => ({
-      ...n,
-      __degree: degrees?.get(n.id) ?? -1,
-      __isRoot: n.id === rootId,
-      __connectionCount: links.filter(
-        (l) =>
-          (typeof l.source === "string" ? l.source : (l.source as NodeObject).id) === n.id ||
-          (typeof l.target === "string" ? l.target : (l.target as NodeObject).id) === n.id
-      ).length,
-    })),
-    links: links.map((l) => ({ ...l })),
-  };
+  const graphData = useMemo(
+    () => ({
+      nodes: nodes.map((n) => ({
+        ...n,
+        __degree: degrees?.get(n.id) ?? -1,
+        __isRoot: n.id === rootId,
+        __connectionCount: links.filter(
+          (l) =>
+            (typeof l.source === "string" ? l.source : (l.source as NodeObject).id) === n.id ||
+            (typeof l.target === "string" ? l.target : (l.target as NodeObject).id) === n.id
+        ).length,
+      })),
+      links: links.map((l) => ({ ...l })),
+    }),
+    [nodes, links, degrees, rootId]
+  );
 
   type LinkObject = { source: NodeObject; target: NodeObject; [key: string]: unknown };
 

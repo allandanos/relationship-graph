@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import ForceGraph3D from "react-force-graph-3d";
 import * as THREE from "three";
 import type { CustomerNode, ThemeMode, RelationshipType } from "@/types/graph";
@@ -48,20 +48,23 @@ export default function Graph3D({
   searchResults,
   onNodeClick,
 }: Graph3DProps) {
-  const graphData = {
-    nodes: nodes.map((n) => ({
-      ...n,
-      __degree: degrees?.get(n.id) ?? -1,
-      __isRoot: n.id === rootId,
-      __connectionCount: links.filter(
-        (l) =>
-          (typeof l.source === "string" ? l.source : String(l.source)) ===
-            n.id ||
-          (typeof l.target === "string" ? l.target : String(l.target)) === n.id
-      ).length,
-    })),
-    links: links.map((l) => ({ ...l })),
-  };
+  const graphData = useMemo(
+    () => ({
+      nodes: nodes.map((n) => ({
+        ...n,
+        __degree: degrees?.get(n.id) ?? -1,
+        __isRoot: n.id === rootId,
+        __connectionCount: links.filter(
+          (l) =>
+            (typeof l.source === "string" ? l.source : String(l.source)) ===
+              n.id ||
+            (typeof l.target === "string" ? l.target : String(l.target)) === n.id
+        ).length,
+      })),
+      links: links.map((l) => ({ ...l })),
+    }),
+    [nodes, links, degrees, rootId]
+  );
 
   const searchIds = new Set(searchResults.map((r) => r.id));
 
