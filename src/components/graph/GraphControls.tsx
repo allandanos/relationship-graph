@@ -23,6 +23,8 @@ interface GraphControlsProps {
   onThemeToggle: () => void;
   maxDegree: number;
   onDegreeChange: (degree: number) => void;
+  showLabels: boolean;
+  onShowLabelsChange: (show: boolean) => void;
   activeTypes: Set<RelationshipType>;
   onActiveTypesChange: (types: Set<RelationshipType>) => void;
   totalNodes: number;
@@ -42,6 +44,8 @@ export default function GraphControls({
   onThemeToggle,
   maxDegree,
   onDegreeChange,
+  showLabels,
+  onShowLabelsChange,
   activeTypes,
   onActiveTypesChange,
   totalNodes,
@@ -130,6 +134,38 @@ export default function GraphControls({
           title={`Switch to ${isDark ? "light" : "dark"} mode`}
         >
           {isDark ? "☀" : "☽"}
+        </button>
+
+        <button
+          onClick={() => onShowLabelsChange(!showLabels)}
+          title={showLabels ? "Hide labels" : "Show labels"}
+          style={{
+            width: 36,
+            height: 36,
+            borderRadius: 8,
+            border: `1px solid ${
+              showLabels
+                ? isDark ? "rgba(96,165,250,0.4)" : "rgba(59,130,246,0.3)"
+                : isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"
+            }`,
+            background: showLabels
+              ? isDark ? "rgba(96,165,250,0.15)" : "rgba(59,130,246,0.1)"
+              : isDark
+                ? "rgba(30,41,59,0.9)"
+                : "rgba(255,255,255,0.9)",
+            color: showLabels
+              ? isDark ? "#60a5fa" : "#3b82f6"
+              : isDark ? "#94a3b8" : "#64748b",
+            cursor: "pointer",
+            fontSize: 15,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontWeight: 700,
+            fontFamily: "Inter, system-ui, sans-serif",
+          }}
+        >
+          Aa
         </button>
       </div>
 

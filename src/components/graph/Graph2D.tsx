@@ -10,6 +10,15 @@ import {
   getBackgroundColor,
 } from "@/lib/graph-styles";
 
+let lastMouseX = 0;
+let lastMouseY = 0;
+if (typeof window !== "undefined") {
+  window.addEventListener("mousemove", (e) => {
+    lastMouseX = e.clientX;
+    lastMouseY = e.clientY;
+  });
+}
+
 interface Graph2DProps {
   nodes: CustomerNode[];
   links: Array<{
@@ -21,12 +30,14 @@ interface Graph2DProps {
   rootId: string;
   degrees: Map<string, number> | null;
   theme: ThemeMode;
+  showLabels: boolean;
   selectedNodeId: string | null;
   highlightedNeighbors: Set<string>;
   pathEdgeKeys: Set<string>;
   neighborEdgeKeys: Set<string>;
   searchResults: Array<{ id: string }>;
   onNodeClick: (node: CustomerNode) => void;
+  onNodeHover: (node: CustomerNode | null, x: number, y: number) => void;
   onBackgroundClick: () => void;
 }
 
@@ -50,12 +61,14 @@ export default function Graph2D({
   rootId,
   degrees,
   theme,
+  showLabels,
   selectedNodeId,
   highlightedNeighbors,
   pathEdgeKeys,
   neighborEdgeKeys,
   searchResults,
   onNodeClick,
+  onNodeHover,
   onBackgroundClick,
 }: Graph2DProps) {
   const avatarCache = useRef<Map<string, HTMLImageElement>>(new Map());
@@ -174,7 +187,7 @@ export default function Graph2D({
         ctx.setLineDash([]);
       }
 
-      if (globalScale > 1.2) {
+      if (showLabels) {
         const label = (node.name as string) ?? node.id;
         const fontSize = Math.max(8, 11 / globalScale);
         ctx.font = `${fontSize}px Inter, system-ui, sans-serif`;
@@ -184,7 +197,7 @@ export default function Graph2D({
         ctx.fillText(label, x, y + size + 2);
       }
     },
-    [theme, selectedNodeId, highlightedNeighbors, searchIds, getAvatar]
+    [theme, showLabels, selectedNodeId, highlightedNeighbors, searchIds, getAvatar]
   );
 
   const paintLink = useCallback(
@@ -238,6 +251,7 @@ export default function Graph2D({
   return (
     <ForceGraph2D
       graphData={graphData as never}
+      nodeLabel=""
       backgroundColor={getBackgroundColor(theme)}
       nodeCanvasObject={paintNode}
       nodePointerAreaPaint={(node: NodeObject, color: string, ctx: CanvasRenderingContext2D) => {
@@ -265,6 +279,26 @@ export default function Graph2D({
           tags: n.tags,
           metadata: n.metadata,
         });
+      }}
+      onNodeHover={(node) => {
+        if (!node) {
+          onNodeHover(null, 0, 0);
+          return;
+        }
+        const n = node as unknown as CustomerNode & { id: string };
+        onNodeHover(
+          {
+            id: n.id,
+            name: (n.name as string) ?? n.id,
+            email: n.email,
+            avatar: n.avatar,
+            type: n.type ?? "individual",
+            tags: n.tags,
+            metadata: n.metadata,
+          },
+          lastMouseX,
+          lastMouseY
+        );
       }}
       onBackgroundClick={onBackgroundClick}
       cooldownTicks={200}

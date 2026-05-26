@@ -1,8 +1,13 @@
 "use client";
 
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo, useRef } from "react";
 import dynamic from "next/dynamic";
-import type { ViewMode, CustomerNode, RelationshipType } from "@/types/graph";
+import type {
+  ViewMode,
+  CustomerNode,
+  RelationshipType,
+  ThemeMode,
+} from "@/types/graph";
 import { useGraphData } from "@/hooks/useGraphData";
 import { useDegreeFilter } from "@/hooks/useDegreeFilter";
 import { useGraphSearch } from "@/hooks/useGraphSearch";
@@ -13,6 +18,7 @@ import {
   shortestPathEdgeKeys,
   getNeighborEdgeKeys,
 } from "@/lib/degree-traversal";
+import { getRelationshipColor } from "@/lib/graph-styles";
 import GraphControls from "./GraphControls";
 import NodeDetail from "./NodeDetail";
 
@@ -36,6 +42,11 @@ interface RelationshipGraphProps {
   dataUrl?: string;
 }
 
+interface HoveredInfo {
+  node: CustomerNode;
+  relationships: Array<{ type: RelationshipType; neighborName: string }>;
+}
+
 export default function RelationshipGraph({
   dataUrl = "/sample-data.json",
 }: RelationshipGraphProps) {
@@ -44,6 +55,7 @@ export default function RelationshipGraph({
   const { theme, toggleTheme } = useTheme();
   const [viewMode, setViewMode] = useState<ViewMode>("2d");
   const [maxDegree, setMaxDegree] = useState(3);
+  const [showLabels, setShowLabels] = useState(false);
   const [activeTypes, setActiveTypes] = useState<Set<RelationshipType>>(
     () => new Set(ALL_TYPES)
   );
@@ -58,6 +70,10 @@ export default function RelationshipGraph({
     clearSelection,
   } = useNodeSelection();
   const { query, results, search, clear } = useGraphSearch(graph);
+
+  const [hoveredInfo, setHoveredInfo] = useState<HoveredInfo | null>(null);
+  const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
+  const tooltipRef = useRef<HTMLDivElement>(null);
 
   const { nodes: degreeNodes, links: degreeLinks } = useDegreeFilter(
     graph,
@@ -142,6 +158,33 @@ export default function RelationshipGraph({
     [graph, payload, selectNode, setNeighbors, setEdges, clear]
   );
 
+  const handleNodeHover = useCallback(
+    (node: CustomerNode | null, x: number, y: number) => {
+      if (!node || !graph) {
+        setHoveredInfo(null);
+        return;
+      }
+
+      const relationships: Array<{
+        type: RelationshipType;
+        neighborName: string;
+      }> = [];
+      graph.forEachEdge(node.id, (_edge, attrs, _source, target) => {
+        const targetAttrs = graph.getNodeAttributes(target);
+        relationships.push({
+          type: (attrs.type as RelationshipType) ?? "friend",
+          neighborName: targetAttrs.name ?? target,
+        });
+      });
+
+      setHoveredInfo({ node, relationships });
+      setTooltipPos({ x, y });
+    },
+    [graph]
+  );
+
+  const isDark = theme === "dark";
+
   if (loading) {
     return (
       <div
@@ -151,8 +194,8 @@ export default function RelationshipGraph({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: theme === "dark" ? "#0f172a" : "#faf9f6",
-          color: theme === "dark" ? "#e2e8f0" : "#1e293b",
+          background: isDark ? "#0f172a" : "#faf9f6",
+          color: isDark ? "#e2e8f0" : "#1e293b",
           fontFamily: "Inter, system-ui, sans-serif",
         }}
       >
@@ -161,8 +204,8 @@ export default function RelationshipGraph({
             style={{
               width: 32,
               height: 32,
-              border: `3px solid ${theme === "dark" ? "#334155" : "#e2e8f0"}`,
-              borderTopColor: theme === "dark" ? "#60a5fa" : "#3b82f6",
+              border: `3px solid ${isDark ? "#334155" : "#e2e8f0"}`,
+              borderTopColor: isDark ? "#60a5fa" : "#3b82f6",
               borderRadius: "50%",
               animation: "spin 0.8s linear infinite",
               margin: "0 auto 12px",
@@ -186,8 +229,8 @@ export default function RelationshipGraph({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: theme === "dark" ? "#0f172a" : "#faf9f6",
-          color: theme === "dark" ? "#f87171" : "#dc2626",
+          background: isDark ? "#0f172a" : "#faf9f6",
+          color: isDark ? "#f87171" : "#dc2626",
           fontFamily: "Inter, system-ui, sans-serif",
         }}
       >
@@ -218,12 +261,14 @@ export default function RelationshipGraph({
           rootId={payload?.rootCustomer ?? ""}
           degrees={degrees}
           theme={theme}
+          showLabels={showLabels}
           selectedNodeId={selectedNode?.id ?? null}
           highlightedNeighbors={highlightedNeighbors}
           pathEdgeKeys={pathEdgeKeys}
           neighborEdgeKeys={neighborEdgeKeys}
           searchResults={results}
           onNodeClick={handleNodeClick}
+          onNodeHover={handleNodeHover}
           onBackgroundClick={handleBackgroundClick}
         />
       ) : (
@@ -233,12 +278,14 @@ export default function RelationshipGraph({
           rootId={payload?.rootCustomer ?? ""}
           degrees={degrees}
           theme={theme}
+          showLabels={showLabels}
           selectedNodeId={selectedNode?.id ?? null}
           highlightedNeighbors={highlightedNeighbors}
           pathEdgeKeys={pathEdgeKeys}
           neighborEdgeKeys={neighborEdgeKeys}
           searchResults={results}
           onNodeClick={handleNodeClick}
+          onNodeHover={handleNodeHover}
           onBackgroundClick={handleBackgroundClick}
         />
       )}
@@ -250,6 +297,8 @@ export default function RelationshipGraph({
         onThemeToggle={toggleTheme}
         maxDegree={maxDegree}
         onDegreeChange={setMaxDegree}
+        showLabels={showLabels}
+        onShowLabelsChange={setShowLabels}
         activeTypes={activeTypes}
         onActiveTypesChange={setActiveTypes}
         totalNodes={payload?.meta.totalNodes ?? 0}
@@ -269,6 +318,104 @@ export default function RelationshipGraph({
         theme={theme}
         onClose={clearSelection}
       />
+
+      {hoveredInfo && (
+        <div
+          ref={tooltipRef}
+          style={{
+            position: "absolute",
+            left: Math.min(tooltipPos.x + 16, window.innerWidth - 260),
+            top: Math.max(tooltipPos.y - 12, 8),
+            zIndex: 20,
+            padding: "10px 12px",
+            borderRadius: 8,
+            border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
+            background: isDark
+              ? "rgba(15,23,42,0.95)"
+              : "rgba(255,255,255,0.97)",
+            backdropFilter: "blur(12px)",
+            boxShadow: isDark
+              ? "0 4px 24px rgba(0,0,0,0.4)"
+              : "0 4px 24px rgba(0,0,0,0.08)",
+            maxWidth: 240,
+            pointerEvents: "none",
+          }}
+        >
+          <div
+            style={{
+              fontWeight: 600,
+              fontSize: 13,
+              color: isDark ? "#f1f5f9" : "#0f172a",
+              marginBottom: 2,
+            }}
+          >
+            {hoveredInfo.node.name}
+          </div>
+          {hoveredInfo.node.metadata?.company && (
+            <div
+              style={{
+                fontSize: 11,
+                color: isDark ? "#94a3b8" : "#64748b",
+                marginBottom: 6,
+              }}
+            >
+              {hoveredInfo.node.metadata.title
+                ? `${hoveredInfo.node.metadata.title} at `
+                : ""}
+              {hoveredInfo.node.metadata.company}
+            </div>
+          )}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 3,
+              maxHeight: 120,
+              overflow: "hidden",
+            }}
+          >
+            {hoveredInfo.relationships.slice(0, 8).map((rel, i) => (
+              <div
+                key={i}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 5,
+                  fontSize: 11,
+                }}
+              >
+                <div
+                  style={{
+                    width: 6,
+                    height: 6,
+                    borderRadius: "50%",
+                    background: getRelationshipColor(rel.type, theme as ThemeMode),
+                    flexShrink: 0,
+                  }}
+                />
+                <span style={{ color: isDark ? "#94a3b8" : "#64748b" }}>
+                  <span style={{ textTransform: "capitalize", color: isDark ? "#cbd5e1" : "#475569" }}>
+                    {rel.type}
+                  </span>
+                  {" of "}
+                  {rel.neighborName}
+                </span>
+              </div>
+            ))}
+            {hoveredInfo.relationships.length > 8 && (
+              <div
+                style={{
+                  fontSize: 10,
+                  color: isDark ? "#64748b" : "#94a3b8",
+                  paddingLeft: 11,
+                }}
+              >
+                +{hoveredInfo.relationships.length - 8} more
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

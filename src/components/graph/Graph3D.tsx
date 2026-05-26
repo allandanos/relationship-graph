@@ -21,12 +21,14 @@ interface Graph3DProps {
   rootId: string;
   degrees: Map<string, number> | null;
   theme: ThemeMode;
+  showLabels: boolean;
   selectedNodeId: string | null;
   highlightedNeighbors: Set<string>;
   pathEdgeKeys: Set<string>;
   neighborEdgeKeys: Set<string>;
   searchResults: Array<{ id: string }>;
   onNodeClick: (node: CustomerNode) => void;
+  onNodeHover: (node: CustomerNode | null, x: number, y: number) => void;
   onBackgroundClick: () => void;
 }
 
@@ -42,18 +44,29 @@ function edgePair(a: string, b: string): string {
   return a < b ? `${a}::${b}` : `${b}::${a}`;
 }
 
+let lastMouseX3D = 0;
+let lastMouseY3D = 0;
+if (typeof window !== "undefined") {
+  window.addEventListener("mousemove", (e) => {
+    lastMouseX3D = e.clientX;
+    lastMouseY3D = e.clientY;
+  });
+}
+
 export default function Graph3D({
   nodes,
   links,
   rootId,
   degrees,
   theme,
+  showLabels,
   selectedNodeId,
   highlightedNeighbors,
   pathEdgeKeys,
   neighborEdgeKeys,
   searchResults,
   onNodeClick,
+  onNodeHover,
 }: Graph3DProps) {
   const graphData = useMemo(
     () => ({
@@ -153,6 +166,7 @@ export default function Graph3D({
   return (
     <ForceGraph3D
       graphData={graphData}
+      nodeLabel=""
       backgroundColor={getBackgroundColor(theme)}
       nodeThreeObject={nodeThreeObject}
       linkWidth={(link) => {
@@ -200,6 +214,26 @@ export default function Graph3D({
           tags: n.tags,
           metadata: n.metadata,
         });
+      }}
+      onNodeHover={(node) => {
+        if (!node) {
+          onNodeHover(null, 0, 0);
+          return;
+        }
+        const n = node as unknown as CustomerNode & { id: string };
+        onNodeHover(
+          {
+            id: n.id,
+            name: (n.name as string) ?? n.id,
+            email: n.email,
+            avatar: n.avatar,
+            type: n.type ?? "individual",
+            tags: n.tags,
+            metadata: n.metadata,
+          },
+          lastMouseX3D,
+          lastMouseY3D
+        );
       }}
       cooldownTicks={300}
       enableNodeDrag={true}
