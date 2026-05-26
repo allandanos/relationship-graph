@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useRef } from "react";
 import ForceGraph3D from "react-force-graph-3d";
 import * as THREE from "three";
 import type { CustomerNode, ThemeMode, RelationshipType } from "@/types/graph";
@@ -33,7 +33,7 @@ interface NodeObject3D {
   x?: number;
   y?: number;
   z?: number;
-  __bckgDimensions?: [number, number];
+  avatar?: string;
   [key: string]: unknown;
 }
 
@@ -48,6 +48,8 @@ export default function Graph3D({
   searchResults,
   onNodeClick,
 }: Graph3DProps) {
+  const textureCache = useRef<Map<string, THREE.Texture>>(new Map());
+
   const graphData = useMemo(
     () => ({
       nodes: nodes.map((n) => ({
@@ -68,12 +70,29 @@ export default function Graph3D({
 
   const searchIds = new Set(searchResults.map((r) => r.id));
 
+  const getTexture = useCallback((url: string): THREE.Texture | null => {
+    if (textureCache.current.has(url)) {
+      return textureCache.current.get(url)!;
+    }
+    const loader = new THREE.TextureLoader();
+    loader.crossOrigin = "anonymous";
+    try {
+      const texture = loader.load(url);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      textureCache.current.set(url, texture);
+      return texture;
+    } catch {
+      return null;
+    }
+  }, []);
+
   const nodeThreeObject = useCallback(
     (node: NodeObject3D) => {
       const degree = (node.__degree as number) ?? -1;
       const isRoot = node.__isRoot as boolean;
       const connectionCount = (node.__connectionCount as number) ?? 0;
       const nodeId = node.id;
+      const avatarUrl = node.avatar as string | undefined;
 
       const isSelected = nodeId === selectedNodeId;
       const isNeighbor = highlightedNeighbors.has(nodeId);
@@ -82,12 +101,32 @@ export default function Graph3D({
       const size = getNodeSize(connectionCount, isRoot);
       const color = getNodeColor(degree, isRoot, theme);
 
-      const geometry = new THREE.SphereGeometry(size * 0.5, 16, 16);
-      const material = new THREE.MeshLambertMaterial({
-        color: new THREE.Color(color),
-        transparent: true,
-        opacity: isSelected || isNeighbor ? 1 : 0.85,
-      });
+      const geometry = new THREE.SphereGeometry(size * 0.5, 24, 24);
+
+      let material: THREE.Material;
+
+      if (avatarUrl) {
+        const texture = getTexture(avatarUrl);
+        if (texture) {
+          material = new THREE.MeshBasicMaterial({
+            map: texture,
+            transparent: true,
+            opacity: isSelected || isNeighbor ? 1 : 0.9,
+          });
+        } else {
+          material = new THREE.MeshLambertMaterial({
+            color: new THREE.Color(color),
+            transparent: true,
+            opacity: isSelected || isNeighbor ? 1 : 0.85,
+          });
+        }
+      } else {
+        material = new THREE.MeshLambertMaterial({
+          color: new THREE.Color(color),
+          transparent: true,
+          opacity: isSelected || isNeighbor ? 1 : 0.85,
+        });
+      }
 
       const mesh = new THREE.Mesh(geometry, material);
 
@@ -116,7 +155,7 @@ export default function Graph3D({
 
       return mesh;
     },
-    [theme, selectedNodeId, highlightedNeighbors, searchIds]
+    [theme, selectedNodeId, highlightedNeighbors, searchIds, getTexture]
   );
 
   return (

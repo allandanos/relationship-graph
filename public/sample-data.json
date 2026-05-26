@@ -7,7 +7,7 @@
       "id": "cust_001",
       "name": "Alexandra Chen",
       "email": "alexandra.chen@meridiantech.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/0.jpg",
       "type": "individual",
       "tags": [
         "vip",
@@ -25,7 +25,7 @@
       "id": "cust_002",
       "name": "Deepa Toure",
       "email": "deepa_toure@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/1.jpg",
       "type": "individual",
       "tags": [
         "new"
@@ -41,7 +41,7 @@
       "id": "cust_003",
       "name": "Nicole Andersen",
       "email": "nicole_andersen@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/2.jpg",
       "type": "individual",
       "tags": [
         "loyal"
@@ -57,7 +57,7 @@
       "id": "cust_004",
       "name": "Matthew Chatterjee",
       "email": "matthew.chatterjee@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/3.jpg",
       "type": "individual",
       "tags": [
         "loyal",
@@ -75,7 +75,7 @@
       "id": "cust_005",
       "name": "Nicole Ahmad",
       "email": "nicole.ahmad@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/4.jpg",
       "type": "individual",
       "tags": [
         "investor",
@@ -92,7 +92,7 @@
       "id": "cust_006",
       "name": "Daria Nakamura",
       "email": "daria_nakamura@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/5.jpg",
       "type": "individual",
       "tags": [
         "loyal",
@@ -109,7 +109,7 @@
       "id": "cust_007",
       "name": "Anh Mitchell",
       "email": "anhmitchell@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/6.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -123,7 +123,7 @@
       "id": "cust_008",
       "name": "Vikram Petrov",
       "email": "vikram_petrov@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/7.jpg",
       "type": "individual",
       "tags": [
         "high-value"
@@ -139,7 +139,7 @@
       "id": "cust_009",
       "name": "Sarah Sharma",
       "email": "sarah.sharma@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/0.jpg",
       "type": "individual",
       "tags": [
         "strategic",
@@ -156,7 +156,7 @@
       "id": "cust_010",
       "name": "Rohan Foster",
       "email": "rohan.foster@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/8.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -170,7 +170,7 @@
       "id": "cust_011",
       "name": "Sunita Torres",
       "email": "sunita_torres@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/9.jpg",
       "type": "individual",
       "tags": [
         "new",
@@ -187,7 +187,7 @@
       "id": "cust_012",
       "name": "Gregory Watanabe",
       "email": "gregory_watanabe@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/10.jpg",
       "type": "individual",
       "tags": [
         "growth",
@@ -204,7 +204,7 @@
       "id": "cust_013",
       "name": "David Suzuki",
       "email": "david_suzuki@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/11.jpg",
       "type": "individual",
       "tags": [
         "loyal"
@@ -220,7 +220,7 @@
       "id": "cust_014",
       "name": "Gregory Kim",
       "email": "gregorykim@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/12.jpg",
       "type": "individual",
       "tags": [
         "technical",
@@ -237,7 +237,7 @@
       "id": "cust_015",
       "name": "Katya Grant",
       "email": "katya_grant@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/13.jpg",
       "type": "individual",
       "tags": [
         "startup"
@@ -253,7 +253,7 @@
       "id": "cust_016",
       "name": "Arjun Anderson",
       "email": "arjun_anderson@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/14.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -267,7 +267,7 @@
       "id": "cust_017",
       "name": "Kwame Chen",
       "email": "kwame_chen@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/15.jpg",
       "type": "individual",
       "tags": [
         "loyal"
@@ -283,7 +283,7 @@
       "id": "cust_018",
       "name": "Yuki Dlamini",
       "email": "yukidlamini@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/1.jpg",
       "type": "individual",
       "tags": [
         "vip",
@@ -300,7 +300,7 @@
       "id": "cust_019",
       "name": "Min-jun Lopez",
       "email": "minjun.lopez@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/16.jpg",
       "type": "individual",
       "tags": [
         "enterprise"
@@ -316,7 +316,7 @@
       "id": "cust_020",
       "name": "Ashley Porter",
       "email": "ashleyporter@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/2.jpg",
       "type": "individual",
       "tags": [
         "technical"
@@ -332,7 +332,7 @@
       "id": "cust_021",
       "name": "Ashley Webb",
       "email": "ashleywebb@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/3.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -346,7 +346,7 @@
       "id": "cust_022",
       "name": "David Nakamura",
       "email": "david_nakamura@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/17.jpg",
       "type": "individual",
       "tags": [
         "growth",
@@ -363,7 +363,7 @@
       "id": "cust_023",
       "name": "Bao Gordon",
       "email": "bao.gordon@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/18.jpg",
       "type": "individual",
       "tags": [
         "executive",
@@ -381,7 +381,7 @@
       "id": "cust_024",
       "name": "Brittany Ito",
       "email": "brittany.ito@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/19.jpg",
       "type": "individual",
       "tags": [
         "startup"
@@ -397,7 +397,7 @@
       "id": "cust_025",
       "name": "Noor Anderson",
       "email": "noor.anderson@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/20.jpg",
       "type": "individual",
       "tags": [
         "investor"
@@ -413,7 +413,7 @@
       "id": "cust_026",
       "name": "Kwame Barnes",
       "email": "kwame.barnes@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/21.jpg",
       "type": "individual",
       "tags": [
         "new"
@@ -429,7 +429,7 @@
       "id": "cust_027",
       "name": "Oksana Sullivan",
       "email": "oksana_sullivan@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/22.jpg",
       "type": "individual",
       "tags": [
         "startup"
@@ -445,7 +445,7 @@
       "id": "cust_028",
       "name": "Magnus Turner",
       "email": "magnus_turner@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/23.jpg",
       "type": "individual",
       "tags": [
         "churn-risk",
@@ -462,7 +462,7 @@
       "id": "cust_029",
       "name": "Mei Zayed",
       "email": "mei_zayed@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/4.jpg",
       "type": "individual",
       "tags": [
         "loyal",
@@ -479,7 +479,7 @@
       "id": "cust_030",
       "name": "Redwood Manufacturing",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/24.jpg",
       "type": "organization",
       "tags": [
         "enterprise"
@@ -495,7 +495,7 @@
       "id": "cust_031",
       "name": "Cobalt Metals",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/25.jpg",
       "type": "organization",
       "tags": [
         "investor",
@@ -512,7 +512,7 @@
       "id": "cust_032",
       "name": "Hiroshi Al-Rashid",
       "email": "hiroshialrashid@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/26.jpg",
       "type": "individual",
       "tags": [
         "strategic"
@@ -528,7 +528,7 @@
       "id": "cust_033",
       "name": "Emily Edwards",
       "email": "emily.edwards@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/5.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -542,7 +542,7 @@
       "id": "cust_034",
       "name": "Olivia Liu",
       "email": "olivia.liu@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/6.jpg",
       "type": "individual",
       "tags": [
         "vip"
@@ -558,7 +558,7 @@
       "id": "cust_035",
       "name": "Amanda Foster",
       "email": "amanda_foster@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/27.jpg",
       "type": "individual",
       "tags": [
         "loyal"
@@ -574,7 +574,7 @@
       "id": "cust_036",
       "name": "Magnus Gupta",
       "email": "magnusgupta@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/28.jpg",
       "type": "individual",
       "tags": [
         "new"
@@ -590,7 +590,7 @@
       "id": "cust_037",
       "name": "Viktor Liu",
       "email": "viktor.liu@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/29.jpg",
       "type": "individual",
       "tags": [
         "growth",
@@ -607,7 +607,7 @@
       "id": "cust_038",
       "name": "Anthony Nguyen",
       "email": "anthonynguyen@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/30.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -621,7 +621,7 @@
       "id": "cust_039",
       "name": "Viktor Turner",
       "email": "viktor.turner@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/31.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -635,7 +635,7 @@
       "id": "cust_040",
       "name": "Sigrid Dang",
       "email": "sigrid.dang@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/32.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -649,7 +649,7 @@
       "id": "cust_041",
       "name": "Megan Tanaka",
       "email": "megan.tanaka@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/33.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -663,7 +663,7 @@
       "id": "cust_042",
       "name": "Viktor Parker",
       "email": "viktor.parker@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/34.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -677,7 +677,7 @@
       "id": "cust_043",
       "name": "Valentina Stewart",
       "email": "valentinastewart@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/7.jpg",
       "type": "individual",
       "tags": [
         "strategic",
@@ -694,7 +694,7 @@
       "id": "cust_044",
       "name": "Obi Nguyen",
       "email": "obi.nguyen@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/35.jpg",
       "type": "individual",
       "tags": [
         "vip"
@@ -710,7 +710,7 @@
       "id": "cust_045",
       "name": "Bloom Wellness",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/36.jpg",
       "type": "organization",
       "tags": [
         "enterprise"
@@ -726,7 +726,7 @@
       "id": "cust_046",
       "name": "Min-jun Berg",
       "email": "minjun_berg@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/37.jpg",
       "type": "individual",
       "tags": [
         "decision-maker",
@@ -743,7 +743,7 @@
       "id": "cust_047",
       "name": "Gregory Shaw",
       "email": "gregoryshaw@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/38.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -757,7 +757,7 @@
       "id": "cust_048",
       "name": "Freya Lopez",
       "email": "freya.lopez@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/8.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -771,7 +771,7 @@
       "id": "cust_049",
       "name": "Brittany Mukherjee",
       "email": "brittany.mukherjee@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/39.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -785,7 +785,7 @@
       "id": "cust_050",
       "name": "Rohan Barnes",
       "email": "rohanbarnes@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/40.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -799,7 +799,7 @@
       "id": "cust_051",
       "name": "Amara Porter",
       "email": "amara_porter@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/9.jpg",
       "type": "individual",
       "tags": [
         "board-member"
@@ -815,7 +815,7 @@
       "id": "cust_052",
       "name": "Jun Turner",
       "email": "jun_turner@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/41.jpg",
       "type": "individual",
       "tags": [
         "executive",
@@ -833,7 +833,7 @@
       "id": "cust_053",
       "name": "Cirrus Analytics",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/42.jpg",
       "type": "organization",
       "tags": [
         "investor",
@@ -851,7 +851,7 @@
       "id": "cust_054",
       "name": "Mosaic Media",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/43.jpg",
       "type": "organization",
       "tags": [
         "churn-risk",
@@ -868,7 +868,7 @@
       "id": "cust_055",
       "name": "Maria Kim",
       "email": "maria_kim@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/10.jpg",
       "type": "individual",
       "tags": [
         "influencer",
@@ -885,7 +885,7 @@
       "id": "cust_056",
       "name": "Amira Joshi",
       "email": "amira_joshi@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/44.jpg",
       "type": "individual",
       "tags": [
         "decision-maker",
@@ -902,7 +902,7 @@
       "id": "cust_057",
       "name": "Sigrid Joshi",
       "email": "sigrid.joshi@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/45.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -916,7 +916,7 @@
       "id": "cust_058",
       "name": "Quantum Dynamics Inc.",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/46.jpg",
       "type": "organization",
       "tags": [
         "investor",
@@ -934,7 +934,7 @@
       "id": "cust_059",
       "name": "Elena Liu",
       "email": "elenaliu@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/11.jpg",
       "type": "individual",
       "tags": [
         "board-member"
@@ -950,7 +950,7 @@
       "id": "cust_060",
       "name": "Chidi Wallace",
       "email": "chidiwallace@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/47.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -964,7 +964,7 @@
       "id": "cust_061",
       "name": "Mikhail El-Amin",
       "email": "mikhail_elamin@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/48.jpg",
       "type": "individual",
       "tags": [
         "technical",
@@ -981,7 +981,7 @@
       "id": "cust_062",
       "name": "Sunita Tanaka",
       "email": "sunita_tanaka@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/49.jpg",
       "type": "individual",
       "tags": [
         "loyal"
@@ -997,7 +997,7 @@
       "id": "cust_063",
       "name": "Andrei Nygaard",
       "email": "andrei.nygaard@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/50.jpg",
       "type": "individual",
       "tags": [
         "executive",
@@ -1014,7 +1014,7 @@
       "id": "cust_064",
       "name": "Sung-ho Garcia",
       "email": "sungho_garcia@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/51.jpg",
       "type": "individual",
       "tags": [
         "decision-maker",
@@ -1032,7 +1032,7 @@
       "id": "cust_065",
       "name": "Bastion Networks",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/52.jpg",
       "type": "organization",
       "tags": [
         "growth",
@@ -1050,7 +1050,7 @@
       "id": "cust_066",
       "name": "Stephanie Singh",
       "email": "stephanie.singh@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/53.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -1064,7 +1064,7 @@
       "id": "cust_067",
       "name": "Prakash Torres",
       "email": "prakashtorres@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/54.jpg",
       "type": "individual",
       "tags": [
         "startup",
@@ -1081,7 +1081,7 @@
       "id": "cust_068",
       "name": "Samantha Crawford",
       "email": "samanthacrawford@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/55.jpg",
       "type": "individual",
       "tags": [
         "startup"
@@ -1097,7 +1097,7 @@
       "id": "cust_069",
       "name": "Hiroshi Kobayashi",
       "email": "hiroshi.kobayashi@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/56.jpg",
       "type": "individual",
       "tags": [
         "vip",
@@ -1114,7 +1114,7 @@
       "id": "cust_070",
       "name": "Wei Kovalenko",
       "email": "wei.kovalenko@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/57.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -1128,7 +1128,7 @@
       "id": "cust_071",
       "name": "Javier Evans",
       "email": "javier_evans@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/58.jpg",
       "type": "individual",
       "tags": [
         "investor",
@@ -1145,7 +1145,7 @@
       "id": "cust_072",
       "name": "Kevin Lindqvist",
       "email": "kevin.lindqvist@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/59.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -1159,7 +1159,7 @@
       "id": "cust_073",
       "name": "Hive Collective",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/60.jpg",
       "type": "organization",
       "tags": [
         "enterprise"
@@ -1175,7 +1175,7 @@
       "id": "cust_074",
       "name": "Amina Nkosi",
       "email": "amina.nkosi@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/61.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -1189,7 +1189,7 @@
       "id": "cust_075",
       "name": "Lin Park",
       "email": "lin.park@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/62.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -1203,7 +1203,7 @@
       "id": "cust_076",
       "name": "Apex Cloud Systems",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/63.jpg",
       "type": "organization",
       "tags": [
         "churn-risk",
@@ -1221,7 +1221,7 @@
       "id": "cust_077",
       "name": "Freya Phillips",
       "email": "freyaphillips@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/12.jpg",
       "type": "individual",
       "tags": [
         "startup",
@@ -1238,7 +1238,7 @@
       "id": "cust_078",
       "name": "Deepa Patel",
       "email": "deepa_patel@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/64.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -1252,7 +1252,7 @@
       "id": "cust_079",
       "name": "Sven Ross",
       "email": "sven_ross@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/65.jpg",
       "type": "individual",
       "tags": [
         "executive"
@@ -1268,7 +1268,7 @@
       "id": "cust_080",
       "name": "Jennifer Grant",
       "email": "jennifergrant@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/13.jpg",
       "type": "individual",
       "tags": [
         "strategic",
@@ -1285,7 +1285,7 @@
       "id": "cust_081",
       "name": "Magnus Holm",
       "email": "magnusholm@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/66.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -1299,7 +1299,7 @@
       "id": "cust_082",
       "name": "Phuong Holm",
       "email": "phuongholm@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/67.jpg",
       "type": "individual",
       "tags": [
         "loyal",
@@ -1316,7 +1316,7 @@
       "id": "cust_083",
       "name": "Kofi Mukherjee",
       "email": "kofi_mukherjee@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/68.jpg",
       "type": "individual",
       "tags": [
         "high-value"
@@ -1332,7 +1332,7 @@
       "id": "cust_084",
       "name": "Sven Suzuki",
       "email": "sven_suzuki@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/69.jpg",
       "type": "individual",
       "tags": [
         "new"
@@ -1348,7 +1348,7 @@
       "id": "cust_085",
       "name": "James Rao",
       "email": "james.rao@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/70.jpg",
       "type": "individual",
       "tags": [
         "new"
@@ -1364,7 +1364,7 @@
       "id": "cust_086",
       "name": "Maya Hernandez",
       "email": "maya_hernandez@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/71.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -1378,7 +1378,7 @@
       "id": "cust_087",
       "name": "Kwame Rodriguez",
       "email": "kwame_rodriguez@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/72.jpg",
       "type": "individual",
       "tags": [
         "decision-maker",
@@ -1395,7 +1395,7 @@
       "id": "cust_088",
       "name": "Amit Wallace",
       "email": "amitwallace@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/73.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -1409,7 +1409,7 @@
       "id": "cust_089",
       "name": "Nia Le",
       "email": "nia_le@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/74.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -1423,7 +1423,7 @@
       "id": "cust_090",
       "name": "Milena Shaw",
       "email": "milena.shaw@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/75.jpg",
       "type": "individual",
       "tags": [
         "churn-risk"
@@ -1439,7 +1439,7 @@
       "id": "cust_091",
       "name": "Megan Andersen",
       "email": "meganandersen@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/76.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -1453,7 +1453,7 @@
       "id": "cust_092",
       "name": "Hannah Ahmad",
       "email": "hannah.ahmad@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/77.jpg",
       "type": "individual",
       "tags": [
         "executive",
@@ -1470,7 +1470,7 @@
       "id": "cust_093",
       "name": "Sigrid Holm",
       "email": "sigrid_holm@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/78.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -1484,7 +1484,7 @@
       "id": "cust_094",
       "name": "Seo-yun Kovalenko",
       "email": "seoyunkovalenko@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/79.jpg",
       "type": "individual",
       "tags": [
         "high-value"
@@ -1500,7 +1500,7 @@
       "id": "cust_095",
       "name": "Vanguard InfoSec",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/80.jpg",
       "type": "organization",
       "tags": [
         "executive",
@@ -1517,7 +1517,7 @@
       "id": "cust_096",
       "name": "William Watanabe",
       "email": "william_watanabe@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/81.jpg",
       "type": "individual",
       "tags": [
         "high-value",
@@ -1534,7 +1534,7 @@
       "id": "cust_097",
       "name": "Kavitha Morris",
       "email": "kavitha.morris@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/82.jpg",
       "type": "individual",
       "tags": [
         "technical",
@@ -1552,7 +1552,7 @@
       "id": "cust_098",
       "name": "Ahmed Ito",
       "email": "ahmedito@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/83.jpg",
       "type": "individual",
       "tags": [
         "vip",
@@ -1569,7 +1569,7 @@
       "id": "cust_099",
       "name": "Priya Nygaard",
       "email": "priya_nygaard@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/14.jpg",
       "type": "individual",
       "tags": [
         "loyal",
@@ -1586,7 +1586,7 @@
       "id": "cust_100",
       "name": "Mark Mitchell",
       "email": "mark.mitchell@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/84.jpg",
       "type": "individual",
       "tags": [
         "enterprise"
@@ -1602,7 +1602,7 @@
       "id": "cust_101",
       "name": "Seo-yun Rao",
       "email": "seoyun.rao@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/85.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -1616,7 +1616,7 @@
       "id": "cust_102",
       "name": "Chidi Reddy",
       "email": "chidi_reddy@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/86.jpg",
       "type": "individual",
       "tags": [
         "executive"
@@ -1632,7 +1632,7 @@
       "id": "cust_103",
       "name": "Mikhail Li",
       "email": "mikhail.li@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/87.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -1646,7 +1646,7 @@
       "id": "cust_104",
       "name": "Phuong Zhang",
       "email": "phuongzhang@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/88.jpg",
       "type": "individual",
       "tags": [
         "startup"
@@ -1662,7 +1662,7 @@
       "id": "cust_105",
       "name": "William Brooks",
       "email": "william.brooks@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/89.jpg",
       "type": "individual",
       "tags": [
         "strategic"
@@ -1678,7 +1678,7 @@
       "id": "cust_106",
       "name": "Amit Pham",
       "email": "amit_pham@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/90.jpg",
       "type": "individual",
       "tags": [
         "technical",
@@ -1695,7 +1695,7 @@
       "id": "cust_107",
       "name": "Sofia Nguyen",
       "email": "sofia.nguyen@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/91.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -1709,7 +1709,7 @@
       "id": "cust_108",
       "name": "Obi Suzuki",
       "email": "obi.suzuki@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/92.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -1723,7 +1723,7 @@
       "id": "cust_109",
       "name": "Layla Hernandez",
       "email": "layla.hernandez@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/93.jpg",
       "type": "individual",
       "tags": [
         "enterprise",
@@ -1740,7 +1740,7 @@
       "id": "cust_110",
       "name": "Gregory Chatterjee",
       "email": "gregory.chatterjee@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/94.jpg",
       "type": "individual",
       "tags": [
         "decision-maker",
@@ -1757,7 +1757,7 @@
       "id": "cust_111",
       "name": "Andrei Ivanova",
       "email": "andrei.ivanova@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/95.jpg",
       "type": "individual",
       "tags": [
         "investor",
@@ -1774,7 +1774,7 @@
       "id": "cust_112",
       "name": "Zenith Cloud",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/96.jpg",
       "type": "organization",
       "tags": [
         "enterprise"
@@ -1790,7 +1790,7 @@
       "id": "cust_113",
       "name": "Deepa Holm",
       "email": "deepa.holm@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/97.jpg",
       "type": "individual",
       "tags": [
         "churn-risk"
@@ -1806,7 +1806,7 @@
       "id": "cust_114",
       "name": "Valentina Okafor",
       "email": "valentinaokafor@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/15.jpg",
       "type": "individual",
       "tags": [
         "new",
@@ -1823,7 +1823,7 @@
       "id": "cust_115",
       "name": "Wei Reddy",
       "email": "weireddy@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/98.jpg",
       "type": "individual",
       "tags": [
         "new"
@@ -1839,7 +1839,7 @@
       "id": "cust_116",
       "name": "Marcus Nakamura",
       "email": "marcus.nakamura@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/99.jpg",
       "type": "individual",
       "tags": [
         "loyal",
@@ -1856,7 +1856,7 @@
       "id": "cust_117",
       "name": "Hassan Nkosi",
       "email": "hassannkosi@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/0.jpg",
       "type": "individual",
       "tags": [
         "loyal"
@@ -1872,7 +1872,7 @@
       "id": "cust_118",
       "name": "Beacon Investment Management",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/1.jpg",
       "type": "organization",
       "tags": [
         "enterprise",
@@ -1890,7 +1890,7 @@
       "id": "cust_119",
       "name": "Valentina Singh",
       "email": "valentina.singh@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/16.jpg",
       "type": "individual",
       "tags": [
         "loyal"
@@ -1906,7 +1906,7 @@
       "id": "cust_120",
       "name": "Amira Watanabe",
       "email": "amira.watanabe@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/2.jpg",
       "type": "individual",
       "tags": [
         "investor"
@@ -1922,7 +1922,7 @@
       "id": "cust_121",
       "name": "Elizabeth Crawford",
       "email": "elizabethcrawford@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/17.jpg",
       "type": "individual",
       "tags": [
         "new",
@@ -1939,7 +1939,7 @@
       "id": "cust_122",
       "name": "Amina Morgan",
       "email": "amina.morgan@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/3.jpg",
       "type": "individual",
       "tags": [
         "loyal"
@@ -1955,7 +1955,7 @@
       "id": "cust_123",
       "name": "Maria Watanabe",
       "email": "mariawatanabe@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/18.jpg",
       "type": "individual",
       "tags": [
         "technical",
@@ -1972,7 +1972,7 @@
       "id": "cust_124",
       "name": "Elizabeth Andersen",
       "email": "elizabeth_andersen@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/19.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -1986,7 +1986,7 @@
       "id": "cust_125",
       "name": "Fernride",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/4.jpg",
       "type": "organization",
       "tags": [
         "enterprise"
@@ -2002,7 +2002,7 @@
       "id": "cust_126",
       "name": "Amira Al-Rashid",
       "email": "amiraalrashid@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/5.jpg",
       "type": "individual",
       "tags": [
         "loyal",
@@ -2019,7 +2019,7 @@
       "id": "cust_127",
       "name": "Brittany Chatterjee",
       "email": "brittany.chatterjee@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/6.jpg",
       "type": "individual",
       "tags": [
         "investor",
@@ -2036,7 +2036,7 @@
       "id": "cust_128",
       "name": "Ananya Suzuki",
       "email": "ananya.suzuki@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/20.jpg",
       "type": "individual",
       "tags": [
         "high-value",
@@ -2053,7 +2053,7 @@
       "id": "cust_129",
       "name": "Hassan Okafor",
       "email": "hassan.okafor@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/7.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -2067,7 +2067,7 @@
       "id": "cust_130",
       "name": "Emily Nowak",
       "email": "emilynowak@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/21.jpg",
       "type": "individual",
       "tags": [
         "executive",
@@ -2084,7 +2084,7 @@
       "id": "cust_131",
       "name": "Lars Pham",
       "email": "lars.pham@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/8.jpg",
       "type": "individual",
       "tags": [
         "strategic",
@@ -2101,7 +2101,7 @@
       "id": "cust_132",
       "name": "Amara Novak",
       "email": "amaranovak@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/22.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -2115,7 +2115,7 @@
       "id": "cust_133",
       "name": "Erik Pham",
       "email": "erikpham@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/9.jpg",
       "type": "individual",
       "tags": [
         "investor"
@@ -2131,7 +2131,7 @@
       "id": "cust_134",
       "name": "Cumulus SaaS",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/10.jpg",
       "type": "organization",
       "tags": [
         "enterprise",
@@ -2149,7 +2149,7 @@
       "id": "cust_135",
       "name": "Priya El-Amin",
       "email": "priyaelamin@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/23.jpg",
       "type": "individual",
       "tags": [
         "enterprise"
@@ -2165,7 +2165,7 @@
       "id": "cust_136",
       "name": "Sunita Foster",
       "email": "sunita.foster@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/11.jpg",
       "type": "individual",
       "tags": [
         "growth"
@@ -2181,7 +2181,7 @@
       "id": "cust_137",
       "name": "Deepa Suzuki",
       "email": "deepa_suzuki@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/12.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -2195,7 +2195,7 @@
       "id": "cust_138",
       "name": "Camila Peterson",
       "email": "camilapeterson@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/13.jpg",
       "type": "individual",
       "tags": [
         "executive",
@@ -2212,7 +2212,7 @@
       "id": "cust_139",
       "name": "Cam Ferguson",
       "email": "cam.ferguson@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/14.jpg",
       "type": "individual",
       "tags": [
         "new"
@@ -2228,7 +2228,7 @@
       "id": "cust_140",
       "name": "Sofia Kobayashi",
       "email": "sofia_kobayashi@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/15.jpg",
       "type": "individual",
       "tags": [
         "new"
@@ -2244,7 +2244,7 @@
       "id": "cust_141",
       "name": "Chidi Liu",
       "email": "chidiliu@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/16.jpg",
       "type": "individual",
       "tags": [
         "technical"
@@ -2260,7 +2260,7 @@
       "id": "cust_142",
       "name": "Sentinel Threat Labs",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/17.jpg",
       "type": "organization",
       "tags": [
         "enterprise"
@@ -2276,7 +2276,7 @@
       "id": "cust_143",
       "name": "Robert Singh",
       "email": "robertsingh@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/18.jpg",
       "type": "individual",
       "tags": [
         "investor",
@@ -2294,7 +2294,7 @@
       "id": "cust_144",
       "name": "Rajesh Chen",
       "email": "rajesh.chen@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/19.jpg",
       "type": "individual",
       "tags": [
         "vip"
@@ -2310,7 +2310,7 @@
       "id": "cust_145",
       "name": "Christopher Sato",
       "email": "christophersato@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/20.jpg",
       "type": "individual",
       "tags": [
         "high-value"
@@ -2326,7 +2326,7 @@
       "id": "cust_146",
       "name": "Ryan Reddy",
       "email": "ryan_reddy@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/21.jpg",
       "type": "individual",
       "tags": [
         "startup",
@@ -2343,7 +2343,7 @@
       "id": "cust_147",
       "name": "Sven Martinez",
       "email": "svenmartinez@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/22.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -2357,7 +2357,7 @@
       "id": "cust_148",
       "name": "Ji-woo Sato",
       "email": "jiwoo_sato@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/23.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -2371,7 +2371,7 @@
       "id": "cust_149",
       "name": "James Holm",
       "email": "james.holm@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/24.jpg",
       "type": "individual",
       "tags": [
         "loyal"
@@ -2387,7 +2387,7 @@
       "id": "cust_150",
       "name": "Sofia Sullivan",
       "email": "sofia_sullivan@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/25.jpg",
       "type": "individual",
       "tags": [
         "churn-risk",
@@ -2404,7 +2404,7 @@
       "id": "cust_151",
       "name": "Javier Le",
       "email": "javier.le@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/26.jpg",
       "type": "individual",
       "tags": [
         "strategic"
@@ -2420,7 +2420,7 @@
       "id": "cust_152",
       "name": "Jason Sullivan",
       "email": "jason.sullivan@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/27.jpg",
       "type": "individual",
       "tags": [
         "churn-risk"
@@ -2436,7 +2436,7 @@
       "id": "cust_153",
       "name": "Sven Collins",
       "email": "svencollins@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/28.jpg",
       "type": "individual",
       "tags": [
         "new"
@@ -2452,7 +2452,7 @@
       "id": "cust_154",
       "name": "Katya Novak",
       "email": "katyanovak@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/29.jpg",
       "type": "individual",
       "tags": [
         "churn-risk",
@@ -2469,7 +2469,7 @@
       "id": "cust_155",
       "name": "Alexandra Evans",
       "email": "alexandra.evans@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/30.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -2483,7 +2483,7 @@
       "id": "cust_156",
       "name": "Bao Park",
       "email": "bao.park@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/31.jpg",
       "type": "individual",
       "tags": [
         "new"
@@ -2499,7 +2499,7 @@
       "id": "cust_157",
       "name": "Archangel Studios",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/32.jpg",
       "type": "organization",
       "tags": [
         "growth",
@@ -2518,7 +2518,7 @@
       "id": "cust_158",
       "name": "Mosaic Media",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/33.jpg",
       "type": "organization",
       "tags": [
         "board-member",
@@ -2535,7 +2535,7 @@
       "id": "cust_159",
       "name": "Natalie Rao",
       "email": "natalierao@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/34.jpg",
       "type": "individual",
       "tags": [
         "executive",
@@ -2552,7 +2552,7 @@
       "id": "cust_160",
       "name": "Carlos Kozlov",
       "email": "carlos_kozlov@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/35.jpg",
       "type": "individual",
       "tags": [
         "decision-maker",
@@ -2569,7 +2569,7 @@
       "id": "cust_161",
       "name": "Valentina Nkosi",
       "email": "valentina_nkosi@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/24.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -2583,7 +2583,7 @@
       "id": "cust_162",
       "name": "Pinnacle Asset Management",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/36.jpg",
       "type": "organization",
       "tags": [
         "startup",
@@ -2600,7 +2600,7 @@
       "id": "cust_163",
       "name": "Mikhail Stewart",
       "email": "mikhail.stewart@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/37.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -2614,7 +2614,7 @@
       "id": "cust_164",
       "name": "Min-jun Chen",
       "email": "minjunchen@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/38.jpg",
       "type": "individual",
       "tags": [
         "investor"
@@ -2630,7 +2630,7 @@
       "id": "cust_165",
       "name": "Amit Nair",
       "email": "amit_nair@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/39.jpg",
       "type": "individual",
       "tags": [
         "enterprise",
@@ -2647,7 +2647,7 @@
       "id": "cust_166",
       "name": "Amara Mitchell",
       "email": "amaramitchell@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/25.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -2661,7 +2661,7 @@
       "id": "cust_167",
       "name": "Noor Shaw",
       "email": "noor.shaw@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/40.jpg",
       "type": "individual",
       "tags": [
         "technical",
@@ -2678,7 +2678,7 @@
       "id": "cust_168",
       "name": "Luis Petrov",
       "email": "luispetrov@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/41.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -2692,7 +2692,7 @@
       "id": "cust_169",
       "name": "Akiko Farouk",
       "email": "akiko_farouk@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/42.jpg",
       "type": "individual",
       "tags": [
         "high-value",
@@ -2709,7 +2709,7 @@
       "id": "cust_170",
       "name": "Rachel Watanabe",
       "email": "rachelwatanabe@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/43.jpg",
       "type": "individual",
       "tags": [
         "churn-risk"
@@ -2725,7 +2725,7 @@
       "id": "cust_171",
       "name": "Christopher Tran",
       "email": "christopher_tran@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/44.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -2739,7 +2739,7 @@
       "id": "cust_172",
       "name": "Omar Torres",
       "email": "omar_torres@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/45.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -2753,7 +2753,7 @@
       "id": "cust_173",
       "name": "Everest Corp",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/46.jpg",
       "type": "organization",
       "tags": [
         "growth",
@@ -2770,7 +2770,7 @@
       "id": "cust_174",
       "name": "Vanguard InfoSec",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/47.jpg",
       "type": "organization",
       "tags": [
         "enterprise"
@@ -2786,7 +2786,7 @@
       "id": "cust_175",
       "name": "Brittany Edwards",
       "email": "brittany.edwards@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/48.jpg",
       "type": "individual",
       "tags": [
         "enterprise"
@@ -2802,7 +2802,7 @@
       "id": "cust_176",
       "name": "Katya Bui",
       "email": "katya.bui@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/49.jpg",
       "type": "individual",
       "tags": [
         "decision-maker",
@@ -2819,7 +2819,7 @@
       "id": "cust_177",
       "name": "Priya Edwards",
       "email": "priya.edwards@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/26.jpg",
       "type": "individual",
       "tags": [
         "new"
@@ -2835,7 +2835,7 @@
       "id": "cust_178",
       "name": "Camila Patel",
       "email": "camila_patel@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/50.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -2849,7 +2849,7 @@
       "id": "cust_179",
       "name": "Natalie Rao",
       "email": "natalie_rao@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/51.jpg",
       "type": "individual",
       "tags": [
         "startup"
@@ -2865,7 +2865,7 @@
       "id": "cust_180",
       "name": "Kevin Suzuki",
       "email": "kevin_suzuki@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/52.jpg",
       "type": "individual",
       "tags": [
         "high-value",
@@ -2882,7 +2882,7 @@
       "id": "cust_181",
       "name": "Uyen Wallace",
       "email": "uyenwallace@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/53.jpg",
       "type": "individual",
       "tags": [
         "strategic"
@@ -2898,7 +2898,7 @@
       "id": "cust_182",
       "name": "Jun Kim",
       "email": "jun_kim@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/54.jpg",
       "type": "individual",
       "tags": [
         "strategic",
@@ -2915,7 +2915,7 @@
       "id": "cust_183",
       "name": "Yuki Liu",
       "email": "yuki_liu@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/27.jpg",
       "type": "individual",
       "tags": [
         "loyal"
@@ -2931,7 +2931,7 @@
       "id": "cust_184",
       "name": "Fatima Zayed",
       "email": "fatima.zayed@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/28.jpg",
       "type": "individual",
       "tags": [
         "technical"
@@ -2947,7 +2947,7 @@
       "id": "cust_185",
       "name": "Zuri Foster",
       "email": "zuri_foster@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/55.jpg",
       "type": "individual",
       "tags": [
         "loyal"
@@ -2963,7 +2963,7 @@
       "id": "cust_186",
       "name": "Ahmed El-Amin",
       "email": "ahmed_elamin@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/56.jpg",
       "type": "individual",
       "tags": [
         "startup"
@@ -2979,7 +2979,7 @@
       "id": "cust_187",
       "name": "Ironshield Security",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/57.jpg",
       "type": "organization",
       "tags": [
         "enterprise",
@@ -2996,7 +2996,7 @@
       "id": "cust_188",
       "name": "Wren Fintech",
       "email": null,
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/58.jpg",
       "type": "organization",
       "tags": [
         "investor",
@@ -3014,7 +3014,7 @@
       "id": "cust_189",
       "name": "Lauren Crawford",
       "email": "lauren_crawford@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/59.jpg",
       "type": "individual",
       "tags": [
         "churn-risk",
@@ -3031,7 +3031,7 @@
       "id": "cust_190",
       "name": "Wei Sato",
       "email": "weisato@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/60.jpg",
       "type": "individual",
       "tags": [
         "vip"
@@ -3047,7 +3047,7 @@
       "id": "cust_191",
       "name": "Katherine Kowalski",
       "email": "katherine.kowalski@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/61.jpg",
       "type": "individual",
       "tags": [
         "startup",
@@ -3065,7 +3065,7 @@
       "id": "cust_192",
       "name": "Oksana Chen",
       "email": "oksana_chen@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/62.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -3079,7 +3079,7 @@
       "id": "cust_193",
       "name": "Ingrid Torres",
       "email": "ingrid_torres@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/29.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -3093,7 +3093,7 @@
       "id": "cust_194",
       "name": "Elizabeth Li",
       "email": "elizabeth_li@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/30.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -3107,7 +3107,7 @@
       "id": "cust_195",
       "name": "Lin Mansour",
       "email": "linmansour@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/63.jpg",
       "type": "individual",
       "tags": [
         "new"
@@ -3123,7 +3123,7 @@
       "id": "cust_196",
       "name": "Sofia Nguyen",
       "email": "sofia.nguyen@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/64.jpg",
       "type": "individual",
       "tags": [
         "churn-risk",
@@ -3140,7 +3140,7 @@
       "id": "cust_197",
       "name": "Min-jun Park",
       "email": "minjunpark@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/65.jpg",
       "type": "individual",
       "tags": [
         "executive"
@@ -3156,7 +3156,7 @@
       "id": "cust_198",
       "name": "Prakash Vo",
       "email": "prakashvo@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/66.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -3170,7 +3170,7 @@
       "id": "cust_199",
       "name": "Richard Rao",
       "email": "richard.rao@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/67.jpg",
       "type": "individual",
       "tags": [
         "vip",
@@ -3188,7 +3188,7 @@
       "id": "cust_200",
       "name": "Phuong Martinez",
       "email": "phuong.martinez@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/68.jpg",
       "type": "individual",
       "tags": [
         "enterprise"
@@ -3204,7 +3204,7 @@
       "id": "cust_201",
       "name": "Thai Kozlov",
       "email": "thai.kozlov@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/69.jpg",
       "type": "individual",
       "tags": [
         "growth"
@@ -3220,7 +3220,7 @@
       "id": "cust_202",
       "name": "Ahmed Watanabe",
       "email": "ahmedwatanabe@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/70.jpg",
       "type": "individual",
       "tags": [
         "new"
@@ -3236,7 +3236,7 @@
       "id": "cust_203",
       "name": "Sven Kovalenko",
       "email": "sven_kovalenko@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/71.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -3250,7 +3250,7 @@
       "id": "cust_204",
       "name": "Mikhail Martinez",
       "email": "mikhail.martinez@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/72.jpg",
       "type": "individual",
       "tags": [
         "churn-risk"
@@ -3266,7 +3266,7 @@
       "id": "cust_205",
       "name": "Lauren Nygaard",
       "email": "lauren.nygaard@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/73.jpg",
       "type": "individual",
       "tags": [
         "technical"
@@ -3282,7 +3282,7 @@
       "id": "cust_206",
       "name": "Deepa Brooks",
       "email": "deepa.brooks@gmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/74.jpg",
       "type": "individual",
       "tags": [
         "startup"
@@ -3298,7 +3298,7 @@
       "id": "cust_207",
       "name": "Sung-ho Li",
       "email": "sungho_li@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/75.jpg",
       "type": "individual",
       "tags": [
         "loyal"
@@ -3314,7 +3314,7 @@
       "id": "cust_208",
       "name": "Ashley Wallace",
       "email": "ashley_wallace@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/31.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {
@@ -3328,7 +3328,7 @@
       "id": "cust_209",
       "name": "Nisha Kumar",
       "email": "nisha_kumar@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/76.jpg",
       "type": "individual",
       "tags": [
         "vip",
@@ -3346,7 +3346,7 @@
       "id": "cust_210",
       "name": "Brittany Kumar",
       "email": "brittanykumar@icloud.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/men/77.jpg",
       "type": "individual",
       "tags": [
         "churn-risk",
@@ -3363,7 +3363,7 @@
       "id": "cust_211",
       "name": "Maria Sato",
       "email": "maria.sato@protonmail.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/32.jpg",
       "type": "individual",
       "tags": [
         "new",
@@ -3380,7 +3380,7 @@
       "id": "cust_212",
       "name": "Emily Chatterjee",
       "email": "emilychatterjee@outlook.com",
-      "avatar": null,
+      "avatar": "https://randomuser.me/api/portraits/women/33.jpg",
       "type": "individual",
       "tags": [],
       "metadata": {

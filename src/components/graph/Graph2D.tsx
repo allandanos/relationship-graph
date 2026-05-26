@@ -1,13 +1,12 @@
 "use client";
 
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useRef } from "react";
 import ForceGraph2D from "react-force-graph-2d";
 import type { CustomerNode, ThemeMode, RelationshipType } from "@/types/graph";
 import {
   getNodeColor,
   getNodeSize,
   getLinkWidth,
-  getLinkOpacity,
   getBackgroundColor,
 } from "@/lib/graph-styles";
 
@@ -33,6 +32,7 @@ interface NodeObject {
   id: string;
   x?: number;
   y?: number;
+  avatar?: string;
   [key: string]: unknown;
 }
 
@@ -48,6 +48,8 @@ export default function Graph2D({
   onNodeClick,
   onBackgroundClick,
 }: Graph2DProps) {
+  const avatarCache = useRef<Map<string, HTMLImageElement>>(new Map());
+
   const graphData = useMemo(
     () => ({
       nodes: nodes.map((n) => ({
@@ -65,9 +67,18 @@ export default function Graph2D({
     [nodes, links, degrees, rootId]
   );
 
-  type LinkObject = { source: NodeObject; target: NodeObject; [key: string]: unknown };
-
   const searchIds = new Set(searchResults.map((r) => r.id));
+
+  const getAvatar = useCallback((url: string): HTMLImageElement | null => {
+    if (avatarCache.current.has(url)) {
+      return avatarCache.current.get(url)!;
+    }
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.src = url;
+    avatarCache.current.set(url, img);
+    return img;
+  }, []);
 
   const paintNode = useCallback(
     (node: NodeObject, ctx: CanvasRenderingContext2D, globalScale: number) => {
@@ -75,6 +86,7 @@ export default function Graph2D({
       const isRoot = node.__isRoot as boolean;
       const connectionCount = (node.__connectionCount as number) ?? 0;
       const nodeId = node.id;
+      const avatarUrl = node.avatar as string | undefined;
 
       const isSelected = nodeId === selectedNodeId;
       const isNeighbor = highlightedNeighbors.has(nodeId);
@@ -82,15 +94,39 @@ export default function Graph2D({
 
       const size = getNodeSize(connectionCount, isRoot);
       const color = getNodeColor(degree, isRoot, theme);
+      const x = node.x ?? 0;
+      const y = node.y ?? 0;
+
+      const showAvatar = globalScale > 1.5 && avatarUrl;
+
+      if (showAvatar) {
+        const img = getAvatar(avatarUrl);
+        if (img?.complete && img.naturalWidth > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(x, y, size, 0, 2 * Math.PI);
+          ctx.clip();
+          ctx.drawImage(img, x - size, y - size, size * 2, size * 2);
+          ctx.restore();
+        } else {
+          ctx.beginPath();
+          ctx.arc(x, y, size, 0, 2 * Math.PI);
+          ctx.fillStyle = color;
+          ctx.fill();
+        }
+      } else {
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, 2 * Math.PI);
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
 
       ctx.beginPath();
-      ctx.arc(node.x ?? 0, node.y ?? 0, size, 0, 2 * Math.PI);
-      ctx.fillStyle = color;
-      ctx.fill();
+      ctx.arc(x, y, size, 0, 2 * Math.PI);
 
       if (isRoot) {
         ctx.strokeStyle = theme === "dark" ? "#fbbf24" : "#d97706";
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.5;
         ctx.stroke();
       }
 
@@ -106,7 +142,7 @@ export default function Graph2D({
 
       if (isSearchMatch) {
         ctx.beginPath();
-        ctx.arc(node.x ?? 0, node.y ?? 0, size + 4, 0, 2 * Math.PI);
+        ctx.arc(x, y, size + 4, 0, 2 * Math.PI);
         ctx.strokeStyle = theme === "dark" ? "#fbbf24" : "#f59e0b";
         ctx.lineWidth = 2;
         ctx.setLineDash([3, 3]);
@@ -121,10 +157,10 @@ export default function Graph2D({
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
         ctx.fillStyle = theme === "dark" ? "#cbd5e1" : "#334155";
-        ctx.fillText(label, node.x ?? 0, (node.y ?? 0) + size + 2);
+        ctx.fillText(label, x, y + size + 2);
       }
     },
-    [theme, selectedNodeId, highlightedNeighbors, searchIds]
+    [theme, selectedNodeId, highlightedNeighbors, searchIds, getAvatar]
   );
 
   return (
