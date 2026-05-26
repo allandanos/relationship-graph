@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useCallback, useRef } from "react";
+import { useState, useCallback, useMemo } from "react";
 import dynamic from "next/dynamic";
-import type { ViewMode, CustomerNode } from "@/types/graph";
+import type { ViewMode, CustomerNode, RelationshipType } from "@/types/graph";
 import { useGraphData } from "@/hooks/useGraphData";
 import { useDegreeFilter } from "@/hooks/useDegreeFilter";
 import { useGraphSearch } from "@/hooks/useGraphSearch";
@@ -14,6 +14,19 @@ import NodeDetail from "./NodeDetail";
 
 const Graph2D = dynamic(() => import("./Graph2D"), { ssr: false });
 const Graph3D = dynamic(() => import("./Graph3D"), { ssr: false });
+
+const ALL_TYPES: RelationshipType[] = [
+  "colleague",
+  "friend",
+  "family",
+  "advisor",
+  "investor",
+  "client",
+  "vendor",
+  "partner",
+  "mentor",
+  "alumni",
+];
 
 interface RelationshipGraphProps {
   dataUrl?: string;
@@ -27,6 +40,9 @@ export default function RelationshipGraph({
   const { theme, toggleTheme } = useTheme();
   const [viewMode, setViewMode] = useState<ViewMode>("2d");
   const [maxDegree, setMaxDegree] = useState(3);
+  const [activeTypes, setActiveTypes] = useState<Set<RelationshipType>>(
+    () => new Set(ALL_TYPES)
+  );
   const {
     selectedNode,
     highlightedNeighbors,
@@ -36,11 +52,37 @@ export default function RelationshipGraph({
   } = useNodeSelection();
   const { query, results, search, clear } = useGraphSearch(graph);
 
-  const { nodes, links } = useDegreeFilter(
+  const { nodes: degreeNodes, links: degreeLinks } = useDegreeFilter(
     graph,
     payload?.rootCustomer ?? null,
     maxDegree
   );
+
+  const { nodes, links } = useMemo(() => {
+    if (activeTypes.size === ALL_TYPES.length) {
+      return { nodes: degreeNodes, links: degreeLinks };
+    }
+
+    const filteredLinks = degreeLinks.filter((link) =>
+      activeTypes.has(link.type as RelationshipType)
+    );
+
+    const connectedNodeIds = new Set<string>();
+    for (const link of filteredLinks) {
+      const src =
+        typeof link.source === "string" ? link.source : String(link.source);
+      const tgt =
+        typeof link.target === "string" ? link.target : String(link.target);
+      connectedNodeIds.add(src);
+      connectedNodeIds.add(tgt);
+    }
+
+    const filteredNodes = degreeNodes.filter((node) =>
+      connectedNodeIds.has(node.id)
+    );
+
+    return { nodes: filteredNodes, links: filteredLinks };
+  }, [degreeNodes, degreeLinks, activeTypes]);
 
   const handleNodeClick = useCallback(
     (node: CustomerNode) => {
@@ -180,6 +222,8 @@ export default function RelationshipGraph({
         onThemeToggle={toggleTheme}
         maxDegree={maxDegree}
         onDegreeChange={setMaxDegree}
+        activeTypes={activeTypes}
+        onActiveTypesChange={setActiveTypes}
         totalNodes={payload?.meta.totalNodes ?? 0}
         visibleNodes={nodes.length}
         visibleLinks={links.length}

@@ -23,6 +23,8 @@ interface GraphControlsProps {
   onThemeToggle: () => void;
   maxDegree: number;
   onDegreeChange: (degree: number) => void;
+  activeTypes: Set<RelationshipType>;
+  onActiveTypesChange: (types: Set<RelationshipType>) => void;
   totalNodes: number;
   visibleNodes: number;
   visibleLinks: number;
@@ -40,6 +42,8 @@ export default function GraphControls({
   onThemeToggle,
   maxDegree,
   onDegreeChange,
+  activeTypes,
+  onActiveTypesChange,
   totalNodes,
   visibleNodes,
   visibleLinks,
@@ -299,7 +303,7 @@ export default function GraphControls({
         <span>{visibleLinks} links</span>
       </div>
 
-      {/* Relationship type legend */}
+      {/* Relationship type filter */}
       <div
         style={{
           padding: "10px 14px",
@@ -313,51 +317,141 @@ export default function GraphControls({
       >
         <div
           style={{
-            fontSize: 11,
-            fontWeight: 600,
-            color: isDark ? "#94a3b8" : "#64748b",
-            textTransform: "uppercase",
-            letterSpacing: "0.5px",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
             marginBottom: 8,
           }}
         >
-          Relationship Types
+          <span
+            style={{
+              fontSize: 11,
+              fontWeight: 600,
+              color: isDark ? "#94a3b8" : "#64748b",
+              textTransform: "uppercase",
+              letterSpacing: "0.5px",
+            }}
+          >
+            Relationship Types
+          </span>
+          <button
+            onClick={() => {
+              const allSelected = activeTypes.size === RELATIONSHIP_TYPES.length;
+              onActiveTypesChange(
+                allSelected
+                  ? new Set()
+                  : new Set(RELATIONSHIP_TYPES)
+              );
+            }}
+            style={{
+              fontSize: 11,
+              fontWeight: 500,
+              color: isDark ? "#60a5fa" : "#3b82f6",
+              background: "none",
+              border: "none",
+              cursor: "pointer",
+              padding: 0,
+            }}
+          >
+            {activeTypes.size === RELATIONSHIP_TYPES.length
+              ? "Clear all"
+              : activeTypes.size === 0
+                ? "Select all"
+                : "Select all"}
+          </button>
         </div>
         <div
           style={{
             display: "flex",
             flexWrap: "wrap",
-            gap: 6,
+            gap: 4,
           }}
         >
-          {RELATIONSHIP_TYPES.map((type) => (
-            <div
-              key={type}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 4,
-              }}
-            >
-              <div
-                style={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: "50%",
-                  background: getRelationshipColor(type, theme),
+          {RELATIONSHIP_TYPES.map((type) => {
+            const isActive = activeTypes.has(type);
+            return (
+              <button
+                key={type}
+                onClick={() => {
+                  const next = new Set(activeTypes);
+                  if (next.has(type)) {
+                    next.delete(type);
+                  } else {
+                    next.add(type);
+                  }
+                  onActiveTypesChange(next);
                 }}
-              />
-              <span
                 style={{
-                  fontSize: 11,
-                  color: isDark ? "#cbd5e1" : "#475569",
-                  textTransform: "capitalize",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 5,
+                  padding: "4px 8px",
+                  borderRadius: 6,
+                  border: `1px solid ${
+                    isActive
+                      ? getRelationshipColor(type, theme)
+                      : isDark
+                        ? "rgba(148,163,184,0.15)"
+                        : "rgba(0,0,0,0.08)"
+                  }`,
+                  background: isActive
+                    ? isDark
+                      ? `${getRelationshipColor(type, theme)}22`
+                      : `${getRelationshipColor(type, theme)}18`
+                    : "transparent",
+                  cursor: "pointer",
+                  transition: "all 0.15s ease",
                 }}
               >
-                {type}
-              </span>
-            </div>
-          ))}
+                <div
+                  style={{
+                    width: 12,
+                    height: 12,
+                    borderRadius: 3,
+                    border: isActive
+                      ? "none"
+                      : `1.5px solid ${isDark ? "rgba(148,163,184,0.3)" : "rgba(0,0,0,0.15)"}`,
+                    background: isActive
+                      ? getRelationshipColor(type, theme)
+                      : "transparent",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  {isActive && (
+                    <svg
+                      width="8"
+                      height="8"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                    >
+                      <path
+                        d="M2 6L5 9L10 3"
+                        stroke="white"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
+                </div>
+                <span
+                  style={{
+                    fontSize: 11,
+                    color: isActive
+                      ? isDark ? "#e2e8f0" : "#1e293b"
+                      : isDark ? "#64748b" : "#94a3b8",
+                    textTransform: "capitalize" as const,
+                    fontWeight: isActive ? 500 : 400,
+                  }}
+                >
+                  {type}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>
