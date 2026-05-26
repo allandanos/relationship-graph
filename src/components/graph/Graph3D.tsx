@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useRef } from "react";
+import { useCallback, useMemo } from "react";
 import ForceGraph3D from "react-force-graph-3d";
 import * as THREE from "three";
 import type { CustomerNode, ThemeMode, RelationshipType } from "@/types/graph";
@@ -37,6 +37,21 @@ interface NodeObject3D {
   [key: string]: unknown;
 }
 
+const textureLoader = new THREE.TextureLoader();
+textureLoader.setCrossOrigin("anonymous");
+
+const textureCache = new Map<string, THREE.Texture>();
+
+function loadTexture(url: string): THREE.Texture {
+  if (textureCache.has(url)) {
+    return textureCache.get(url)!;
+  }
+  const texture = textureLoader.load(url);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  textureCache.set(url, texture);
+  return texture;
+}
+
 export default function Graph3D({
   nodes,
   links,
@@ -48,8 +63,6 @@ export default function Graph3D({
   searchResults,
   onNodeClick,
 }: Graph3DProps) {
-  const textureCache = useRef<Map<string, THREE.Texture>>(new Map());
-
   const graphData = useMemo(
     () => ({
       nodes: nodes.map((n) => ({
@@ -70,22 +83,6 @@ export default function Graph3D({
 
   const searchIds = new Set(searchResults.map((r) => r.id));
 
-  const getTexture = useCallback((url: string): THREE.Texture | null => {
-    if (textureCache.current.has(url)) {
-      return textureCache.current.get(url)!;
-    }
-    const loader = new THREE.TextureLoader();
-    loader.crossOrigin = "anonymous";
-    try {
-      const texture = loader.load(url);
-      texture.colorSpace = THREE.SRGBColorSpace;
-      textureCache.current.set(url, texture);
-      return texture;
-    } catch {
-      return null;
-    }
-  }, []);
-
   const nodeThreeObject = useCallback(
     (node: NodeObject3D) => {
       const degree = (node.__degree as number) ?? -1;
@@ -100,26 +97,17 @@ export default function Graph3D({
 
       const size = getNodeSize(connectionCount, isRoot);
       const color = getNodeColor(degree, isRoot, theme);
-
-      const geometry = new THREE.SphereGeometry(size * 0.5, 24, 24);
+      const geometry = new THREE.SphereGeometry(size * 0.5, 20, 20);
 
       let material: THREE.Material;
 
       if (avatarUrl) {
-        const texture = getTexture(avatarUrl);
-        if (texture) {
-          material = new THREE.MeshBasicMaterial({
-            map: texture,
-            transparent: true,
-            opacity: isSelected || isNeighbor ? 1 : 0.9,
-          });
-        } else {
-          material = new THREE.MeshLambertMaterial({
-            color: new THREE.Color(color),
-            transparent: true,
-            opacity: isSelected || isNeighbor ? 1 : 0.85,
-          });
-        }
+        const texture = loadTexture(avatarUrl);
+        material = new THREE.MeshBasicMaterial({
+          map: texture,
+          transparent: true,
+          opacity: isSelected || isNeighbor ? 1 : 0.9,
+        });
       } else {
         material = new THREE.MeshLambertMaterial({
           color: new THREE.Color(color),
@@ -135,27 +123,51 @@ export default function Graph3D({
         const glowMaterial = new THREE.MeshBasicMaterial({
           color: new THREE.Color(color),
           transparent: true,
-          opacity: 0.2,
+          opacity: 0.25,
         });
-        const glow = new THREE.Mesh(glowGeometry, glowMaterial);
-        mesh.add(glow);
+        mesh.add(new THREE.Mesh(glowGeometry, glowMaterial));
+      }
+
+      if (isSelected) {
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(size * 0.55, size * 0.7, 32),
+          new THREE.MeshBasicMaterial({
+            color: new THREE.Color(theme === "dark" ? "#f8fafc" : "#0f172a"),
+            transparent: true,
+            opacity: 0.8,
+            side: THREE.DoubleSide,
+          })
+        );
+        mesh.add(ring);
+      } else if (isNeighbor) {
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(size * 0.55, size * 0.7, 32),
+          new THREE.MeshBasicMaterial({
+            color: new THREE.Color(theme === "dark" ? "#60a5fa" : "#3b82f6"),
+            transparent: true,
+            opacity: 0.6,
+            side: THREE.DoubleSide,
+          })
+        );
+        mesh.add(ring);
       }
 
       if (isSearchMatch) {
-        const ringGeometry = new THREE.RingGeometry(size * 0.6, size * 0.75, 32);
-        const ringMaterial = new THREE.MeshBasicMaterial({
-          color: new THREE.Color(theme === "dark" ? "#fbbf24" : "#f59e0b"),
-          transparent: true,
-          opacity: 0.7,
-          side: THREE.DoubleSide,
-        });
-        const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(size * 0.55, size * 0.75, 32),
+          new THREE.MeshBasicMaterial({
+            color: new THREE.Color(theme === "dark" ? "#fbbf24" : "#f59e0b"),
+            transparent: true,
+            opacity: 0.7,
+            side: THREE.DoubleSide,
+          })
+        );
         mesh.add(ring);
       }
 
       return mesh;
     },
-    [theme, selectedNodeId, highlightedNeighbors, searchIds, getTexture]
+    [theme, selectedNodeId, highlightedNeighbors, searchIds]
   );
 
   return (

@@ -97,9 +97,7 @@ export default function Graph2D({
       const x = node.x ?? 0;
       const y = node.y ?? 0;
 
-      const showAvatar = globalScale > 1.5 && avatarUrl;
-
-      if (showAvatar) {
+      if (avatarUrl) {
         const img = getAvatar(avatarUrl);
         if (img?.complete && img.naturalWidth > 0) {
           ctx.save();
