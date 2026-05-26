@@ -1,0 +1,202 @@
+"use client";
+
+import { useState, useCallback, useRef } from "react";
+import dynamic from "next/dynamic";
+import type { ViewMode, CustomerNode } from "@/types/graph";
+import { useGraphData } from "@/hooks/useGraphData";
+import { useDegreeFilter } from "@/hooks/useDegreeFilter";
+import { useGraphSearch } from "@/hooks/useGraphSearch";
+import { useNodeSelection } from "@/hooks/useNodeSelection";
+import { useTheme } from "@/hooks/useTheme";
+import { getNeighbors } from "@/lib/degree-traversal";
+import GraphControls from "./GraphControls";
+import NodeDetail from "./NodeDetail";
+
+const Graph2D = dynamic(() => import("./Graph2D"), { ssr: false });
+const Graph3D = dynamic(() => import("./Graph3D"), { ssr: false });
+
+interface RelationshipGraphProps {
+  dataUrl?: string;
+}
+
+export default function RelationshipGraph({
+  dataUrl = "/sample-data.json",
+}: RelationshipGraphProps) {
+  const { payload, graph, degrees, getNodeDegree, loading, error } =
+    useGraphData(dataUrl);
+  const { theme, toggleTheme } = useTheme();
+  const [viewMode, setViewMode] = useState<ViewMode>("2d");
+  const [maxDegree, setMaxDegree] = useState(3);
+  const {
+    selectedNode,
+    highlightedNeighbors,
+    selectNode,
+    setNeighbors,
+    clearSelection,
+  } = useNodeSelection();
+  const { query, results, search, clear } = useGraphSearch(graph);
+
+  const { nodes, links } = useDegreeFilter(
+    graph,
+    payload?.rootCustomer ?? null,
+    maxDegree
+  );
+
+  const handleNodeClick = useCallback(
+    (node: CustomerNode) => {
+      selectNode(node);
+      if (graph) {
+        setNeighbors(getNeighbors(graph, node.id));
+      }
+    },
+    [graph, selectNode, setNeighbors]
+  );
+
+  const handleBackgroundClick = useCallback(() => {
+    clearSelection();
+  }, [clearSelection]);
+
+  const handleSearchResultClick = useCallback(
+    (nodeId: string) => {
+      if (!graph) return;
+      const attrs = graph.getNodeAttributes(nodeId);
+      const node: CustomerNode = {
+        id: nodeId,
+        name: attrs.name ?? nodeId,
+        email: attrs.email,
+        avatar: attrs.avatar,
+        type: attrs.type ?? "individual",
+        tags: attrs.tags,
+        metadata: attrs.metadata,
+      };
+      selectNode(node);
+      setNeighbors(getNeighbors(graph, nodeId));
+      clear();
+    },
+    [graph, selectNode, setNeighbors, clear]
+  );
+
+  if (loading) {
+    return (
+      <div
+        style={{
+          width: "100%",
+          height: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: theme === "dark" ? "#0f172a" : "#faf9f6",
+          color: theme === "dark" ? "#e2e8f0" : "#1e293b",
+          fontFamily: "Inter, system-ui, sans-serif",
+        }}
+      >
+        <div style={{ textAlign: "center" }}>
+          <div
+            style={{
+              width: 32,
+              height: 32,
+              border: `3px solid ${theme === "dark" ? "#334155" : "#e2e8f0"}`,
+              borderTopColor: theme === "dark" ? "#60a5fa" : "#3b82f6",
+              borderRadius: "50%",
+              animation: "spin 0.8s linear infinite",
+              margin: "0 auto 12px",
+            }}
+          />
+          <div style={{ fontSize: 14, opacity: 0.7 }}>
+            Loading relationship graph...
+          </div>
+        </div>
+        <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div
+        style={{
+          width: "100%",
+          height: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: theme === "dark" ? "#0f172a" : "#faf9f6",
+          color: theme === "dark" ? "#f87171" : "#dc2626",
+          fontFamily: "Inter, system-ui, sans-serif",
+        }}
+      >
+        <div style={{ textAlign: "center" }}>
+          <div style={{ fontSize: 18, fontWeight: 600, marginBottom: 8 }}>
+            Failed to load graph data
+          </div>
+          <div style={{ fontSize: 14, opacity: 0.7 }}>{error}</div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "100vh",
+        position: "relative",
+        overflow: "hidden",
+        fontFamily: "Inter, system-ui, sans-serif",
+      }}
+    >
+      {viewMode === "2d" ? (
+        <Graph2D
+          nodes={nodes}
+          links={links}
+          rootId={payload?.rootCustomer ?? ""}
+          degrees={degrees}
+          theme={theme}
+          selectedNodeId={selectedNode?.id ?? null}
+          highlightedNeighbors={highlightedNeighbors}
+          searchResults={results}
+          onNodeClick={handleNodeClick}
+          onBackgroundClick={handleBackgroundClick}
+        />
+      ) : (
+        <Graph3D
+          nodes={nodes}
+          links={links}
+          rootId={payload?.rootCustomer ?? ""}
+          degrees={degrees}
+          theme={theme}
+          selectedNodeId={selectedNode?.id ?? null}
+          highlightedNeighbors={highlightedNeighbors}
+          searchResults={results}
+          onNodeClick={handleNodeClick}
+          onBackgroundClick={handleBackgroundClick}
+        />
+      )}
+
+      <GraphControls
+        viewMode={viewMode}
+        onViewModeChange={setViewMode}
+        theme={theme}
+        onThemeToggle={toggleTheme}
+        maxDegree={maxDegree}
+        onDegreeChange={setMaxDegree}
+        totalNodes={payload?.meta.totalNodes ?? 0}
+        visibleNodes={nodes.length}
+        visibleLinks={links.length}
+        searchQuery={query}
+        searchResults={results}
+        onSearch={search}
+        onSearchClear={clear}
+        onSearchResultClick={handleSearchResultClick}
+      />
+
+      <NodeDetail
+        node={selectedNode}
+        neighborCount={highlightedNeighbors.size}
+        degree={selectedNode ? getNodeDegree(selectedNode.id) : 0}
+        theme={theme}
+        onClose={clearSelection}
+      />
+    </div>
+  );
+}

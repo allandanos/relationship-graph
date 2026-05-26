@@ -1,0 +1,5320 @@
+{
+  "version": "1.0",
+  "generatedAt": "2026-05-26T10:00:00Z",
+  "rootCustomer": "cust_001",
+  "nodes": [
+    {
+      "id": "cust_001",
+      "name": "Alexandra Chen",
+      "email": "alexandra.chen@meridiantech.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "vip",
+        "decision-maker",
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Meridian Technologies",
+        "title": "VP of Partnerships",
+        "location": "San Francisco, CA",
+        "joinedAt": "2022-03-15T09:30:00Z"
+      }
+    },
+    {
+      "id": "cust_002",
+      "name": "Deepa Toure",
+      "email": "deepa_toure@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "new"
+      ],
+      "metadata": {
+        "company": "Pinnacle Asset Management",
+        "title": "Consultant",
+        "location": "Zurich, Switzerland",
+        "joinedAt": "2023-03-06T07:06:00Z"
+      }
+    },
+    {
+      "id": "cust_003",
+      "name": "Nicole Andersen",
+      "email": "nicole_andersen@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Catalyst Consulting",
+        "title": "Senior Consultant",
+        "location": "Riyadh, Saudi Arabia",
+        "joinedAt": "2024-10-18T08:22:00Z"
+      }
+    },
+    {
+      "id": "cust_004",
+      "name": "Matthew Chatterjee",
+      "email": "matthew.chatterjee@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "loyal",
+        "investor",
+        "vip"
+      ],
+      "metadata": {
+        "company": "MedVista Health",
+        "title": "VP Product",
+        "location": "Singapore",
+        "joinedAt": "2026-03-20T09:26:00Z"
+      }
+    },
+    {
+      "id": "cust_005",
+      "name": "Nicole Ahmad",
+      "email": "nicole.ahmad@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "investor",
+        "vip"
+      ],
+      "metadata": {
+        "company": "Axia Biopharma",
+        "title": "Director of Sales",
+        "location": "Melbourne, Australia",
+        "joinedAt": "2026-06-13T22:28:00Z"
+      }
+    },
+    {
+      "id": "cust_006",
+      "name": "Daria Nakamura",
+      "email": "daria_nakamura@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "loyal",
+        "vip"
+      ],
+      "metadata": {
+        "company": "Sequoia Peak Capital",
+        "title": "Senior Solutions Architect",
+        "location": "San Francisco, CA",
+        "joinedAt": "2025-05-13T22:07:00Z"
+      }
+    },
+    {
+      "id": "cust_007",
+      "name": "Anh Mitchell",
+      "email": "anhmitchell@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Catalyst Consulting",
+        "title": "Head of Partnerships",
+        "location": "Austin, TX",
+        "joinedAt": "2024-05-08T09:18:00Z"
+      }
+    },
+    {
+      "id": "cust_008",
+      "name": "Vikram Petrov",
+      "email": "vikram_petrov@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "high-value"
+      ],
+      "metadata": {
+        "company": "Cumulus SaaS",
+        "title": "Solutions Consultant",
+        "location": "Seoul, South Korea",
+        "joinedAt": "2024-05-09T09:24:00Z"
+      }
+    },
+    {
+      "id": "cust_009",
+      "name": "Sarah Sharma",
+      "email": "sarah.sharma@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "strategic",
+        "technical"
+      ],
+      "metadata": {
+        "company": "Bastion Networks",
+        "title": "Advisory Board Member",
+        "location": "Sao Paulo, Brazil",
+        "joinedAt": "2026-05-18T16:53:00Z"
+      }
+    },
+    {
+      "id": "cust_010",
+      "name": "Rohan Foster",
+      "email": "rohan.foster@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Ironshield Security",
+        "title": "Head of Design",
+        "location": "Dubai, UAE",
+        "joinedAt": "2024-12-17T10:38:00Z"
+      }
+    },
+    {
+      "id": "cust_011",
+      "name": "Sunita Torres",
+      "email": "sunita_torres@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "new",
+        "decision-maker"
+      ],
+      "metadata": {
+        "company": "BioGenesis Therapeutics",
+        "title": "COO",
+        "location": "Sydney, Australia",
+        "joinedAt": "2025-02-23T05:02:00Z"
+      }
+    },
+    {
+      "id": "cust_012",
+      "name": "Gregory Watanabe",
+      "email": "gregory_watanabe@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "growth",
+        "loyal"
+      ],
+      "metadata": {
+        "company": "PulseHealth Technologies",
+        "title": "Co-Founder",
+        "location": "Washington, DC",
+        "joinedAt": "2025-01-14T15:52:00Z"
+      }
+    },
+    {
+      "id": "cust_013",
+      "name": "David Suzuki",
+      "email": "david_suzuki@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Bastion Networks",
+        "title": "VP Engineering",
+        "location": "Tel Aviv, Israel",
+        "joinedAt": "2026-12-13T02:26:00Z"
+      }
+    },
+    {
+      "id": "cust_014",
+      "name": "Gregory Kim",
+      "email": "gregorykim@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "technical",
+        "executive"
+      ],
+      "metadata": {
+        "company": "Quantum Dynamics Inc.",
+        "title": "Senior Account Executive",
+        "location": "Seattle, WA",
+        "joinedAt": "2023-04-12T17:43:00Z"
+      }
+    },
+    {
+      "id": "cust_015",
+      "name": "Katya Grant",
+      "email": "katya_grant@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "startup"
+      ],
+      "metadata": {
+        "company": "Atlas Capital Partners",
+        "title": "CPO",
+        "location": "Hong Kong",
+        "joinedAt": "2023-02-15T09:23:00Z"
+      }
+    },
+    {
+      "id": "cust_016",
+      "name": "Arjun Anderson",
+      "email": "arjun_anderson@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Summit Holdings",
+        "title": "CFO",
+        "location": "Toronto, ON",
+        "joinedAt": "2025-03-02T16:45:00Z"
+      }
+    },
+    {
+      "id": "cust_017",
+      "name": "Kwame Chen",
+      "email": "kwame_chen@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Vanguard InfoSec",
+        "title": "Director of Sales",
+        "location": "Mumbai, India",
+        "joinedAt": "2023-06-15T08:43:00Z"
+      }
+    },
+    {
+      "id": "cust_018",
+      "name": "Yuki Dlamini",
+      "email": "yukidlamini@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "vip",
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Sapphire Retail Group",
+        "title": "Product Manager",
+        "location": "Portland, OR",
+        "joinedAt": "2025-05-13T03:08:00Z"
+      }
+    },
+    {
+      "id": "cust_019",
+      "name": "Min-jun Lopez",
+      "email": "minjun.lopez@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Hive Collective",
+        "title": "Investment Analyst",
+        "location": "Berlin, Germany",
+        "joinedAt": "2026-12-25T08:19:00Z"
+      }
+    },
+    {
+      "id": "cust_020",
+      "name": "Ashley Porter",
+      "email": "ashleyporter@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "technical"
+      ],
+      "metadata": {
+        "company": "MedVista Health",
+        "title": "Customer Success Manager",
+        "location": "Sao Paulo, Brazil",
+        "joinedAt": "2022-05-11T21:35:00Z"
+      }
+    },
+    {
+      "id": "cust_021",
+      "name": "Ashley Webb",
+      "email": "ashleywebb@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Pacifica Logistics",
+        "title": "VP Strategy",
+        "location": "Washington, DC",
+        "joinedAt": "2025-11-12T10:46:00Z"
+      }
+    },
+    {
+      "id": "cust_022",
+      "name": "David Nakamura",
+      "email": "david_nakamura@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "growth",
+        "technical"
+      ],
+      "metadata": {
+        "company": "Vanguard InfoSec",
+        "title": "Principal Engineer",
+        "location": "Vancouver, BC",
+        "joinedAt": "2023-01-28T04:55:00Z"
+      }
+    },
+    {
+      "id": "cust_023",
+      "name": "Bao Gordon",
+      "email": "bao.gordon@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "executive",
+        "technical",
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Cobalt Ventures",
+        "title": "Director of Product",
+        "location": "Paris, France",
+        "joinedAt": "2022-02-14T20:45:00Z"
+      }
+    },
+    {
+      "id": "cust_024",
+      "name": "Brittany Ito",
+      "email": "brittany.ito@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "startup"
+      ],
+      "metadata": {
+        "company": "Prism Digital",
+        "title": "Partner",
+        "location": "Seoul, South Korea",
+        "joinedAt": "2025-04-18T09:53:00Z"
+      }
+    },
+    {
+      "id": "cust_025",
+      "name": "Noor Anderson",
+      "email": "noor.anderson@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "investor"
+      ],
+      "metadata": {
+        "company": "Everest Corp",
+        "title": "Managing Partner",
+        "location": "Cape Town, South Africa",
+        "joinedAt": "2023-11-08T13:48:00Z"
+      }
+    },
+    {
+      "id": "cust_026",
+      "name": "Kwame Barnes",
+      "email": "kwame.barnes@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "new"
+      ],
+      "metadata": {
+        "company": "Ember Robotics",
+        "title": "Research Scientist",
+        "location": "Miami, FL",
+        "joinedAt": "2022-09-21T10:20:00Z"
+      }
+    },
+    {
+      "id": "cust_027",
+      "name": "Oksana Sullivan",
+      "email": "oksana_sullivan@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "startup"
+      ],
+      "metadata": {
+        "company": "Axia Biopharma",
+        "title": "CPO",
+        "location": "Lagos, Nigeria",
+        "joinedAt": "2022-06-20T20:10:00Z"
+      }
+    },
+    {
+      "id": "cust_028",
+      "name": "Magnus Turner",
+      "email": "magnus_turner@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "churn-risk",
+        "decision-maker"
+      ],
+      "metadata": {
+        "company": "Helix Software",
+        "title": "VP Product",
+        "location": "Cape Town, South Africa",
+        "joinedAt": "2026-11-14T15:25:00Z"
+      }
+    },
+    {
+      "id": "cust_029",
+      "name": "Mei Zayed",
+      "email": "mei_zayed@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "loyal",
+        "growth"
+      ],
+      "metadata": {
+        "company": "NovaTech Solutions",
+        "title": "Senior Product Manager",
+        "location": "Miami, FL",
+        "joinedAt": "2024-10-01T06:35:00Z"
+      }
+    },
+    {
+      "id": "cust_030",
+      "name": "Redwood Manufacturing",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Redwood Manufacturing",
+        "title": "VP Marketing",
+        "location": "New York, NY",
+        "joinedAt": "2025-06-28T07:37:00Z"
+      }
+    },
+    {
+      "id": "cust_031",
+      "name": "Cobalt Metals",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "investor",
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Cobalt Metals",
+        "title": "Consultant",
+        "location": "Buenos Aires, Argentina",
+        "joinedAt": "2025-02-01T05:44:00Z"
+      }
+    },
+    {
+      "id": "cust_032",
+      "name": "Hiroshi Al-Rashid",
+      "email": "hiroshialrashid@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "strategic"
+      ],
+      "metadata": {
+        "company": "Cipher Labs",
+        "title": "Director of Data Science",
+        "location": "Prague, Czech Republic",
+        "joinedAt": "2023-12-02T04:31:00Z"
+      }
+    },
+    {
+      "id": "cust_033",
+      "name": "Emily Edwards",
+      "email": "emily.edwards@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Apex Cloud Systems",
+        "title": "Advisory Board Member",
+        "location": "Seattle, WA",
+        "joinedAt": "2022-04-26T14:16:00Z"
+      }
+    },
+    {
+      "id": "cust_034",
+      "name": "Olivia Liu",
+      "email": "olivia.liu@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "vip"
+      ],
+      "metadata": {
+        "company": "Apex Cloud Systems",
+        "title": "CEO",
+        "location": "Delhi, India",
+        "joinedAt": "2024-05-03T17:19:00Z"
+      }
+    },
+    {
+      "id": "cust_035",
+      "name": "Amanda Foster",
+      "email": "amanda_foster@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Helix Software",
+        "title": "Director of Operations",
+        "location": "Toronto, ON",
+        "joinedAt": "2022-06-05T20:26:00Z"
+      }
+    },
+    {
+      "id": "cust_036",
+      "name": "Magnus Gupta",
+      "email": "magnusgupta@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "new"
+      ],
+      "metadata": {
+        "company": "Vertex AI Systems",
+        "title": "Strategy Analyst",
+        "location": "New York, NY",
+        "joinedAt": "2025-07-11T04:18:00Z"
+      }
+    },
+    {
+      "id": "cust_037",
+      "name": "Viktor Liu",
+      "email": "viktor.liu@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "growth",
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Aether Systems",
+        "title": "Principal Engineer",
+        "location": "Melbourne, Australia",
+        "joinedAt": "2023-02-03T11:38:00Z"
+      }
+    },
+    {
+      "id": "cust_038",
+      "name": "Anthony Nguyen",
+      "email": "anthonynguyen@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Quantum Dynamics Inc.",
+        "title": "General Partner",
+        "location": "Tokyo, Japan",
+        "joinedAt": "2022-05-18T03:53:00Z"
+      }
+    },
+    {
+      "id": "cust_039",
+      "name": "Viktor Turner",
+      "email": "viktor.turner@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Bluewave Marine",
+        "title": "General Partner",
+        "location": "Budapest, Hungary",
+        "joinedAt": "2024-12-12T14:09:00Z"
+      }
+    },
+    {
+      "id": "cust_040",
+      "name": "Sigrid Dang",
+      "email": "sigrid.dang@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Prism Digital",
+        "title": "Head of People",
+        "location": "Mexico City, Mexico",
+        "joinedAt": "2022-01-13T00:19:00Z"
+      }
+    },
+    {
+      "id": "cust_041",
+      "name": "Megan Tanaka",
+      "email": "megan.tanaka@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Cipher Labs",
+        "title": "Associate Partner",
+        "location": "Montreal, QC",
+        "joinedAt": "2026-09-12T07:43:00Z"
+      }
+    },
+    {
+      "id": "cust_042",
+      "name": "Viktor Parker",
+      "email": "viktor.parker@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "NovaCare Systems",
+        "title": "CEO",
+        "location": "Lagos, Nigeria",
+        "joinedAt": "2023-01-09T05:40:00Z"
+      }
+    },
+    {
+      "id": "cust_043",
+      "name": "Valentina Stewart",
+      "email": "valentinastewart@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "strategic",
+        "new"
+      ],
+      "metadata": {
+        "company": "Beacon Investment Management",
+        "title": "Product Manager",
+        "location": "Chicago, IL",
+        "joinedAt": "2024-06-18T04:21:00Z"
+      }
+    },
+    {
+      "id": "cust_044",
+      "name": "Obi Nguyen",
+      "email": "obi.nguyen@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "vip"
+      ],
+      "metadata": {
+        "company": "Granite Enterprises",
+        "title": "General Partner",
+        "location": "Tokyo, Japan",
+        "joinedAt": "2024-05-19T01:07:00Z"
+      }
+    },
+    {
+      "id": "cust_045",
+      "name": "Bloom Wellness",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Bloom Wellness",
+        "title": "Founder",
+        "location": "Los Angeles, CA",
+        "joinedAt": "2025-12-20T05:47:00Z"
+      }
+    },
+    {
+      "id": "cust_046",
+      "name": "Min-jun Berg",
+      "email": "minjun_berg@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "decision-maker",
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Kindling Labs",
+        "title": "Senior Consultant",
+        "location": "Dublin, Ireland",
+        "joinedAt": "2022-06-28T02:30:00Z"
+      }
+    },
+    {
+      "id": "cust_047",
+      "name": "Gregory Shaw",
+      "email": "gregoryshaw@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Beacon Investment Management",
+        "title": "VP Strategy",
+        "location": "Miami, FL",
+        "joinedAt": "2024-08-01T20:00:00Z"
+      }
+    },
+    {
+      "id": "cust_048",
+      "name": "Freya Lopez",
+      "email": "freya.lopez@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Redwood Manufacturing",
+        "title": "Solutions Consultant",
+        "location": "Amsterdam, Netherlands",
+        "joinedAt": "2026-09-20T22:23:00Z"
+      }
+    },
+    {
+      "id": "cust_049",
+      "name": "Brittany Mukherjee",
+      "email": "brittany.mukherjee@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Redwood Manufacturing",
+        "title": "Head of People",
+        "location": "San Francisco, CA",
+        "joinedAt": "2022-04-25T02:19:00Z"
+      }
+    },
+    {
+      "id": "cust_050",
+      "name": "Rohan Barnes",
+      "email": "rohanbarnes@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Prism Digital",
+        "title": "Director of Engineering",
+        "location": "Stockholm, Sweden",
+        "joinedAt": "2026-03-06T14:13:00Z"
+      }
+    },
+    {
+      "id": "cust_051",
+      "name": "Amara Porter",
+      "email": "amara_porter@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "board-member"
+      ],
+      "metadata": {
+        "company": "Archangel Studios",
+        "title": "Head of Partnerships",
+        "location": "Portland, OR",
+        "joinedAt": "2022-03-10T08:21:00Z"
+      }
+    },
+    {
+      "id": "cust_052",
+      "name": "Jun Turner",
+      "email": "jun_turner@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "executive",
+        "new",
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Orchid Hospitality",
+        "title": "VP Strategy",
+        "location": "Paris, France",
+        "joinedAt": "2022-06-06T05:17:00Z"
+      }
+    },
+    {
+      "id": "cust_053",
+      "name": "Cirrus Analytics",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "investor",
+        "board-member",
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Cirrus Analytics",
+        "title": "VP Strategy",
+        "location": "Montreal, QC",
+        "joinedAt": "2025-05-23T14:29:00Z"
+      }
+    },
+    {
+      "id": "cust_054",
+      "name": "Mosaic Media",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "churn-risk",
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Mosaic Media",
+        "title": "VP Strategy",
+        "location": "Riyadh, Saudi Arabia",
+        "joinedAt": "2023-01-18T10:43:00Z"
+      }
+    },
+    {
+      "id": "cust_055",
+      "name": "Maria Kim",
+      "email": "maria_kim@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "influencer",
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Pinnacle Asset Management",
+        "title": "VP Strategy",
+        "location": "Singapore",
+        "joinedAt": "2023-09-17T23:17:00Z"
+      }
+    },
+    {
+      "id": "cust_056",
+      "name": "Amira Joshi",
+      "email": "amira_joshi@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "decision-maker",
+        "growth"
+      ],
+      "metadata": {
+        "company": "Bluewave Marine",
+        "title": "Board Member",
+        "location": "Cape Town, South Africa",
+        "joinedAt": "2025-07-22T03:31:00Z"
+      }
+    },
+    {
+      "id": "cust_057",
+      "name": "Sigrid Joshi",
+      "email": "sigrid.joshi@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Cirrus Analytics",
+        "title": "Head of Design",
+        "location": "Shanghai, China",
+        "joinedAt": "2022-10-06T04:56:00Z"
+      }
+    },
+    {
+      "id": "cust_058",
+      "name": "Quantum Dynamics Inc.",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "investor",
+        "churn-risk",
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Quantum Dynamics Inc.",
+        "title": "Quantitative Analyst",
+        "location": "Singapore",
+        "joinedAt": "2026-01-25T18:36:00Z"
+      }
+    },
+    {
+      "id": "cust_059",
+      "name": "Elena Liu",
+      "email": "elenaliu@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "board-member"
+      ],
+      "metadata": {
+        "company": "Redwood Manufacturing",
+        "title": "Quantitative Analyst",
+        "location": "Denver, CO",
+        "joinedAt": "2023-08-04T20:05:00Z"
+      }
+    },
+    {
+      "id": "cust_060",
+      "name": "Chidi Wallace",
+      "email": "chidiwallace@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Orchid Hospitality",
+        "title": "General Partner",
+        "location": "Boston, MA",
+        "joinedAt": "2022-07-05T03:58:00Z"
+      }
+    },
+    {
+      "id": "cust_061",
+      "name": "Mikhail El-Amin",
+      "email": "mikhail_elamin@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "technical",
+        "startup"
+      ],
+      "metadata": {
+        "company": "Beacon Investment Management",
+        "title": "Head of Growth",
+        "location": "Portland, OR",
+        "joinedAt": "2022-04-12T23:57:00Z"
+      }
+    },
+    {
+      "id": "cust_062",
+      "name": "Sunita Tanaka",
+      "email": "sunita_tanaka@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Cirrus Analytics",
+        "title": "Director of Operations",
+        "location": "Los Angeles, CA",
+        "joinedAt": "2024-12-10T00:02:00Z"
+      }
+    },
+    {
+      "id": "cust_063",
+      "name": "Andrei Nygaard",
+      "email": "andrei.nygaard@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "executive",
+        "technical"
+      ],
+      "metadata": {
+        "company": "Luminary AI",
+        "title": "Partnership Manager",
+        "location": "Austin, TX",
+        "joinedAt": "2024-01-06T15:48:00Z"
+      }
+    },
+    {
+      "id": "cust_064",
+      "name": "Sung-ho Garcia",
+      "email": "sungho_garcia@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "decision-maker",
+        "high-value",
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Bloom Wellness",
+        "title": "Engineering Manager",
+        "location": "Prague, Czech Republic",
+        "joinedAt": "2025-09-03T08:20:00Z"
+      }
+    },
+    {
+      "id": "cust_065",
+      "name": "Bastion Networks",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "growth",
+        "loyal",
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Bastion Networks",
+        "title": "VP Strategy",
+        "location": "Bangalore, India",
+        "joinedAt": "2026-11-25T02:47:00Z"
+      }
+    },
+    {
+      "id": "cust_066",
+      "name": "Stephanie Singh",
+      "email": "stephanie.singh@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "BioGenesis Therapeutics",
+        "title": "Director of Operations",
+        "location": "Bangalore, India",
+        "joinedAt": "2022-01-26T16:57:00Z"
+      }
+    },
+    {
+      "id": "cust_067",
+      "name": "Prakash Torres",
+      "email": "prakashtorres@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "startup",
+        "high-value"
+      ],
+      "metadata": {
+        "company": "Catalyst Consulting",
+        "title": "COO",
+        "location": "Tel Aviv, Israel",
+        "joinedAt": "2024-02-19T22:34:00Z"
+      }
+    },
+    {
+      "id": "cust_068",
+      "name": "Samantha Crawford",
+      "email": "samanthacrawford@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "startup"
+      ],
+      "metadata": {
+        "company": "NovaCare Systems",
+        "title": "Senior Account Executive",
+        "location": "Seattle, WA",
+        "joinedAt": "2026-08-27T05:32:00Z"
+      }
+    },
+    {
+      "id": "cust_069",
+      "name": "Hiroshi Kobayashi",
+      "email": "hiroshi.kobayashi@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "vip",
+        "investor"
+      ],
+      "metadata": {
+        "company": "Continental Systems",
+        "title": "Board Member",
+        "location": "Warsaw, Poland",
+        "joinedAt": "2026-02-27T18:46:00Z"
+      }
+    },
+    {
+      "id": "cust_070",
+      "name": "Wei Kovalenko",
+      "email": "wei.kovalenko@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Bluewave Marine",
+        "title": "Head of Partnerships",
+        "location": "Nairobi, Kenya",
+        "joinedAt": "2022-12-25T20:31:00Z"
+      }
+    },
+    {
+      "id": "cust_071",
+      "name": "Javier Evans",
+      "email": "javier_evans@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "investor",
+        "executive"
+      ],
+      "metadata": {
+        "company": "Drift Analytics",
+        "title": "Head of People",
+        "location": "Chicago, IL",
+        "joinedAt": "2025-12-11T21:45:00Z"
+      }
+    },
+    {
+      "id": "cust_072",
+      "name": "Kevin Lindqvist",
+      "email": "kevin.lindqvist@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Quantum Dynamics Inc.",
+        "title": "Portfolio Manager",
+        "location": "Lagos, Nigeria",
+        "joinedAt": "2026-11-24T22:58:00Z"
+      }
+    },
+    {
+      "id": "cust_073",
+      "name": "Hive Collective",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Hive Collective",
+        "title": "CMO",
+        "location": "Delhi, India",
+        "joinedAt": "2023-06-28T20:53:00Z"
+      }
+    },
+    {
+      "id": "cust_074",
+      "name": "Amina Nkosi",
+      "email": "amina.nkosi@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Saffron ML",
+        "title": "CISO",
+        "location": "Shanghai, China",
+        "joinedAt": "2025-05-22T04:06:00Z"
+      }
+    },
+    {
+      "id": "cust_075",
+      "name": "Lin Park",
+      "email": "lin.park@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Zenith Cloud",
+        "title": "Engineering Manager",
+        "location": "Tel Aviv, Israel",
+        "joinedAt": "2022-11-24T00:39:00Z"
+      }
+    },
+    {
+      "id": "cust_076",
+      "name": "Apex Cloud Systems",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "churn-risk",
+        "executive",
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Apex Cloud Systems",
+        "title": "Co-Founder",
+        "location": "London, UK",
+        "joinedAt": "2023-11-01T02:15:00Z"
+      }
+    },
+    {
+      "id": "cust_077",
+      "name": "Freya Phillips",
+      "email": "freyaphillips@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "startup",
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Fernride",
+        "title": "Senior Data Engineer",
+        "location": "Dublin, Ireland",
+        "joinedAt": "2023-09-18T21:04:00Z"
+      }
+    },
+    {
+      "id": "cust_078",
+      "name": "Deepa Patel",
+      "email": "deepa_patel@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Oakmont Industries",
+        "title": "General Partner",
+        "location": "Toronto, ON",
+        "joinedAt": "2023-12-23T21:56:00Z"
+      }
+    },
+    {
+      "id": "cust_079",
+      "name": "Sven Ross",
+      "email": "sven_ross@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "executive"
+      ],
+      "metadata": {
+        "company": "Cobalt Metals",
+        "title": "Senior Solutions Architect",
+        "location": "Bangalore, India",
+        "joinedAt": "2024-09-08T15:13:00Z"
+      }
+    },
+    {
+      "id": "cust_080",
+      "name": "Jennifer Grant",
+      "email": "jennifergrant@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "strategic",
+        "board-member"
+      ],
+      "metadata": {
+        "company": "Cirrus Analytics",
+        "title": "Director of Engineering",
+        "location": "Tokyo, Japan",
+        "joinedAt": "2024-12-03T04:38:00Z"
+      }
+    },
+    {
+      "id": "cust_081",
+      "name": "Magnus Holm",
+      "email": "magnusholm@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Continental Systems",
+        "title": "Consultant",
+        "location": "Zurich, Switzerland",
+        "joinedAt": "2022-09-18T16:40:00Z"
+      }
+    },
+    {
+      "id": "cust_082",
+      "name": "Phuong Holm",
+      "email": "phuongholm@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "loyal",
+        "churn-risk"
+      ],
+      "metadata": {
+        "company": "Beacon Hill Partners",
+        "title": "Associate Partner",
+        "location": "Vancouver, BC",
+        "joinedAt": "2023-08-05T19:43:00Z"
+      }
+    },
+    {
+      "id": "cust_083",
+      "name": "Kofi Mukherjee",
+      "email": "kofi_mukherjee@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "high-value"
+      ],
+      "metadata": {
+        "company": "Helix Software",
+        "title": "Partnership Manager",
+        "location": "Beijing, China",
+        "joinedAt": "2025-09-02T00:10:00Z"
+      }
+    },
+    {
+      "id": "cust_084",
+      "name": "Sven Suzuki",
+      "email": "sven_suzuki@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "new"
+      ],
+      "metadata": {
+        "company": "Meridian Technologies",
+        "title": "Director of Operations",
+        "location": "Amsterdam, Netherlands",
+        "joinedAt": "2023-09-25T05:38:00Z"
+      }
+    },
+    {
+      "id": "cust_085",
+      "name": "James Rao",
+      "email": "james.rao@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "new"
+      ],
+      "metadata": {
+        "company": "Bluewave Marine",
+        "title": "Co-Founder",
+        "location": "Melbourne, Australia",
+        "joinedAt": "2026-10-08T16:04:00Z"
+      }
+    },
+    {
+      "id": "cust_086",
+      "name": "Maya Hernandez",
+      "email": "maya_hernandez@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Vertex AI Systems",
+        "title": "Portfolio Manager",
+        "location": "Stockholm, Sweden",
+        "joinedAt": "2025-07-02T02:39:00Z"
+      }
+    },
+    {
+      "id": "cust_087",
+      "name": "Kwame Rodriguez",
+      "email": "kwame_rodriguez@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "decision-maker",
+        "strategic"
+      ],
+      "metadata": {
+        "company": "Horizon Energy",
+        "title": "Portfolio Manager",
+        "location": "Boston, MA",
+        "joinedAt": "2025-06-15T12:55:00Z"
+      }
+    },
+    {
+      "id": "cust_088",
+      "name": "Amit Wallace",
+      "email": "amitwallace@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Kindling Labs",
+        "title": "Director of Data Science",
+        "location": "Zurich, Switzerland",
+        "joinedAt": "2023-06-26T08:02:00Z"
+      }
+    },
+    {
+      "id": "cust_089",
+      "name": "Nia Le",
+      "email": "nia_le@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Sapphire Retail Group",
+        "title": "VP Sales",
+        "location": "San Francisco, CA",
+        "joinedAt": "2022-12-15T02:46:00Z"
+      }
+    },
+    {
+      "id": "cust_090",
+      "name": "Milena Shaw",
+      "email": "milena.shaw@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "churn-risk"
+      ],
+      "metadata": {
+        "company": "Orchid Hospitality",
+        "title": "CPO",
+        "location": "Los Angeles, CA",
+        "joinedAt": "2025-03-17T11:44:00Z"
+      }
+    },
+    {
+      "id": "cust_091",
+      "name": "Megan Andersen",
+      "email": "meganandersen@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Bastion Networks",
+        "title": "CTO",
+        "location": "New York, NY",
+        "joinedAt": "2025-10-07T05:28:00Z"
+      }
+    },
+    {
+      "id": "cust_092",
+      "name": "Hannah Ahmad",
+      "email": "hannah.ahmad@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "executive",
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Harbinger Capital",
+        "title": "Senior Consultant",
+        "location": "Budapest, Hungary",
+        "joinedAt": "2025-07-24T10:17:00Z"
+      }
+    },
+    {
+      "id": "cust_093",
+      "name": "Sigrid Holm",
+      "email": "sigrid_holm@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "NovaTech Solutions",
+        "title": "Managing Director",
+        "location": "Buenos Aires, Argentina",
+        "joinedAt": "2025-10-25T21:16:00Z"
+      }
+    },
+    {
+      "id": "cust_094",
+      "name": "Seo-yun Kovalenko",
+      "email": "seoyunkovalenko@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "high-value"
+      ],
+      "metadata": {
+        "company": "Catalyst Consulting",
+        "title": "Co-Founder",
+        "location": "Lagos, Nigeria",
+        "joinedAt": "2025-02-09T13:29:00Z"
+      }
+    },
+    {
+      "id": "cust_095",
+      "name": "Vanguard InfoSec",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "executive",
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Vanguard InfoSec",
+        "title": "Partnership Manager",
+        "location": "Sao Paulo, Brazil",
+        "joinedAt": "2022-06-17T16:27:00Z"
+      }
+    },
+    {
+      "id": "cust_096",
+      "name": "William Watanabe",
+      "email": "william_watanabe@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "high-value",
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Fernride",
+        "title": "Portfolio Manager",
+        "location": "Chicago, IL",
+        "joinedAt": "2024-02-06T12:46:00Z"
+      }
+    },
+    {
+      "id": "cust_097",
+      "name": "Kavitha Morris",
+      "email": "kavitha.morris@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "technical",
+        "strategic",
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Forge Strategy Group",
+        "title": "Product Manager",
+        "location": "Amsterdam, Netherlands",
+        "joinedAt": "2022-03-13T03:13:00Z"
+      }
+    },
+    {
+      "id": "cust_098",
+      "name": "Ahmed Ito",
+      "email": "ahmedito@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "vip",
+        "new"
+      ],
+      "metadata": {
+        "company": "Harbinger Capital",
+        "title": "Engineering Manager",
+        "location": "Tel Aviv, Israel",
+        "joinedAt": "2026-05-19T14:37:00Z"
+      }
+    },
+    {
+      "id": "cust_099",
+      "name": "Priya Nygaard",
+      "email": "priya_nygaard@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "loyal",
+        "vip"
+      ],
+      "metadata": {
+        "company": "Harbinger Capital",
+        "title": "VP Product",
+        "location": "Sao Paulo, Brazil",
+        "joinedAt": "2025-12-19T02:21:00Z"
+      }
+    },
+    {
+      "id": "cust_100",
+      "name": "Mark Mitchell",
+      "email": "mark.mitchell@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Kindling Labs",
+        "title": "Associate Partner",
+        "location": "Amsterdam, Netherlands",
+        "joinedAt": "2022-11-09T06:38:00Z"
+      }
+    },
+    {
+      "id": "cust_101",
+      "name": "Seo-yun Rao",
+      "email": "seoyun.rao@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "NovaCare Systems",
+        "title": "Engineering Manager",
+        "location": "Riyadh, Saudi Arabia",
+        "joinedAt": "2025-11-22T17:06:00Z"
+      }
+    },
+    {
+      "id": "cust_102",
+      "name": "Chidi Reddy",
+      "email": "chidi_reddy@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "executive"
+      ],
+      "metadata": {
+        "company": "Nimbusworks",
+        "title": "Strategy Analyst",
+        "location": "Paris, France",
+        "joinedAt": "2026-11-08T13:12:00Z"
+      }
+    },
+    {
+      "id": "cust_103",
+      "name": "Mikhail Li",
+      "email": "mikhail.li@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Cobalt Metals",
+        "title": "CTO",
+        "location": "Budapest, Hungary",
+        "joinedAt": "2023-08-01T01:41:00Z"
+      }
+    },
+    {
+      "id": "cust_104",
+      "name": "Phuong Zhang",
+      "email": "phuongzhang@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "startup"
+      ],
+      "metadata": {
+        "company": "Bastion Networks",
+        "title": "VP Marketing",
+        "location": "Toronto, ON",
+        "joinedAt": "2025-05-01T06:10:00Z"
+      }
+    },
+    {
+      "id": "cust_105",
+      "name": "William Brooks",
+      "email": "william.brooks@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "strategic"
+      ],
+      "metadata": {
+        "company": "Continental Systems",
+        "title": "VP Product",
+        "location": "Shanghai, China",
+        "joinedAt": "2023-12-11T18:57:00Z"
+      }
+    },
+    {
+      "id": "cust_106",
+      "name": "Amit Pham",
+      "email": "amit_pham@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "technical",
+        "executive"
+      ],
+      "metadata": {
+        "company": "Saffron ML",
+        "title": "Senior Product Manager",
+        "location": "Riyadh, Saudi Arabia",
+        "joinedAt": "2025-01-02T06:32:00Z"
+      }
+    },
+    {
+      "id": "cust_107",
+      "name": "Sofia Nguyen",
+      "email": "sofia.nguyen@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Crestwood Advisory",
+        "title": "CMO",
+        "location": "Los Angeles, CA",
+        "joinedAt": "2023-01-19T15:46:00Z"
+      }
+    },
+    {
+      "id": "cust_108",
+      "name": "Obi Suzuki",
+      "email": "obi.suzuki@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Drift Analytics",
+        "title": "Quantitative Analyst",
+        "location": "Seoul, South Korea",
+        "joinedAt": "2023-02-05T07:05:00Z"
+      }
+    },
+    {
+      "id": "cust_109",
+      "name": "Layla Hernandez",
+      "email": "layla.hernandez@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "enterprise",
+        "high-value"
+      ],
+      "metadata": {
+        "company": "Wren Fintech",
+        "title": "Senior Account Executive",
+        "location": "Seoul, South Korea",
+        "joinedAt": "2022-05-27T02:08:00Z"
+      }
+    },
+    {
+      "id": "cust_110",
+      "name": "Gregory Chatterjee",
+      "email": "gregory.chatterjee@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "decision-maker",
+        "churn-risk"
+      ],
+      "metadata": {
+        "company": "BioGenesis Therapeutics",
+        "title": "Engineering Manager",
+        "location": "Austin, TX",
+        "joinedAt": "2026-12-14T21:50:00Z"
+      }
+    },
+    {
+      "id": "cust_111",
+      "name": "Andrei Ivanova",
+      "email": "andrei.ivanova@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "investor",
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Kindling Labs",
+        "title": "Quantitative Analyst",
+        "location": "Mexico City, Mexico",
+        "joinedAt": "2022-07-16T01:53:00Z"
+      }
+    },
+    {
+      "id": "cust_112",
+      "name": "Zenith Cloud",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Zenith Cloud",
+        "title": "Head of People",
+        "location": "Singapore",
+        "joinedAt": "2026-03-12T18:02:00Z"
+      }
+    },
+    {
+      "id": "cust_113",
+      "name": "Deepa Holm",
+      "email": "deepa.holm@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "churn-risk"
+      ],
+      "metadata": {
+        "company": "Sequoia Peak Capital",
+        "title": "COO",
+        "location": "Berlin, Germany",
+        "joinedAt": "2023-08-15T12:35:00Z"
+      }
+    },
+    {
+      "id": "cust_114",
+      "name": "Valentina Okafor",
+      "email": "valentinaokafor@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "new",
+        "strategic"
+      ],
+      "metadata": {
+        "company": "Continental Systems",
+        "title": "Head of Partnerships",
+        "location": "Beijing, China",
+        "joinedAt": "2022-09-19T00:43:00Z"
+      }
+    },
+    {
+      "id": "cust_115",
+      "name": "Wei Reddy",
+      "email": "weireddy@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "new"
+      ],
+      "metadata": {
+        "company": "Ironshield Security",
+        "title": "Head of Design",
+        "location": "Montreal, QC",
+        "joinedAt": "2023-08-12T13:13:00Z"
+      }
+    },
+    {
+      "id": "cust_116",
+      "name": "Marcus Nakamura",
+      "email": "marcus.nakamura@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "loyal",
+        "investor"
+      ],
+      "metadata": {
+        "company": "Luminary AI",
+        "title": "Research Scientist",
+        "location": "Seattle, WA",
+        "joinedAt": "2026-06-26T11:28:00Z"
+      }
+    },
+    {
+      "id": "cust_117",
+      "name": "Hassan Nkosi",
+      "email": "hassannkosi@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Aegis Cyber Defense",
+        "title": "Customer Success Manager",
+        "location": "Sydney, Australia",
+        "joinedAt": "2026-10-07T06:22:00Z"
+      }
+    },
+    {
+      "id": "cust_118",
+      "name": "Beacon Investment Management",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "enterprise",
+        "enterprise",
+        "new"
+      ],
+      "metadata": {
+        "company": "Beacon Investment Management",
+        "title": "VP Marketing",
+        "location": "Chicago, IL",
+        "joinedAt": "2026-07-10T05:39:00Z"
+      }
+    },
+    {
+      "id": "cust_119",
+      "name": "Valentina Singh",
+      "email": "valentina.singh@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Sapphire Retail Group",
+        "title": "Principal Engineer",
+        "location": "San Francisco, CA",
+        "joinedAt": "2024-11-25T00:28:00Z"
+      }
+    },
+    {
+      "id": "cust_120",
+      "name": "Amira Watanabe",
+      "email": "amira.watanabe@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "investor"
+      ],
+      "metadata": {
+        "company": "Orchid Hospitality",
+        "title": "Quantitative Analyst",
+        "location": "Montreal, QC",
+        "joinedAt": "2022-11-24T03:36:00Z"
+      }
+    },
+    {
+      "id": "cust_121",
+      "name": "Elizabeth Crawford",
+      "email": "elizabethcrawford@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "new",
+        "startup"
+      ],
+      "metadata": {
+        "company": "Orchid Hospitality",
+        "title": "CTO",
+        "location": "Shanghai, China",
+        "joinedAt": "2025-01-17T18:03:00Z"
+      }
+    },
+    {
+      "id": "cust_122",
+      "name": "Amina Morgan",
+      "email": "amina.morgan@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Ironshield Security",
+        "title": "CMO",
+        "location": "Lagos, Nigeria",
+        "joinedAt": "2026-06-18T16:20:00Z"
+      }
+    },
+    {
+      "id": "cust_123",
+      "name": "Maria Watanabe",
+      "email": "mariawatanabe@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "technical",
+        "vip"
+      ],
+      "metadata": {
+        "company": "Bloom Wellness",
+        "title": "Product Manager",
+        "location": "Paris, France",
+        "joinedAt": "2026-08-01T04:16:00Z"
+      }
+    },
+    {
+      "id": "cust_124",
+      "name": "Elizabeth Andersen",
+      "email": "elizabeth_andersen@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Zenith Cloud",
+        "title": "VP Marketing",
+        "location": "Austin, TX",
+        "joinedAt": "2026-05-27T22:46:00Z"
+      }
+    },
+    {
+      "id": "cust_125",
+      "name": "Fernride",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Fernride",
+        "title": "VP Marketing",
+        "location": "Los Angeles, CA",
+        "joinedAt": "2026-09-19T13:41:00Z"
+      }
+    },
+    {
+      "id": "cust_126",
+      "name": "Amira Al-Rashid",
+      "email": "amiraalrashid@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "loyal",
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Granite Enterprises",
+        "title": "Customer Success Manager",
+        "location": "London, UK",
+        "joinedAt": "2025-04-08T09:40:00Z"
+      }
+    },
+    {
+      "id": "cust_127",
+      "name": "Brittany Chatterjee",
+      "email": "brittany.chatterjee@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "investor",
+        "growth"
+      ],
+      "metadata": {
+        "company": "Orchid Hospitality",
+        "title": "Investment Analyst",
+        "location": "Toronto, ON",
+        "joinedAt": "2023-08-19T01:03:00Z"
+      }
+    },
+    {
+      "id": "cust_128",
+      "name": "Ananya Suzuki",
+      "email": "ananya.suzuki@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "high-value",
+        "new"
+      ],
+      "metadata": {
+        "company": "Wren Fintech",
+        "title": "Director of Product",
+        "location": "Tokyo, Japan",
+        "joinedAt": "2025-08-07T18:53:00Z"
+      }
+    },
+    {
+      "id": "cust_129",
+      "name": "Hassan Okafor",
+      "email": "hassan.okafor@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Canvas Creative",
+        "title": "Senior Product Manager",
+        "location": "Seattle, WA",
+        "joinedAt": "2023-02-12T18:28:00Z"
+      }
+    },
+    {
+      "id": "cust_130",
+      "name": "Emily Nowak",
+      "email": "emilynowak@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "executive",
+        "new"
+      ],
+      "metadata": {
+        "company": "Continental Systems",
+        "title": "Partner",
+        "location": "Lagos, Nigeria",
+        "joinedAt": "2025-08-09T18:26:00Z"
+      }
+    },
+    {
+      "id": "cust_131",
+      "name": "Lars Pham",
+      "email": "lars.pham@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "strategic",
+        "churn-risk"
+      ],
+      "metadata": {
+        "company": "Clearpath Strategy Group",
+        "title": "Managing Director",
+        "location": "Budapest, Hungary",
+        "joinedAt": "2024-03-20T23:16:00Z"
+      }
+    },
+    {
+      "id": "cust_132",
+      "name": "Amara Novak",
+      "email": "amaranovak@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Redwood Manufacturing",
+        "title": "Technical Program Manager",
+        "location": "Paris, France",
+        "joinedAt": "2022-07-11T19:55:00Z"
+      }
+    },
+    {
+      "id": "cust_133",
+      "name": "Erik Pham",
+      "email": "erikpham@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "investor"
+      ],
+      "metadata": {
+        "company": "Pacifica Logistics",
+        "title": "Advisory Board Member",
+        "location": "Montreal, QC",
+        "joinedAt": "2022-06-08T17:51:00Z"
+      }
+    },
+    {
+      "id": "cust_134",
+      "name": "Cumulus SaaS",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "enterprise",
+        "influencer",
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Cumulus SaaS",
+        "title": "Account Executive",
+        "location": "Stockholm, Sweden",
+        "joinedAt": "2025-02-19T04:28:00Z"
+      }
+    },
+    {
+      "id": "cust_135",
+      "name": "Priya El-Amin",
+      "email": "priyaelamin@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Forge Strategy Group",
+        "title": "Senior Consultant",
+        "location": "London, UK",
+        "joinedAt": "2022-10-06T11:03:00Z"
+      }
+    },
+    {
+      "id": "cust_136",
+      "name": "Sunita Foster",
+      "email": "sunita.foster@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "growth"
+      ],
+      "metadata": {
+        "company": "Beacon Hill Partners",
+        "title": "CFO",
+        "location": "Chicago, IL",
+        "joinedAt": "2022-10-06T14:28:00Z"
+      }
+    },
+    {
+      "id": "cust_137",
+      "name": "Deepa Suzuki",
+      "email": "deepa_suzuki@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Optima Advisory",
+        "title": "Board Member",
+        "location": "Bangalore, India",
+        "joinedAt": "2024-09-17T18:14:00Z"
+      }
+    },
+    {
+      "id": "cust_138",
+      "name": "Camila Peterson",
+      "email": "camilapeterson@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "executive",
+        "new"
+      ],
+      "metadata": {
+        "company": "Quantum Dynamics Inc.",
+        "title": "Advisory Board Member",
+        "location": "Washington, DC",
+        "joinedAt": "2024-03-08T21:34:00Z"
+      }
+    },
+    {
+      "id": "cust_139",
+      "name": "Cam Ferguson",
+      "email": "cam.ferguson@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "new"
+      ],
+      "metadata": {
+        "company": "Beacon Hill Partners",
+        "title": "VP Product",
+        "location": "Denver, CO",
+        "joinedAt": "2022-11-23T15:23:00Z"
+      }
+    },
+    {
+      "id": "cust_140",
+      "name": "Sofia Kobayashi",
+      "email": "sofia_kobayashi@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "new"
+      ],
+      "metadata": {
+        "company": "Drift Analytics",
+        "title": "VP Operations",
+        "location": "Chicago, IL",
+        "joinedAt": "2026-09-19T05:48:00Z"
+      }
+    },
+    {
+      "id": "cust_141",
+      "name": "Chidi Liu",
+      "email": "chidiliu@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "technical"
+      ],
+      "metadata": {
+        "company": "BioGenesis Therapeutics",
+        "title": "VP Marketing",
+        "location": "Delhi, India",
+        "joinedAt": "2025-08-18T14:50:00Z"
+      }
+    },
+    {
+      "id": "cust_142",
+      "name": "Sentinel Threat Labs",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Sentinel Threat Labs",
+        "title": "Principal Engineer",
+        "location": "Portland, OR",
+        "joinedAt": "2023-06-16T17:46:00Z"
+      }
+    },
+    {
+      "id": "cust_143",
+      "name": "Robert Singh",
+      "email": "robertsingh@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "investor",
+        "high-value",
+        "new"
+      ],
+      "metadata": {
+        "company": "Meridian Ventures",
+        "title": "Director of Sales",
+        "location": "Amsterdam, Netherlands",
+        "joinedAt": "2023-08-16T07:15:00Z"
+      }
+    },
+    {
+      "id": "cust_144",
+      "name": "Rajesh Chen",
+      "email": "rajesh.chen@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "vip"
+      ],
+      "metadata": {
+        "company": "Nimbusworks",
+        "title": "CMO",
+        "location": "Seoul, South Korea",
+        "joinedAt": "2022-06-08T03:25:00Z"
+      }
+    },
+    {
+      "id": "cust_145",
+      "name": "Christopher Sato",
+      "email": "christophersato@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "high-value"
+      ],
+      "metadata": {
+        "company": "Granite Enterprises",
+        "title": "Senior Software Engineer",
+        "location": "Budapest, Hungary",
+        "joinedAt": "2025-11-21T14:52:00Z"
+      }
+    },
+    {
+      "id": "cust_146",
+      "name": "Ryan Reddy",
+      "email": "ryan_reddy@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "startup",
+        "new"
+      ],
+      "metadata": {
+        "company": "Horizon Energy",
+        "title": "VP Sales",
+        "location": "Paris, France",
+        "joinedAt": "2025-01-19T15:55:00Z"
+      }
+    },
+    {
+      "id": "cust_147",
+      "name": "Sven Martinez",
+      "email": "svenmartinez@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Hive Collective",
+        "title": "Head of Partnerships",
+        "location": "New York, NY",
+        "joinedAt": "2026-08-16T22:03:00Z"
+      }
+    },
+    {
+      "id": "cust_148",
+      "name": "Ji-woo Sato",
+      "email": "jiwoo_sato@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Oakmont Industries",
+        "title": "Senior Solutions Architect",
+        "location": "Dublin, Ireland",
+        "joinedAt": "2025-09-23T18:15:00Z"
+      }
+    },
+    {
+      "id": "cust_149",
+      "name": "James Holm",
+      "email": "james.holm@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Prism Digital",
+        "title": "VP Marketing",
+        "location": "Cape Town, South Africa",
+        "joinedAt": "2024-03-10T23:55:00Z"
+      }
+    },
+    {
+      "id": "cust_150",
+      "name": "Sofia Sullivan",
+      "email": "sofia_sullivan@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "churn-risk",
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Atlas Capital Partners",
+        "title": "VP Operations",
+        "location": "Amsterdam, Netherlands",
+        "joinedAt": "2025-01-03T01:15:00Z"
+      }
+    },
+    {
+      "id": "cust_151",
+      "name": "Javier Le",
+      "email": "javier.le@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "strategic"
+      ],
+      "metadata": {
+        "company": "Wren Fintech",
+        "title": "Senior Solutions Architect",
+        "location": "Nairobi, Kenya",
+        "joinedAt": "2026-12-16T18:58:00Z"
+      }
+    },
+    {
+      "id": "cust_152",
+      "name": "Jason Sullivan",
+      "email": "jason.sullivan@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "churn-risk"
+      ],
+      "metadata": {
+        "company": "Sequoia Peak Capital",
+        "title": "Principal Engineer",
+        "location": "Amsterdam, Netherlands",
+        "joinedAt": "2023-02-20T17:33:00Z"
+      }
+    },
+    {
+      "id": "cust_153",
+      "name": "Sven Collins",
+      "email": "svencollins@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "new"
+      ],
+      "metadata": {
+        "company": "Bluewave Marine",
+        "title": "Senior Software Engineer",
+        "location": "Boston, MA",
+        "joinedAt": "2023-09-27T11:22:00Z"
+      }
+    },
+    {
+      "id": "cust_154",
+      "name": "Katya Novak",
+      "email": "katyanovak@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "churn-risk",
+        "new"
+      ],
+      "metadata": {
+        "company": "Sterling Finance Group",
+        "title": "Senior Product Manager",
+        "location": "Nairobi, Kenya",
+        "joinedAt": "2025-02-17T17:07:00Z"
+      }
+    },
+    {
+      "id": "cust_155",
+      "name": "Alexandra Evans",
+      "email": "alexandra.evans@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Sequoia Peak Capital",
+        "title": "Head of Growth",
+        "location": "Zurich, Switzerland",
+        "joinedAt": "2026-11-07T18:09:00Z"
+      }
+    },
+    {
+      "id": "cust_156",
+      "name": "Bao Park",
+      "email": "bao.park@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "new"
+      ],
+      "metadata": {
+        "company": "Summit Holdings",
+        "title": "Solutions Consultant",
+        "location": "Montreal, QC",
+        "joinedAt": "2026-11-03T03:13:00Z"
+      }
+    },
+    {
+      "id": "cust_157",
+      "name": "Archangel Studios",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "growth",
+        "board-member",
+        "enterprise",
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Archangel Studios",
+        "title": "Managing Partner",
+        "location": "Hong Kong",
+        "joinedAt": "2026-01-20T16:20:00Z"
+      }
+    },
+    {
+      "id": "cust_158",
+      "name": "Mosaic Media",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "board-member",
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Mosaic Media",
+        "title": "Advisory Board Member",
+        "location": "Washington, DC",
+        "joinedAt": "2023-03-13T11:09:00Z"
+      }
+    },
+    {
+      "id": "cust_159",
+      "name": "Natalie Rao",
+      "email": "natalierao@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "executive",
+        "vip"
+      ],
+      "metadata": {
+        "company": "Vanguard InfoSec",
+        "title": "CFO",
+        "location": "Cape Town, South Africa",
+        "joinedAt": "2026-02-01T02:08:00Z"
+      }
+    },
+    {
+      "id": "cust_160",
+      "name": "Carlos Kozlov",
+      "email": "carlos_kozlov@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "decision-maker",
+        "churn-risk"
+      ],
+      "metadata": {
+        "company": "Saffron ML",
+        "title": "Customer Success Manager",
+        "location": "Lagos, Nigeria",
+        "joinedAt": "2023-02-16T10:54:00Z"
+      }
+    },
+    {
+      "id": "cust_161",
+      "name": "Valentina Nkosi",
+      "email": "valentina_nkosi@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Canvas Creative",
+        "title": "Product Manager",
+        "location": "Boston, MA",
+        "joinedAt": "2022-05-07T10:57:00Z"
+      }
+    },
+    {
+      "id": "cust_162",
+      "name": "Pinnacle Asset Management",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "startup",
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Pinnacle Asset Management",
+        "title": "Senior Solutions Architect",
+        "location": "Beijing, China",
+        "joinedAt": "2024-03-05T16:26:00Z"
+      }
+    },
+    {
+      "id": "cust_163",
+      "name": "Mikhail Stewart",
+      "email": "mikhail.stewart@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "NovaCare Systems",
+        "title": "VP Strategy",
+        "location": "Washington, DC",
+        "joinedAt": "2022-05-08T19:06:00Z"
+      }
+    },
+    {
+      "id": "cust_164",
+      "name": "Min-jun Chen",
+      "email": "minjunchen@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "investor"
+      ],
+      "metadata": {
+        "company": "Nimbusworks",
+        "title": "Investment Analyst",
+        "location": "Nairobi, Kenya",
+        "joinedAt": "2023-04-23T23:17:00Z"
+      }
+    },
+    {
+      "id": "cust_165",
+      "name": "Amit Nair",
+      "email": "amit_nair@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "enterprise",
+        "decision-maker"
+      ],
+      "metadata": {
+        "company": "Bluewave Marine",
+        "title": "Partnership Manager",
+        "location": "Buenos Aires, Argentina",
+        "joinedAt": "2023-01-11T17:35:00Z"
+      }
+    },
+    {
+      "id": "cust_166",
+      "name": "Amara Mitchell",
+      "email": "amaramitchell@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Zenith Cloud",
+        "title": "CISO",
+        "location": "Lagos, Nigeria",
+        "joinedAt": "2026-10-08T14:52:00Z"
+      }
+    },
+    {
+      "id": "cust_167",
+      "name": "Noor Shaw",
+      "email": "noor.shaw@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "technical",
+        "growth"
+      ],
+      "metadata": {
+        "company": "Catalyst Consulting",
+        "title": "Advisory Board Member",
+        "location": "Riyadh, Saudi Arabia",
+        "joinedAt": "2026-08-14T12:44:00Z"
+      }
+    },
+    {
+      "id": "cust_168",
+      "name": "Luis Petrov",
+      "email": "luispetrov@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Vertex AI Systems",
+        "title": "Senior Solutions Architect",
+        "location": "London, UK",
+        "joinedAt": "2026-02-22T16:55:00Z"
+      }
+    },
+    {
+      "id": "cust_169",
+      "name": "Akiko Farouk",
+      "email": "akiko_farouk@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "high-value",
+        "new"
+      ],
+      "metadata": {
+        "company": "Terravolt Power",
+        "title": "Senior Product Manager",
+        "location": "Vancouver, BC",
+        "joinedAt": "2023-01-25T07:57:00Z"
+      }
+    },
+    {
+      "id": "cust_170",
+      "name": "Rachel Watanabe",
+      "email": "rachelwatanabe@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "churn-risk"
+      ],
+      "metadata": {
+        "company": "Aegis Cyber Defense",
+        "title": "Risk Manager",
+        "location": "Cape Town, South Africa",
+        "joinedAt": "2024-08-21T13:57:00Z"
+      }
+    },
+    {
+      "id": "cust_171",
+      "name": "Christopher Tran",
+      "email": "christopher_tran@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Zenith Cloud",
+        "title": "Founder",
+        "location": "Montreal, QC",
+        "joinedAt": "2026-02-01T00:39:00Z"
+      }
+    },
+    {
+      "id": "cust_172",
+      "name": "Omar Torres",
+      "email": "omar_torres@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Drift Analytics",
+        "title": "Senior Account Executive",
+        "location": "Mexico City, Mexico",
+        "joinedAt": "2024-01-03T22:21:00Z"
+      }
+    },
+    {
+      "id": "cust_173",
+      "name": "Everest Corp",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "growth",
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Everest Corp",
+        "title": "Managing Director",
+        "location": "Budapest, Hungary",
+        "joinedAt": "2022-12-08T22:22:00Z"
+      }
+    },
+    {
+      "id": "cust_174",
+      "name": "Vanguard InfoSec",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Vanguard InfoSec",
+        "title": "Staff Engineer",
+        "location": "Dubai, UAE",
+        "joinedAt": "2025-03-02T02:31:00Z"
+      }
+    },
+    {
+      "id": "cust_175",
+      "name": "Brittany Edwards",
+      "email": "brittany.edwards@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Bloom Wellness",
+        "title": "Director of Data Science",
+        "location": "San Francisco, CA",
+        "joinedAt": "2025-05-24T03:17:00Z"
+      }
+    },
+    {
+      "id": "cust_176",
+      "name": "Katya Bui",
+      "email": "katya.bui@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "decision-maker",
+        "churn-risk"
+      ],
+      "metadata": {
+        "company": "Arcadia Systems",
+        "title": "CTO",
+        "location": "Stockholm, Sweden",
+        "joinedAt": "2026-11-01T16:38:00Z"
+      }
+    },
+    {
+      "id": "cust_177",
+      "name": "Priya Edwards",
+      "email": "priya.edwards@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "new"
+      ],
+      "metadata": {
+        "company": "Vanguard InfoSec",
+        "title": "VP Strategy",
+        "location": "Lagos, Nigeria",
+        "joinedAt": "2025-05-17T17:46:00Z"
+      }
+    },
+    {
+      "id": "cust_178",
+      "name": "Camila Patel",
+      "email": "camila_patel@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Wren Fintech",
+        "title": "Director of Engineering",
+        "location": "Stockholm, Sweden",
+        "joinedAt": "2024-11-03T11:43:00Z"
+      }
+    },
+    {
+      "id": "cust_179",
+      "name": "Natalie Rao",
+      "email": "natalie_rao@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "startup"
+      ],
+      "metadata": {
+        "company": "Sequoia Peak Capital",
+        "title": "Portfolio Manager",
+        "location": "Austin, TX",
+        "joinedAt": "2025-01-08T05:09:00Z"
+      }
+    },
+    {
+      "id": "cust_180",
+      "name": "Kevin Suzuki",
+      "email": "kevin_suzuki@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "high-value",
+        "vip"
+      ],
+      "metadata": {
+        "company": "Cirrus Analytics",
+        "title": "Director of Sales",
+        "location": "Sydney, Australia",
+        "joinedAt": "2022-12-23T20:45:00Z"
+      }
+    },
+    {
+      "id": "cust_181",
+      "name": "Uyen Wallace",
+      "email": "uyenwallace@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "strategic"
+      ],
+      "metadata": {
+        "company": "Pinnacle Asset Management",
+        "title": "Senior Consultant",
+        "location": "Beijing, China",
+        "joinedAt": "2025-06-19T15:01:00Z"
+      }
+    },
+    {
+      "id": "cust_182",
+      "name": "Jun Kim",
+      "email": "jun_kim@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "strategic",
+        "high-value"
+      ],
+      "metadata": {
+        "company": "Vanguard InfoSec",
+        "title": "CTO",
+        "location": "Berlin, Germany",
+        "joinedAt": "2023-12-25T07:04:00Z"
+      }
+    },
+    {
+      "id": "cust_183",
+      "name": "Yuki Liu",
+      "email": "yuki_liu@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Meridian Technologies",
+        "title": "Head of Partnerships",
+        "location": "Dublin, Ireland",
+        "joinedAt": "2025-10-18T17:57:00Z"
+      }
+    },
+    {
+      "id": "cust_184",
+      "name": "Fatima Zayed",
+      "email": "fatima.zayed@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "technical"
+      ],
+      "metadata": {
+        "company": "Canvas Creative",
+        "title": "VP Operations",
+        "location": "Mexico City, Mexico",
+        "joinedAt": "2026-08-01T08:49:00Z"
+      }
+    },
+    {
+      "id": "cust_185",
+      "name": "Zuri Foster",
+      "email": "zuri_foster@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Catalyst Consulting",
+        "title": "Data Scientist",
+        "location": "Austin, TX",
+        "joinedAt": "2022-04-16T19:19:00Z"
+      }
+    },
+    {
+      "id": "cust_186",
+      "name": "Ahmed El-Amin",
+      "email": "ahmed_elamin@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "startup"
+      ],
+      "metadata": {
+        "company": "PulseHealth Technologies",
+        "title": "COO",
+        "location": "New York, NY",
+        "joinedAt": "2024-06-24T02:22:00Z"
+      }
+    },
+    {
+      "id": "cust_187",
+      "name": "Ironshield Security",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "enterprise",
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Ironshield Security",
+        "title": "Engineering Manager",
+        "location": "Boston, MA",
+        "joinedAt": "2022-10-17T08:30:00Z"
+      }
+    },
+    {
+      "id": "cust_188",
+      "name": "Wren Fintech",
+      "email": null,
+      "avatar": null,
+      "type": "organization",
+      "tags": [
+        "investor",
+        "enterprise",
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Wren Fintech",
+        "title": "Director of Product",
+        "location": "Boston, MA",
+        "joinedAt": "2026-06-04T06:48:00Z"
+      }
+    },
+    {
+      "id": "cust_189",
+      "name": "Lauren Crawford",
+      "email": "lauren_crawford@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "churn-risk",
+        "influencer"
+      ],
+      "metadata": {
+        "company": "Pacifica Logistics",
+        "title": "VP Strategy",
+        "location": "Amsterdam, Netherlands",
+        "joinedAt": "2022-10-01T20:59:00Z"
+      }
+    },
+    {
+      "id": "cust_190",
+      "name": "Wei Sato",
+      "email": "weisato@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "vip"
+      ],
+      "metadata": {
+        "company": "Aegis Cyber Defense",
+        "title": "Senior Product Manager",
+        "location": "Denver, CO",
+        "joinedAt": "2026-12-16T17:16:00Z"
+      }
+    },
+    {
+      "id": "cust_191",
+      "name": "Katherine Kowalski",
+      "email": "katherine.kowalski@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "startup",
+        "high-value",
+        "new"
+      ],
+      "metadata": {
+        "company": "Cobalt Metals",
+        "title": "Solutions Consultant",
+        "location": "Nairobi, Kenya",
+        "joinedAt": "2022-04-24T05:45:00Z"
+      }
+    },
+    {
+      "id": "cust_192",
+      "name": "Oksana Chen",
+      "email": "oksana_chen@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Aether Systems",
+        "title": "Senior Consultant",
+        "location": "Berlin, Germany",
+        "joinedAt": "2025-03-17T14:28:00Z"
+      }
+    },
+    {
+      "id": "cust_193",
+      "name": "Ingrid Torres",
+      "email": "ingrid_torres@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Continental Systems",
+        "title": "Head of People",
+        "location": "Mumbai, India",
+        "joinedAt": "2026-09-12T15:10:00Z"
+      }
+    },
+    {
+      "id": "cust_194",
+      "name": "Elizabeth Li",
+      "email": "elizabeth_li@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Zenith Cloud",
+        "title": "Board Member",
+        "location": "New York, NY",
+        "joinedAt": "2025-09-14T12:10:00Z"
+      }
+    },
+    {
+      "id": "cust_195",
+      "name": "Lin Mansour",
+      "email": "linmansour@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "new"
+      ],
+      "metadata": {
+        "company": "Nimbusworks",
+        "title": "Advisory Board Member",
+        "location": "Seoul, South Korea",
+        "joinedAt": "2023-07-10T19:23:00Z"
+      }
+    },
+    {
+      "id": "cust_196",
+      "name": "Sofia Nguyen",
+      "email": "sofia.nguyen@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "churn-risk",
+        "startup"
+      ],
+      "metadata": {
+        "company": "Vertex AI Systems",
+        "title": "Risk Manager",
+        "location": "Delhi, India",
+        "joinedAt": "2024-09-11T07:23:00Z"
+      }
+    },
+    {
+      "id": "cust_197",
+      "name": "Min-jun Park",
+      "email": "minjunpark@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "executive"
+      ],
+      "metadata": {
+        "company": "Sapphire Retail Group",
+        "title": "Risk Manager",
+        "location": "Berlin, Germany",
+        "joinedAt": "2022-05-19T07:46:00Z"
+      }
+    },
+    {
+      "id": "cust_198",
+      "name": "Prakash Vo",
+      "email": "prakashvo@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Quantum Dynamics Inc.",
+        "title": "Portfolio Manager",
+        "location": "Mexico City, Mexico",
+        "joinedAt": "2024-04-19T13:57:00Z"
+      }
+    },
+    {
+      "id": "cust_199",
+      "name": "Richard Rao",
+      "email": "richard.rao@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "vip",
+        "loyal",
+        "new"
+      ],
+      "metadata": {
+        "company": "Summit Holdings",
+        "title": "Head of Partnerships",
+        "location": "Prague, Czech Republic",
+        "joinedAt": "2023-10-16T10:31:00Z"
+      }
+    },
+    {
+      "id": "cust_200",
+      "name": "Phuong Martinez",
+      "email": "phuong.martinez@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "enterprise"
+      ],
+      "metadata": {
+        "company": "Stratos Platform",
+        "title": "Customer Success Manager",
+        "location": "Toronto, ON",
+        "joinedAt": "2025-12-07T23:33:00Z"
+      }
+    },
+    {
+      "id": "cust_201",
+      "name": "Thai Kozlov",
+      "email": "thai.kozlov@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "growth"
+      ],
+      "metadata": {
+        "company": "Meridian Technologies",
+        "title": "Head of People",
+        "location": "Delhi, India",
+        "joinedAt": "2024-10-16T04:25:00Z"
+      }
+    },
+    {
+      "id": "cust_202",
+      "name": "Ahmed Watanabe",
+      "email": "ahmedwatanabe@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "new"
+      ],
+      "metadata": {
+        "company": "Archangel Studios",
+        "title": "VP Product",
+        "location": "Lagos, Nigeria",
+        "joinedAt": "2025-01-23T00:34:00Z"
+      }
+    },
+    {
+      "id": "cust_203",
+      "name": "Sven Kovalenko",
+      "email": "sven_kovalenko@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Ironshield Security",
+        "title": "Partner",
+        "location": "London, UK",
+        "joinedAt": "2025-09-27T19:39:00Z"
+      }
+    },
+    {
+      "id": "cust_204",
+      "name": "Mikhail Martinez",
+      "email": "mikhail.martinez@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "churn-risk"
+      ],
+      "metadata": {
+        "company": "Verita Medical",
+        "title": "Engineering Manager",
+        "location": "Mexico City, Mexico",
+        "joinedAt": "2025-11-18T08:25:00Z"
+      }
+    },
+    {
+      "id": "cust_205",
+      "name": "Lauren Nygaard",
+      "email": "lauren.nygaard@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "technical"
+      ],
+      "metadata": {
+        "company": "Meridian Technologies",
+        "title": "Managing Partner",
+        "location": "Dublin, Ireland",
+        "joinedAt": "2025-10-06T02:37:00Z"
+      }
+    },
+    {
+      "id": "cust_206",
+      "name": "Deepa Brooks",
+      "email": "deepa.brooks@gmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "startup"
+      ],
+      "metadata": {
+        "company": "Prism Digital",
+        "title": "VP Engineering",
+        "location": "Washington, DC",
+        "joinedAt": "2025-02-05T19:52:00Z"
+      }
+    },
+    {
+      "id": "cust_207",
+      "name": "Sung-ho Li",
+      "email": "sungho_li@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Nimbus Data Co.",
+        "title": "Senior Software Engineer",
+        "location": "Sydney, Australia",
+        "joinedAt": "2026-01-13T08:44:00Z"
+      }
+    },
+    {
+      "id": "cust_208",
+      "name": "Ashley Wallace",
+      "email": "ashley_wallace@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "BioGenesis Therapeutics",
+        "title": "Senior Consultant",
+        "location": "Seattle, WA",
+        "joinedAt": "2025-02-15T08:12:00Z"
+      }
+    },
+    {
+      "id": "cust_209",
+      "name": "Nisha Kumar",
+      "email": "nisha_kumar@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "vip",
+        "technical",
+        "new"
+      ],
+      "metadata": {
+        "company": "Quantum Dynamics Inc.",
+        "title": "Partnership Manager",
+        "location": "Prague, Czech Republic",
+        "joinedAt": "2025-10-20T09:16:00Z"
+      }
+    },
+    {
+      "id": "cust_210",
+      "name": "Brittany Kumar",
+      "email": "brittanykumar@icloud.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "churn-risk",
+        "decision-maker"
+      ],
+      "metadata": {
+        "company": "Sequoia Peak Capital",
+        "title": "Head of Partnerships",
+        "location": "Lagos, Nigeria",
+        "joinedAt": "2023-08-01T16:36:00Z"
+      }
+    },
+    {
+      "id": "cust_211",
+      "name": "Maria Sato",
+      "email": "maria.sato@protonmail.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [
+        "new",
+        "loyal"
+      ],
+      "metadata": {
+        "company": "Kindling Labs",
+        "title": "CFO",
+        "location": "Dubai, UAE",
+        "joinedAt": "2026-11-06T19:02:00Z"
+      }
+    },
+    {
+      "id": "cust_212",
+      "name": "Emily Chatterjee",
+      "email": "emilychatterjee@outlook.com",
+      "avatar": null,
+      "type": "individual",
+      "tags": [],
+      "metadata": {
+        "company": "Forge Strategy Group",
+        "title": "Account Executive",
+        "location": "Portland, OR",
+        "joinedAt": "2022-01-01T14:31:00Z"
+      }
+    }
+  ],
+  "links": [
+    {
+      "source": "cust_001",
+      "target": "cust_002",
+      "type": "mentor",
+      "strength": 0.63,
+      "since": "2026-09-03",
+      "metadata": {}
+    },
+    {
+      "source": "cust_001",
+      "target": "cust_003",
+      "type": "family",
+      "strength": 0.48,
+      "since": "2025-05-02",
+      "metadata": {}
+    },
+    {
+      "source": "cust_001",
+      "target": "cust_004",
+      "type": "partner",
+      "strength": 0.34,
+      "since": "2026-10-03",
+      "metadata": {}
+    },
+    {
+      "source": "cust_001",
+      "target": "cust_005",
+      "type": "alumni",
+      "strength": 0.46,
+      "since": "2025-11-21",
+      "metadata": {}
+    },
+    {
+      "source": "cust_001",
+      "target": "cust_006",
+      "type": "investor",
+      "strength": 0.43,
+      "since": "2024-03-11",
+      "metadata": {}
+    },
+    {
+      "source": "cust_001",
+      "target": "cust_007",
+      "type": "vendor",
+      "strength": 0.36,
+      "since": "2023-12-06",
+      "metadata": {}
+    },
+    {
+      "source": "cust_001",
+      "target": "cust_008",
+      "type": "investor",
+      "strength": 0.46,
+      "since": "2023-02-21",
+      "metadata": {}
+    },
+    {
+      "source": "cust_001",
+      "target": "cust_009",
+      "type": "friend",
+      "strength": 0.74,
+      "since": "2026-12-04",
+      "metadata": {}
+    },
+    {
+      "source": "cust_002",
+      "target": "cust_010",
+      "type": "alumni",
+      "strength": 0.59,
+      "since": "2024-02-22",
+      "metadata": {}
+    },
+    {
+      "source": "cust_002",
+      "target": "cust_011",
+      "type": "investor",
+      "strength": 0.79,
+      "since": "2026-07-02",
+      "metadata": {}
+    },
+    {
+      "source": "cust_002",
+      "target": "cust_012",
+      "type": "advisor",
+      "strength": 0.91,
+      "since": "2026-06-14",
+      "metadata": {}
+    },
+    {
+      "source": "cust_003",
+      "target": "cust_013",
+      "type": "alumni",
+      "strength": 0.98,
+      "since": "2024-04-28",
+      "metadata": {}
+    },
+    {
+      "source": "cust_003",
+      "target": "cust_014",
+      "type": "family",
+      "strength": 0.54,
+      "since": "2025-08-14",
+      "metadata": {}
+    },
+    {
+      "source": "cust_003",
+      "target": "cust_015",
+      "type": "alumni",
+      "strength": 0.22,
+      "since": "2022-04-20",
+      "metadata": {}
+    },
+    {
+      "source": "cust_003",
+      "target": "cust_016",
+      "type": "colleague",
+      "strength": 0.9,
+      "since": "2024-07-22",
+      "metadata": {}
+    },
+    {
+      "source": "cust_004",
+      "target": "cust_017",
+      "type": "partner",
+      "strength": 0.9,
+      "since": "2024-06-09",
+      "metadata": {}
+    },
+    {
+      "source": "cust_004",
+      "target": "cust_018",
+      "type": "advisor",
+      "strength": 0.94,
+      "since": "2025-09-21",
+      "metadata": {}
+    },
+    {
+      "source": "cust_004",
+      "target": "cust_019",
+      "type": "family",
+      "strength": 0.65,
+      "since": "2025-10-24",
+      "metadata": {}
+    },
+    {
+      "source": "cust_004",
+      "target": "cust_020",
+      "type": "family",
+      "strength": 0.46,
+      "since": "2026-09-12",
+      "metadata": {}
+    },
+    {
+      "source": "cust_005",
+      "target": "cust_021",
+      "type": "colleague",
+      "strength": 0.97,
+      "since": "2023-11-16",
+      "metadata": {}
+    },
+    {
+      "source": "cust_005",
+      "target": "cust_022",
+      "type": "mentor",
+      "strength": 0.65,
+      "since": "2026-02-20",
+      "metadata": {}
+    },
+    {
+      "source": "cust_005",
+      "target": "cust_023",
+      "type": "friend",
+      "strength": 0.35,
+      "since": "2026-03-11",
+      "metadata": {}
+    },
+    {
+      "source": "cust_006",
+      "target": "cust_024",
+      "type": "vendor",
+      "strength": 0.55,
+      "since": "2026-06-28",
+      "metadata": {}
+    },
+    {
+      "source": "cust_006",
+      "target": "cust_025",
+      "type": "investor",
+      "strength": 0.8,
+      "since": "2024-01-19",
+      "metadata": {}
+    },
+    {
+      "source": "cust_006",
+      "target": "cust_026",
+      "type": "investor",
+      "strength": 0.84,
+      "since": "2025-12-07",
+      "metadata": {}
+    },
+    {
+      "source": "cust_006",
+      "target": "cust_027",
+      "type": "investor",
+      "strength": 0.27,
+      "since": "2025-02-03",
+      "metadata": {}
+    },
+    {
+      "source": "cust_007",
+      "target": "cust_028",
+      "type": "partner",
+      "strength": 0.35,
+      "since": "2024-09-17",
+      "metadata": {}
+    },
+    {
+      "source": "cust_007",
+      "target": "cust_029",
+      "type": "partner",
+      "strength": 0.51,
+      "since": "2025-10-28",
+      "metadata": {}
+    },
+    {
+      "source": "cust_007",
+      "target": "cust_030",
+      "type": "mentor",
+      "strength": 0.65,
+      "since": "2026-09-15",
+      "metadata": {}
+    },
+    {
+      "source": "cust_008",
+      "target": "cust_031",
+      "type": "colleague",
+      "strength": 0.75,
+      "since": "2025-06-15",
+      "metadata": {}
+    },
+    {
+      "source": "cust_008",
+      "target": "cust_032",
+      "type": "partner",
+      "strength": 0.93,
+      "since": "2025-04-28",
+      "metadata": {}
+    },
+    {
+      "source": "cust_008",
+      "target": "cust_033",
+      "type": "investor",
+      "strength": 0.85,
+      "since": "2025-10-28",
+      "metadata": {}
+    },
+    {
+      "source": "cust_009",
+      "target": "cust_034",
+      "type": "friend",
+      "strength": 0.94,
+      "since": "2024-06-09",
+      "metadata": {}
+    },
+    {
+      "source": "cust_009",
+      "target": "cust_035",
+      "type": "vendor",
+      "strength": 0.55,
+      "since": "2025-07-08",
+      "metadata": {}
+    },
+    {
+      "source": "cust_009",
+      "target": "cust_036",
+      "type": "client",
+      "strength": 0.25,
+      "since": "2025-01-09",
+      "metadata": {}
+    },
+    {
+      "source": "cust_014",
+      "target": "cust_023",
+      "type": "colleague",
+      "strength": 0.6,
+      "since": "2023-07-06",
+      "metadata": {}
+    },
+    {
+      "source": "cust_015",
+      "target": "cust_024",
+      "type": "colleague",
+      "strength": 0.58,
+      "since": "2024-10-07",
+      "metadata": {}
+    },
+    {
+      "source": "cust_034",
+      "target": "cust_019",
+      "type": "colleague",
+      "strength": 0.26,
+      "since": "2023-07-23",
+      "metadata": {}
+    },
+    {
+      "source": "cust_034",
+      "target": "cust_018",
+      "type": "colleague",
+      "strength": 0.73,
+      "since": "2024-10-23",
+      "metadata": {}
+    },
+    {
+      "source": "cust_028",
+      "target": "cust_021",
+      "type": "colleague",
+      "strength": 0.41,
+      "since": "2025-12-04",
+      "metadata": {}
+    },
+    {
+      "source": "cust_031",
+      "target": "cust_018",
+      "type": "colleague",
+      "strength": 0.48,
+      "since": "2026-07-06",
+      "metadata": {}
+    },
+    {
+      "source": "cust_010",
+      "target": "cust_037",
+      "type": "advisor",
+      "strength": 0.57,
+      "since": "2026-03-27",
+      "metadata": {}
+    },
+    {
+      "source": "cust_010",
+      "target": "cust_038",
+      "type": "advisor",
+      "strength": 0.74,
+      "since": "2025-11-13",
+      "metadata": {}
+    },
+    {
+      "source": "cust_010",
+      "target": "cust_039",
+      "type": "family",
+      "strength": 0.27,
+      "since": "2023-01-03",
+      "metadata": {}
+    },
+    {
+      "source": "cust_011",
+      "target": "cust_040",
+      "type": "investor",
+      "strength": 0.4,
+      "since": "2023-03-14",
+      "metadata": {}
+    },
+    {
+      "source": "cust_011",
+      "target": "cust_041",
+      "type": "investor",
+      "strength": 0.32,
+      "since": "2026-02-03",
+      "metadata": {}
+    },
+    {
+      "source": "cust_011",
+      "target": "cust_042",
+      "type": "colleague",
+      "strength": 0.76,
+      "since": "2024-02-07",
+      "metadata": {}
+    },
+    {
+      "source": "cust_012",
+      "target": "cust_043",
+      "type": "partner",
+      "strength": 0.62,
+      "since": "2025-02-03",
+      "metadata": {}
+    },
+    {
+      "source": "cust_012",
+      "target": "cust_044",
+      "type": "vendor",
+      "strength": 0.22,
+      "since": "2024-04-15",
+      "metadata": {}
+    },
+    {
+      "source": "cust_013",
+      "target": "cust_045",
+      "type": "friend",
+      "strength": 0.25,
+      "since": "2025-09-01",
+      "metadata": {}
+    },
+    {
+      "source": "cust_013",
+      "target": "cust_046",
+      "type": "advisor",
+      "strength": 0.24,
+      "since": "2026-03-16",
+      "metadata": {}
+    },
+    {
+      "source": "cust_014",
+      "target": "cust_047",
+      "type": "advisor",
+      "strength": 0.53,
+      "since": "2022-02-10",
+      "metadata": {}
+    },
+    {
+      "source": "cust_014",
+      "target": "cust_048",
+      "type": "colleague",
+      "strength": 0.57,
+      "since": "2026-08-07",
+      "metadata": {}
+    },
+    {
+      "source": "cust_015",
+      "target": "cust_049",
+      "type": "alumni",
+      "strength": 0.27,
+      "since": "2025-06-18",
+      "metadata": {}
+    },
+    {
+      "source": "cust_015",
+      "target": "cust_050",
+      "type": "investor",
+      "strength": 0.72,
+      "since": "2026-06-26",
+      "metadata": {}
+    },
+    {
+      "source": "cust_015",
+      "target": "cust_051",
+      "type": "advisor",
+      "strength": 0.23,
+      "since": "2023-08-24",
+      "metadata": {}
+    },
+    {
+      "source": "cust_016",
+      "target": "cust_052",
+      "type": "mentor",
+      "strength": 0.99,
+      "since": "2026-12-21",
+      "metadata": {}
+    },
+    {
+      "source": "cust_016",
+      "target": "cust_053",
+      "type": "client",
+      "strength": 0.25,
+      "since": "2022-11-21",
+      "metadata": {}
+    },
+    {
+      "source": "cust_017",
+      "target": "cust_054",
+      "type": "advisor",
+      "strength": 1,
+      "since": "2023-10-19",
+      "metadata": {}
+    },
+    {
+      "source": "cust_017",
+      "target": "cust_055",
+      "type": "client",
+      "strength": 0.62,
+      "since": "2026-04-13",
+      "metadata": {}
+    },
+    {
+      "source": "cust_018",
+      "target": "cust_056",
+      "type": "family",
+      "strength": 0.54,
+      "since": "2022-05-10",
+      "metadata": {}
+    },
+    {
+      "source": "cust_018",
+      "target": "cust_057",
+      "type": "client",
+      "strength": 0.85,
+      "since": "2022-05-17",
+      "metadata": {}
+    },
+    {
+      "source": "cust_018",
+      "target": "cust_058",
+      "type": "partner",
+      "strength": 0.45,
+      "since": "2023-06-07",
+      "metadata": {}
+    },
+    {
+      "source": "cust_019",
+      "target": "cust_059",
+      "type": "vendor",
+      "strength": 0.92,
+      "since": "2025-07-22",
+      "metadata": {}
+    },
+    {
+      "source": "cust_019",
+      "target": "cust_060",
+      "type": "advisor",
+      "strength": 0.39,
+      "since": "2024-07-01",
+      "metadata": {}
+    },
+    {
+      "source": "cust_020",
+      "target": "cust_061",
+      "type": "friend",
+      "strength": 0.75,
+      "since": "2024-05-07",
+      "metadata": {}
+    },
+    {
+      "source": "cust_020",
+      "target": "cust_062",
+      "type": "client",
+      "strength": 0.93,
+      "since": "2024-10-27",
+      "metadata": {}
+    },
+    {
+      "source": "cust_021",
+      "target": "cust_063",
+      "type": "mentor",
+      "strength": 0.74,
+      "since": "2025-05-23",
+      "metadata": {}
+    },
+    {
+      "source": "cust_021",
+      "target": "cust_064",
+      "type": "alumni",
+      "strength": 0.59,
+      "since": "2025-07-13",
+      "metadata": {}
+    },
+    {
+      "source": "cust_022",
+      "target": "cust_065",
+      "type": "vendor",
+      "strength": 0.9,
+      "since": "2026-08-24",
+      "metadata": {}
+    },
+    {
+      "source": "cust_022",
+      "target": "cust_066",
+      "type": "friend",
+      "strength": 0.52,
+      "since": "2024-04-02",
+      "metadata": {}
+    },
+    {
+      "source": "cust_023",
+      "target": "cust_067",
+      "type": "friend",
+      "strength": 0.65,
+      "since": "2024-04-01",
+      "metadata": {}
+    },
+    {
+      "source": "cust_023",
+      "target": "cust_068",
+      "type": "alumni",
+      "strength": 0.83,
+      "since": "2025-03-19",
+      "metadata": {}
+    },
+    {
+      "source": "cust_024",
+      "target": "cust_069",
+      "type": "colleague",
+      "strength": 0.28,
+      "since": "2025-06-21",
+      "metadata": {}
+    },
+    {
+      "source": "cust_024",
+      "target": "cust_070",
+      "type": "alumni",
+      "strength": 0.95,
+      "since": "2023-07-03",
+      "metadata": {}
+    },
+    {
+      "source": "cust_025",
+      "target": "cust_071",
+      "type": "advisor",
+      "strength": 0.99,
+      "since": "2023-04-20",
+      "metadata": {}
+    },
+    {
+      "source": "cust_025",
+      "target": "cust_072",
+      "type": "partner",
+      "strength": 0.66,
+      "since": "2023-08-06",
+      "metadata": {}
+    },
+    {
+      "source": "cust_026",
+      "target": "cust_073",
+      "type": "advisor",
+      "strength": 0.97,
+      "since": "2026-02-15",
+      "metadata": {}
+    },
+    {
+      "source": "cust_026",
+      "target": "cust_074",
+      "type": "colleague",
+      "strength": 0.82,
+      "since": "2023-12-25",
+      "metadata": {}
+    },
+    {
+      "source": "cust_027",
+      "target": "cust_075",
+      "type": "colleague",
+      "strength": 0.91,
+      "since": "2026-09-03",
+      "metadata": {}
+    },
+    {
+      "source": "cust_027",
+      "target": "cust_076",
+      "type": "investor",
+      "strength": 0.98,
+      "since": "2025-02-18",
+      "metadata": {}
+    },
+    {
+      "source": "cust_028",
+      "target": "cust_077",
+      "type": "advisor",
+      "strength": 0.28,
+      "since": "2023-06-05",
+      "metadata": {}
+    },
+    {
+      "source": "cust_028",
+      "target": "cust_078",
+      "type": "friend",
+      "strength": 0.24,
+      "since": "2024-03-07",
+      "metadata": {}
+    },
+    {
+      "source": "cust_029",
+      "target": "cust_079",
+      "type": "friend",
+      "strength": 0.21,
+      "since": "2023-12-19",
+      "metadata": {}
+    },
+    {
+      "source": "cust_029",
+      "target": "cust_080",
+      "type": "investor",
+      "strength": 0.82,
+      "since": "2022-04-24",
+      "metadata": {}
+    },
+    {
+      "source": "cust_030",
+      "target": "cust_081",
+      "type": "mentor",
+      "strength": 0.44,
+      "since": "2026-01-11",
+      "metadata": {}
+    },
+    {
+      "source": "cust_030",
+      "target": "cust_082",
+      "type": "advisor",
+      "strength": 0.98,
+      "since": "2025-06-13",
+      "metadata": {}
+    },
+    {
+      "source": "cust_031",
+      "target": "cust_083",
+      "type": "friend",
+      "strength": 0.51,
+      "since": "2025-12-21",
+      "metadata": {}
+    },
+    {
+      "source": "cust_031",
+      "target": "cust_084",
+      "type": "investor",
+      "strength": 0.94,
+      "since": "2022-10-19",
+      "metadata": {}
+    },
+    {
+      "source": "cust_031",
+      "target": "cust_085",
+      "type": "family",
+      "strength": 0.9,
+      "since": "2024-03-02",
+      "metadata": {}
+    },
+    {
+      "source": "cust_032",
+      "target": "cust_086",
+      "type": "family",
+      "strength": 0.88,
+      "since": "2023-08-20",
+      "metadata": {}
+    },
+    {
+      "source": "cust_032",
+      "target": "cust_087",
+      "type": "client",
+      "strength": 0.91,
+      "since": "2026-07-06",
+      "metadata": {}
+    },
+    {
+      "source": "cust_032",
+      "target": "cust_088",
+      "type": "investor",
+      "strength": 0.23,
+      "since": "2022-04-14",
+      "metadata": {}
+    },
+    {
+      "source": "cust_033",
+      "target": "cust_089",
+      "type": "alumni",
+      "strength": 0.4,
+      "since": "2022-02-06",
+      "metadata": {}
+    },
+    {
+      "source": "cust_033",
+      "target": "cust_090",
+      "type": "advisor",
+      "strength": 0.68,
+      "since": "2023-11-09",
+      "metadata": {}
+    },
+    {
+      "source": "cust_033",
+      "target": "cust_091",
+      "type": "mentor",
+      "strength": 0.23,
+      "since": "2025-03-16",
+      "metadata": {}
+    },
+    {
+      "source": "cust_034",
+      "target": "cust_092",
+      "type": "vendor",
+      "strength": 0.77,
+      "since": "2024-02-26",
+      "metadata": {}
+    },
+    {
+      "source": "cust_034",
+      "target": "cust_093",
+      "type": "investor",
+      "strength": 0.96,
+      "since": "2024-11-26",
+      "metadata": {}
+    },
+    {
+      "source": "cust_034",
+      "target": "cust_094",
+      "type": "vendor",
+      "strength": 0.8,
+      "since": "2023-12-26",
+      "metadata": {}
+    },
+    {
+      "source": "cust_035",
+      "target": "cust_095",
+      "type": "vendor",
+      "strength": 0.95,
+      "since": "2026-07-07",
+      "metadata": {}
+    },
+    {
+      "source": "cust_035",
+      "target": "cust_096",
+      "type": "family",
+      "strength": 0.56,
+      "since": "2022-12-15",
+      "metadata": {}
+    },
+    {
+      "source": "cust_036",
+      "target": "cust_097",
+      "type": "partner",
+      "strength": 0.9,
+      "since": "2025-07-03",
+      "metadata": {}
+    },
+    {
+      "source": "cust_036",
+      "target": "cust_098",
+      "type": "client",
+      "strength": 0.91,
+      "since": "2026-12-05",
+      "metadata": {}
+    },
+    {
+      "source": "cust_075",
+      "target": "cust_051",
+      "type": "family",
+      "strength": 0.47,
+      "since": "2026-01-01",
+      "metadata": {}
+    },
+    {
+      "source": "cust_066",
+      "target": "cust_084",
+      "type": "friend",
+      "strength": 0.59,
+      "since": "2026-10-27",
+      "metadata": {}
+    },
+    {
+      "source": "cust_064",
+      "target": "cust_094",
+      "type": "alumni",
+      "strength": 0.66,
+      "since": "2026-02-23",
+      "metadata": {}
+    },
+    {
+      "source": "cust_089",
+      "target": "cust_069",
+      "type": "investor",
+      "strength": 0.54,
+      "since": "2025-12-10",
+      "metadata": {}
+    },
+    {
+      "source": "cust_050",
+      "target": "cust_043",
+      "type": "family",
+      "strength": 0.57,
+      "since": "2023-03-26",
+      "metadata": {}
+    },
+    {
+      "source": "cust_096",
+      "target": "cust_088",
+      "type": "investor",
+      "strength": 0.74,
+      "since": "2023-02-11",
+      "metadata": {}
+    },
+    {
+      "source": "cust_093",
+      "target": "cust_044",
+      "type": "mentor",
+      "strength": 0.9,
+      "since": "2022-11-21",
+      "metadata": {}
+    },
+    {
+      "source": "cust_088",
+      "target": "cust_094",
+      "type": "partner",
+      "strength": 0.5,
+      "since": "2023-07-19",
+      "metadata": {}
+    },
+    {
+      "source": "cust_037",
+      "target": "cust_099",
+      "type": "investor",
+      "strength": 0.59,
+      "since": "2023-12-05",
+      "metadata": {}
+    },
+    {
+      "source": "cust_038",
+      "target": "cust_100",
+      "type": "vendor",
+      "strength": 0.35,
+      "since": "2024-07-08",
+      "metadata": {}
+    },
+    {
+      "source": "cust_039",
+      "target": "cust_101",
+      "type": "investor",
+      "strength": 0.85,
+      "since": "2022-03-14",
+      "metadata": {}
+    },
+    {
+      "source": "cust_040",
+      "target": "cust_102",
+      "type": "investor",
+      "strength": 0.99,
+      "since": "2022-03-19",
+      "metadata": {}
+    },
+    {
+      "source": "cust_040",
+      "target": "cust_103",
+      "type": "vendor",
+      "strength": 0.38,
+      "since": "2025-08-14",
+      "metadata": {}
+    },
+    {
+      "source": "cust_041",
+      "target": "cust_104",
+      "type": "colleague",
+      "strength": 0.27,
+      "since": "2023-04-09",
+      "metadata": {}
+    },
+    {
+      "source": "cust_042",
+      "target": "cust_105",
+      "type": "partner",
+      "strength": 0.9,
+      "since": "2023-01-01",
+      "metadata": {}
+    },
+    {
+      "source": "cust_042",
+      "target": "cust_106",
+      "type": "vendor",
+      "strength": 0.9,
+      "since": "2026-04-16",
+      "metadata": {}
+    },
+    {
+      "source": "cust_043",
+      "target": "cust_107",
+      "type": "partner",
+      "strength": 0.43,
+      "since": "2026-11-27",
+      "metadata": {}
+    },
+    {
+      "source": "cust_044",
+      "target": "cust_108",
+      "type": "vendor",
+      "strength": 0.97,
+      "since": "2025-11-03",
+      "metadata": {}
+    },
+    {
+      "source": "cust_044",
+      "target": "cust_109",
+      "type": "friend",
+      "strength": 0.99,
+      "since": "2026-05-15",
+      "metadata": {}
+    },
+    {
+      "source": "cust_045",
+      "target": "cust_110",
+      "type": "advisor",
+      "strength": 0.49,
+      "since": "2025-06-17",
+      "metadata": {}
+    },
+    {
+      "source": "cust_045",
+      "target": "cust_111",
+      "type": "colleague",
+      "strength": 0.79,
+      "since": "2025-10-25",
+      "metadata": {}
+    },
+    {
+      "source": "cust_046",
+      "target": "cust_112",
+      "type": "partner",
+      "strength": 0.53,
+      "since": "2022-08-01",
+      "metadata": {}
+    },
+    {
+      "source": "cust_047",
+      "target": "cust_113",
+      "type": "family",
+      "strength": 0.98,
+      "since": "2026-06-10",
+      "metadata": {}
+    },
+    {
+      "source": "cust_048",
+      "target": "cust_114",
+      "type": "mentor",
+      "strength": 0.39,
+      "since": "2024-06-02",
+      "metadata": {}
+    },
+    {
+      "source": "cust_049",
+      "target": "cust_115",
+      "type": "vendor",
+      "strength": 0.57,
+      "since": "2023-09-13",
+      "metadata": {}
+    },
+    {
+      "source": "cust_049",
+      "target": "cust_116",
+      "type": "investor",
+      "strength": 0.89,
+      "since": "2023-05-24",
+      "metadata": {}
+    },
+    {
+      "source": "cust_050",
+      "target": "cust_117",
+      "type": "partner",
+      "strength": 0.96,
+      "since": "2024-04-16",
+      "metadata": {}
+    },
+    {
+      "source": "cust_051",
+      "target": "cust_118",
+      "type": "advisor",
+      "strength": 0.35,
+      "since": "2022-12-20",
+      "metadata": {}
+    },
+    {
+      "source": "cust_052",
+      "target": "cust_119",
+      "type": "family",
+      "strength": 0.49,
+      "since": "2025-09-16",
+      "metadata": {}
+    },
+    {
+      "source": "cust_053",
+      "target": "cust_120",
+      "type": "mentor",
+      "strength": 0.41,
+      "since": "2025-09-24",
+      "metadata": {}
+    },
+    {
+      "source": "cust_053",
+      "target": "cust_121",
+      "type": "colleague",
+      "strength": 0.76,
+      "since": "2022-04-25",
+      "metadata": {}
+    },
+    {
+      "source": "cust_054",
+      "target": "cust_122",
+      "type": "partner",
+      "strength": 0.84,
+      "since": "2024-09-02",
+      "metadata": {}
+    },
+    {
+      "source": "cust_055",
+      "target": "cust_123",
+      "type": "investor",
+      "strength": 0.36,
+      "since": "2022-05-13",
+      "metadata": {}
+    },
+    {
+      "source": "cust_056",
+      "target": "cust_124",
+      "type": "family",
+      "strength": 0.5,
+      "since": "2022-03-19",
+      "metadata": {}
+    },
+    {
+      "source": "cust_057",
+      "target": "cust_125",
+      "type": "partner",
+      "strength": 0.25,
+      "since": "2023-02-05",
+      "metadata": {}
+    },
+    {
+      "source": "cust_058",
+      "target": "cust_126",
+      "type": "advisor",
+      "strength": 0.43,
+      "since": "2024-11-14",
+      "metadata": {}
+    },
+    {
+      "source": "cust_058",
+      "target": "cust_127",
+      "type": "alumni",
+      "strength": 0.22,
+      "since": "2026-08-24",
+      "metadata": {}
+    },
+    {
+      "source": "cust_059",
+      "target": "cust_128",
+      "type": "colleague",
+      "strength": 0.65,
+      "since": "2026-09-11",
+      "metadata": {}
+    },
+    {
+      "source": "cust_059",
+      "target": "cust_129",
+      "type": "advisor",
+      "strength": 0.87,
+      "since": "2024-04-22",
+      "metadata": {}
+    },
+    {
+      "source": "cust_060",
+      "target": "cust_130",
+      "type": "mentor",
+      "strength": 0.88,
+      "since": "2023-12-28",
+      "metadata": {}
+    },
+    {
+      "source": "cust_061",
+      "target": "cust_131",
+      "type": "alumni",
+      "strength": 0.21,
+      "since": "2026-02-11",
+      "metadata": {}
+    },
+    {
+      "source": "cust_062",
+      "target": "cust_132",
+      "type": "partner",
+      "strength": 0.21,
+      "since": "2025-12-06",
+      "metadata": {}
+    },
+    {
+      "source": "cust_063",
+      "target": "cust_133",
+      "type": "investor",
+      "strength": 0.34,
+      "since": "2023-02-20",
+      "metadata": {}
+    },
+    {
+      "source": "cust_064",
+      "target": "cust_134",
+      "type": "advisor",
+      "strength": 0.96,
+      "since": "2022-01-10",
+      "metadata": {}
+    },
+    {
+      "source": "cust_065",
+      "target": "cust_135",
+      "type": "investor",
+      "strength": 0.78,
+      "since": "2023-11-26",
+      "metadata": {}
+    },
+    {
+      "source": "cust_066",
+      "target": "cust_136",
+      "type": "investor",
+      "strength": 0.37,
+      "since": "2026-01-19",
+      "metadata": {}
+    },
+    {
+      "source": "cust_067",
+      "target": "cust_137",
+      "type": "vendor",
+      "strength": 0.46,
+      "since": "2025-12-13",
+      "metadata": {}
+    },
+    {
+      "source": "cust_068",
+      "target": "cust_138",
+      "type": "vendor",
+      "strength": 0.98,
+      "since": "2023-05-18",
+      "metadata": {}
+    },
+    {
+      "source": "cust_069",
+      "target": "cust_139",
+      "type": "advisor",
+      "strength": 0.41,
+      "since": "2025-01-11",
+      "metadata": {}
+    },
+    {
+      "source": "cust_070",
+      "target": "cust_140",
+      "type": "alumni",
+      "strength": 0.64,
+      "since": "2024-09-10",
+      "metadata": {}
+    },
+    {
+      "source": "cust_071",
+      "target": "cust_141",
+      "type": "family",
+      "strength": 0.85,
+      "since": "2023-12-11",
+      "metadata": {}
+    },
+    {
+      "source": "cust_072",
+      "target": "cust_142",
+      "type": "family",
+      "strength": 0.88,
+      "since": "2023-12-21",
+      "metadata": {}
+    },
+    {
+      "source": "cust_073",
+      "target": "cust_143",
+      "type": "colleague",
+      "strength": 0.29,
+      "since": "2022-12-10",
+      "metadata": {}
+    },
+    {
+      "source": "cust_074",
+      "target": "cust_144",
+      "type": "alumni",
+      "strength": 0.26,
+      "since": "2025-05-13",
+      "metadata": {}
+    },
+    {
+      "source": "cust_075",
+      "target": "cust_145",
+      "type": "advisor",
+      "strength": 0.33,
+      "since": "2022-10-13",
+      "metadata": {}
+    },
+    {
+      "source": "cust_075",
+      "target": "cust_146",
+      "type": "investor",
+      "strength": 0.73,
+      "since": "2025-08-01",
+      "metadata": {}
+    },
+    {
+      "source": "cust_076",
+      "target": "cust_147",
+      "type": "investor",
+      "strength": 0.44,
+      "since": "2022-11-25",
+      "metadata": {}
+    },
+    {
+      "source": "cust_076",
+      "target": "cust_148",
+      "type": "vendor",
+      "strength": 0.4,
+      "since": "2025-01-25",
+      "metadata": {}
+    },
+    {
+      "source": "cust_077",
+      "target": "cust_149",
+      "type": "mentor",
+      "strength": 0.64,
+      "since": "2024-09-28",
+      "metadata": {}
+    },
+    {
+      "source": "cust_078",
+      "target": "cust_150",
+      "type": "colleague",
+      "strength": 0.62,
+      "since": "2024-09-22",
+      "metadata": {}
+    },
+    {
+      "source": "cust_079",
+      "target": "cust_151",
+      "type": "family",
+      "strength": 0.42,
+      "since": "2024-08-04",
+      "metadata": {}
+    },
+    {
+      "source": "cust_080",
+      "target": "cust_152",
+      "type": "colleague",
+      "strength": 0.46,
+      "since": "2023-01-08",
+      "metadata": {}
+    },
+    {
+      "source": "cust_081",
+      "target": "cust_153",
+      "type": "colleague",
+      "strength": 0.63,
+      "since": "2025-10-22",
+      "metadata": {}
+    },
+    {
+      "source": "cust_082",
+      "target": "cust_154",
+      "type": "family",
+      "strength": 0.87,
+      "since": "2025-11-12",
+      "metadata": {}
+    },
+    {
+      "source": "cust_082",
+      "target": "cust_155",
+      "type": "partner",
+      "strength": 0.25,
+      "since": "2022-02-13",
+      "metadata": {}
+    },
+    {
+      "source": "cust_083",
+      "target": "cust_156",
+      "type": "colleague",
+      "strength": 0.49,
+      "since": "2026-06-18",
+      "metadata": {}
+    },
+    {
+      "source": "cust_083",
+      "target": "cust_157",
+      "type": "advisor",
+      "strength": 0.48,
+      "since": "2024-10-05",
+      "metadata": {}
+    },
+    {
+      "source": "cust_084",
+      "target": "cust_158",
+      "type": "friend",
+      "strength": 0.51,
+      "since": "2024-12-19",
+      "metadata": {}
+    },
+    {
+      "source": "cust_085",
+      "target": "cust_159",
+      "type": "friend",
+      "strength": 0.33,
+      "since": "2025-05-13",
+      "metadata": {}
+    },
+    {
+      "source": "cust_086",
+      "target": "cust_160",
+      "type": "vendor",
+      "strength": 0.75,
+      "since": "2022-09-01",
+      "metadata": {}
+    },
+    {
+      "source": "cust_087",
+      "target": "cust_161",
+      "type": "client",
+      "strength": 0.66,
+      "since": "2026-12-23",
+      "metadata": {}
+    },
+    {
+      "source": "cust_087",
+      "target": "cust_162",
+      "type": "alumni",
+      "strength": 0.56,
+      "since": "2026-06-16",
+      "metadata": {}
+    },
+    {
+      "source": "cust_088",
+      "target": "cust_163",
+      "type": "vendor",
+      "strength": 0.84,
+      "since": "2026-03-10",
+      "metadata": {}
+    },
+    {
+      "source": "cust_088",
+      "target": "cust_164",
+      "type": "partner",
+      "strength": 0.71,
+      "since": "2022-03-22",
+      "metadata": {}
+    },
+    {
+      "source": "cust_089",
+      "target": "cust_165",
+      "type": "family",
+      "strength": 0.3,
+      "since": "2024-04-05",
+      "metadata": {}
+    },
+    {
+      "source": "cust_090",
+      "target": "cust_166",
+      "type": "investor",
+      "strength": 0.72,
+      "since": "2023-02-21",
+      "metadata": {}
+    },
+    {
+      "source": "cust_091",
+      "target": "cust_167",
+      "type": "alumni",
+      "strength": 0.97,
+      "since": "2026-01-19",
+      "metadata": {}
+    },
+    {
+      "source": "cust_092",
+      "target": "cust_168",
+      "type": "investor",
+      "strength": 0.67,
+      "since": "2023-10-02",
+      "metadata": {}
+    },
+    {
+      "source": "cust_093",
+      "target": "cust_169",
+      "type": "alumni",
+      "strength": 0.9,
+      "since": "2025-08-28",
+      "metadata": {}
+    },
+    {
+      "source": "cust_093",
+      "target": "cust_170",
+      "type": "family",
+      "strength": 0.57,
+      "since": "2023-09-13",
+      "metadata": {}
+    },
+    {
+      "source": "cust_094",
+      "target": "cust_171",
+      "type": "vendor",
+      "strength": 0.25,
+      "since": "2024-02-20",
+      "metadata": {}
+    },
+    {
+      "source": "cust_095",
+      "target": "cust_172",
+      "type": "alumni",
+      "strength": 0.52,
+      "since": "2022-10-17",
+      "metadata": {}
+    },
+    {
+      "source": "cust_096",
+      "target": "cust_173",
+      "type": "vendor",
+      "strength": 0.89,
+      "since": "2023-05-28",
+      "metadata": {}
+    },
+    {
+      "source": "cust_097",
+      "target": "cust_174",
+      "type": "alumni",
+      "strength": 0.52,
+      "since": "2025-09-18",
+      "metadata": {}
+    },
+    {
+      "source": "cust_097",
+      "target": "cust_175",
+      "type": "friend",
+      "strength": 0.51,
+      "since": "2025-01-12",
+      "metadata": {}
+    },
+    {
+      "source": "cust_098",
+      "target": "cust_176",
+      "type": "client",
+      "strength": 0.24,
+      "since": "2022-08-09",
+      "metadata": {}
+    },
+    {
+      "source": "cust_108",
+      "target": "cust_138",
+      "type": "colleague",
+      "strength": 0.69,
+      "since": "2024-05-19",
+      "metadata": {}
+    },
+    {
+      "source": "cust_176",
+      "target": "cust_149",
+      "type": "partner",
+      "strength": 0.82,
+      "since": "2022-02-19",
+      "metadata": {}
+    },
+    {
+      "source": "cust_115",
+      "target": "cust_151",
+      "type": "colleague",
+      "strength": 0.85,
+      "since": "2022-05-28",
+      "metadata": {}
+    },
+    {
+      "source": "cust_170",
+      "target": "cust_106",
+      "type": "advisor",
+      "strength": 0.55,
+      "since": "2024-03-11",
+      "metadata": {}
+    },
+    {
+      "source": "cust_154",
+      "target": "cust_115",
+      "type": "colleague",
+      "strength": 0.95,
+      "since": "2025-08-09",
+      "metadata": {}
+    },
+    {
+      "source": "cust_161",
+      "target": "cust_150",
+      "type": "vendor",
+      "strength": 0.31,
+      "since": "2026-03-04",
+      "metadata": {}
+    },
+    {
+      "source": "cust_100",
+      "target": "cust_177",
+      "type": "mentor",
+      "strength": 0.72,
+      "since": "2026-05-12",
+      "metadata": {}
+    },
+    {
+      "source": "cust_102",
+      "target": "cust_178",
+      "type": "investor",
+      "strength": 0.88,
+      "since": "2024-04-10",
+      "metadata": {}
+    },
+    {
+      "source": "cust_106",
+      "target": "cust_179",
+      "type": "friend",
+      "strength": 0.85,
+      "since": "2026-02-16",
+      "metadata": {}
+    },
+    {
+      "source": "cust_107",
+      "target": "cust_180",
+      "type": "friend",
+      "strength": 0.99,
+      "since": "2022-12-16",
+      "metadata": {}
+    },
+    {
+      "source": "cust_109",
+      "target": "cust_181",
+      "type": "family",
+      "strength": 0.73,
+      "since": "2024-02-26",
+      "metadata": {}
+    },
+    {
+      "source": "cust_110",
+      "target": "cust_182",
+      "type": "family",
+      "strength": 0.35,
+      "since": "2026-05-09",
+      "metadata": {}
+    },
+    {
+      "source": "cust_111",
+      "target": "cust_183",
+      "type": "investor",
+      "strength": 0.62,
+      "since": "2025-08-19",
+      "metadata": {}
+    },
+    {
+      "source": "cust_112",
+      "target": "cust_184",
+      "type": "colleague",
+      "strength": 0.57,
+      "since": "2025-01-22",
+      "metadata": {}
+    },
+    {
+      "source": "cust_114",
+      "target": "cust_185",
+      "type": "advisor",
+      "strength": 0.7,
+      "since": "2026-01-14",
+      "metadata": {}
+    },
+    {
+      "source": "cust_117",
+      "target": "cust_186",
+      "type": "friend",
+      "strength": 0.48,
+      "since": "2023-11-06",
+      "metadata": {}
+    },
+    {
+      "source": "cust_122",
+      "target": "cust_187",
+      "type": "partner",
+      "strength": 0.43,
+      "since": "2025-12-13",
+      "metadata": {}
+    },
+    {
+      "source": "cust_128",
+      "target": "cust_188",
+      "type": "mentor",
+      "strength": 0.46,
+      "since": "2022-04-18",
+      "metadata": {}
+    },
+    {
+      "source": "cust_130",
+      "target": "cust_189",
+      "type": "partner",
+      "strength": 0.24,
+      "since": "2024-12-14",
+      "metadata": {}
+    },
+    {
+      "source": "cust_131",
+      "target": "cust_190",
+      "type": "friend",
+      "strength": 0.93,
+      "since": "2025-08-01",
+      "metadata": {}
+    },
+    {
+      "source": "cust_134",
+      "target": "cust_191",
+      "type": "advisor",
+      "strength": 0.47,
+      "since": "2022-01-14",
+      "metadata": {}
+    },
+    {
+      "source": "cust_135",
+      "target": "cust_192",
+      "type": "alumni",
+      "strength": 0.45,
+      "since": "2024-06-26",
+      "metadata": {}
+    },
+    {
+      "source": "cust_137",
+      "target": "cust_193",
+      "type": "vendor",
+      "strength": 0.84,
+      "since": "2023-05-10",
+      "metadata": {}
+    },
+    {
+      "source": "cust_138",
+      "target": "cust_194",
+      "type": "colleague",
+      "strength": 0.67,
+      "since": "2022-03-01",
+      "metadata": {}
+    },
+    {
+      "source": "cust_139",
+      "target": "cust_195",
+      "type": "family",
+      "strength": 0.57,
+      "since": "2023-12-25",
+      "metadata": {}
+    },
+    {
+      "source": "cust_141",
+      "target": "cust_196",
+      "type": "vendor",
+      "strength": 0.37,
+      "since": "2022-03-17",
+      "metadata": {}
+    },
+    {
+      "source": "cust_142",
+      "target": "cust_197",
+      "type": "friend",
+      "strength": 0.96,
+      "since": "2026-11-08",
+      "metadata": {}
+    },
+    {
+      "source": "cust_145",
+      "target": "cust_198",
+      "type": "mentor",
+      "strength": 0.27,
+      "since": "2024-11-05",
+      "metadata": {}
+    },
+    {
+      "source": "cust_149",
+      "target": "cust_199",
+      "type": "colleague",
+      "strength": 0.63,
+      "since": "2023-06-24",
+      "metadata": {}
+    },
+    {
+      "source": "cust_150",
+      "target": "cust_200",
+      "type": "colleague",
+      "strength": 0.64,
+      "since": "2024-07-14",
+      "metadata": {}
+    },
+    {
+      "source": "cust_151",
+      "target": "cust_201",
+      "type": "family",
+      "strength": 0.82,
+      "since": "2026-03-15",
+      "metadata": {}
+    },
+    {
+      "source": "cust_152",
+      "target": "cust_202",
+      "type": "partner",
+      "strength": 0.36,
+      "since": "2025-12-11",
+      "metadata": {}
+    },
+    {
+      "source": "cust_154",
+      "target": "cust_203",
+      "type": "mentor",
+      "strength": 0.61,
+      "since": "2024-09-16",
+      "metadata": {}
+    },
+    {
+      "source": "cust_156",
+      "target": "cust_204",
+      "type": "investor",
+      "strength": 0.25,
+      "since": "2026-11-01",
+      "metadata": {}
+    },
+    {
+      "source": "cust_159",
+      "target": "cust_205",
+      "type": "vendor",
+      "strength": 0.63,
+      "since": "2023-09-06",
+      "metadata": {}
+    },
+    {
+      "source": "cust_162",
+      "target": "cust_206",
+      "type": "partner",
+      "strength": 0.91,
+      "since": "2022-08-05",
+      "metadata": {}
+    },
+    {
+      "source": "cust_166",
+      "target": "cust_207",
+      "type": "alumni",
+      "strength": 0.81,
+      "since": "2024-04-28",
+      "metadata": {}
+    },
+    {
+      "source": "cust_170",
+      "target": "cust_208",
+      "type": "friend",
+      "strength": 0.55,
+      "since": "2022-08-10",
+      "metadata": {}
+    },
+    {
+      "source": "cust_171",
+      "target": "cust_209",
+      "type": "colleague",
+      "strength": 0.76,
+      "since": "2022-10-06",
+      "metadata": {}
+    },
+    {
+      "source": "cust_172",
+      "target": "cust_210",
+      "type": "advisor",
+      "strength": 0.2,
+      "since": "2026-07-18",
+      "metadata": {}
+    },
+    {
+      "source": "cust_175",
+      "target": "cust_211",
+      "type": "partner",
+      "strength": 0.48,
+      "since": "2024-05-11",
+      "metadata": {}
+    },
+    {
+      "source": "cust_176",
+      "target": "cust_212",
+      "type": "vendor",
+      "strength": 0.51,
+      "since": "2024-05-27",
+      "metadata": {}
+    },
+    {
+      "source": "cust_193",
+      "target": "cust_179",
+      "type": "mentor",
+      "strength": 0.77,
+      "since": "2022-06-06",
+      "metadata": {}
+    },
+    {
+      "source": "cust_205",
+      "target": "cust_198",
+      "type": "vendor",
+      "strength": 0.94,
+      "since": "2023-09-19",
+      "metadata": {}
+    },
+    {
+      "source": "cust_182",
+      "target": "cust_194",
+      "type": "mentor",
+      "strength": 0.96,
+      "since": "2025-12-07",
+      "metadata": {}
+    },
+    {
+      "source": "cust_177",
+      "target": "cust_190",
+      "type": "advisor",
+      "strength": 0.96,
+      "since": "2025-01-11",
+      "metadata": {}
+    },
+    {
+      "source": "cust_025",
+      "target": "cust_151",
+      "type": "partner",
+      "strength": 0.26,
+      "since": "2022-08-22",
+      "metadata": {}
+    },
+    {
+      "source": "cust_027",
+      "target": "cust_104",
+      "type": "partner",
+      "strength": 0.86,
+      "since": "2025-03-06",
+      "metadata": {}
+    },
+    {
+      "source": "cust_083",
+      "target": "cust_138",
+      "type": "partner",
+      "strength": 0.95,
+      "since": "2022-07-16",
+      "metadata": {}
+    },
+    {
+      "source": "cust_073",
+      "target": "cust_122",
+      "type": "investor",
+      "strength": 0.56,
+      "since": "2023-12-12",
+      "metadata": {}
+    }
+  ],
+  "meta": {
+    "totalNodes": 212,
+    "totalLinks": 239,
+    "maxDepth": 5,
+    "degreeDistribution": {
+      "1": 8,
+      "2": 27,
+      "3": 62,
+      "4": 78,
+      "5": 36
+    }
+  }
+}
