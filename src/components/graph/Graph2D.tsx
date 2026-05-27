@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useMemo, useRef } from "react";
-import ForceGraph2D from "react-force-graph-2d";
+import { useCallback, useMemo, useRef, useEffect } from "react";
+import ForceGraph2D, { type ForceGraphMethods } from "react-force-graph-2d";
 import type { CustomerNode, ThemeMode, RelationshipType } from "@/types/graph";
 import {
   getNodeColor,
@@ -74,6 +74,15 @@ export default function Graph2D({
   onBackgroundClick,
 }: Graph2DProps) {
   const avatarCache = useRef<Map<string, HTMLImageElement>>(new Map());
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const graphRef = useRef<any>(null);
+
+  useEffect(() => {
+    const fg = graphRef.current;
+    if (fg) {
+      fg.zoom(3, 500);
+    }
+  }, [nodes]);
 
   const pathEdgePairs = useMemo(() => pathEdgeKeys, [pathEdgeKeys]);
   const neighborEdgePairs = useMemo(() => neighborEdgeKeys, [neighborEdgeKeys]);
@@ -327,6 +336,7 @@ export default function Graph2D({
       enablePanInteraction={true}
       minZoom={0.3}
       maxZoom={8}
+      ref={graphRef}
     />
   );
 }

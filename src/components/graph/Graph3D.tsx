@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useRef, useEffect } from "react";
 import ForceGraph3D from "react-force-graph-3d";
 import * as THREE from "three";
 import type { CustomerNode, ThemeMode, RelationshipType } from "@/types/graph";
@@ -70,6 +70,14 @@ export default function Graph3D({
   onNodeClick,
   onNodeHover,
 }: Graph3DProps) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const graphRef = useRef<any>(null);
+  const hasZoomedRef = useRef(false);
+
+  useEffect(() => {
+    hasZoomedRef.current = false;
+  }, [nodes]);
+
   const graphData = useMemo(
     () => ({
       nodes: nodes.map((n) => ({
@@ -258,6 +266,13 @@ export default function Graph3D({
       cooldownTicks={300}
       enableNodeDrag={true}
       showNavInfo={false}
+      onEngineStop={() => {
+        if (!hasZoomedRef.current) {
+          hasZoomedRef.current = true;
+          graphRef.current?.zoomToFit(500, 60);
+        }
+      }}
+      ref={graphRef}
     />
   );
 }

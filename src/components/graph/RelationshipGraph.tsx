@@ -49,7 +49,7 @@ export default function RelationshipGraph({
     useGraphData(dataUrl);
   const { theme, toggleTheme } = useTheme();
   const [viewMode, setViewMode] = useState<ViewMode>("2d");
-  const [maxDegree, setMaxDegree] = useState(3);
+  const [maxDegree, setMaxDegree] = useState(2);
   const [showLabels, setShowLabels] = useState(false);
   const [activeTypes, setActiveTypes] = useState<Set<RelationshipType>>(
     () => new Set(ALL_TYPES)
