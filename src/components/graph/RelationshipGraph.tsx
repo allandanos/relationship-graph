@@ -159,6 +159,10 @@ export default function RelationshipGraph({
         return;
       }
 
+      const visibleNodeIds = new Set(nodes.map((n) => n.id));
+      const edgePairStr = (a: string, b: string) =>
+        a < b ? `${a}::${b}` : `${b}::${a}`;
+
       const relationships: Array<{
         type: RelationshipType;
         neighborName: string;
@@ -166,6 +170,14 @@ export default function RelationshipGraph({
       }> = [];
       graph.forEachEdge(node.id, (_edge, attrs, source, target) => {
         const neighborId = source === node.id ? target : source;
+
+        if (!visibleNodeIds.has(neighborId)) return;
+
+        if (filteredLinkPairs) {
+          const pair = edgePairStr(source, target);
+          if (!filteredLinkPairs.linkPairs.has(pair)) return;
+        }
+
         const neighborAttrs = graph.getNodeAttributes(neighborId);
         relationships.push({
           type: (attrs.type as RelationshipType) ?? "personal-relationship",
@@ -177,7 +189,7 @@ export default function RelationshipGraph({
       setHoveredInfo({ node, relationships });
       setTooltipPos({ x, y });
     },
-    [graph]
+    [graph, nodes, filteredLinkPairs]
   );
 
   const isDark = theme === "dark";

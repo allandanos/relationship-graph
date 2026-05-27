@@ -52,7 +52,20 @@ function loadTexture(url: string): THREE.Texture | null {
   if (textureCache.has(url)) {
     return textureCache.get(url)!;
   }
-  const texture = textureLoader.load(url);
+  const texture = textureLoader.load(url, (tex) => {
+    const canvas = document.createElement("canvas");
+    const s = tex.image.width;
+    canvas.width = s;
+    canvas.height = s;
+    const ctx = canvas.getContext("2d")!;
+    ctx.beginPath();
+    ctx.arc(s / 2, s / 2, s / 2, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.clip();
+    ctx.drawImage(tex.image, 0, 0, s, s);
+    (tex as unknown as { image: HTMLCanvasElement }).image = canvas;
+    tex.needsUpdate = true;
+  });
   texture.colorSpace = THREE.SRGBColorSpace;
   textureCache.set(url, texture);
   return texture;
@@ -142,17 +155,17 @@ export default function Graph3D({
 
       const group = new THREE.Group();
 
-      // Avatar circle inside the crystal ball
+      // Avatar sprite inside the crystal ball (always faces camera)
       if (avatarUrl) {
         const texture = loadTexture(avatarUrl);
         const avatarRadius = size * 0.32;
-        const circleGeo = new THREE.CircleGeometry(avatarRadius, 32);
-        const avatarMat = new THREE.MeshBasicMaterial({
+        const spriteMat = new THREE.SpriteMaterial({
           map: texture,
           transparent: true,
-          side: THREE.DoubleSide,
         });
-        group.add(new THREE.Mesh(circleGeo, avatarMat));
+        const sprite = new THREE.Sprite(spriteMat);
+        sprite.scale.set(avatarRadius * 2, avatarRadius * 2, 1);
+        group.add(sprite);
       }
 
       // Crystal ball outer shell
