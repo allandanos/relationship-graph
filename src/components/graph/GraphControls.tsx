@@ -4,16 +4,10 @@ import type { ThemeMode, ViewMode, RelationshipType } from "@/types/graph";
 import { getRelationshipColor } from "@/lib/graph-styles";
 
 const RELATIONSHIP_TYPES: RelationshipType[] = [
-  "colleague",
-  "friend",
-  "family",
-  "advisor",
-  "investor",
-  "client",
-  "vendor",
-  "partner",
-  "mentor",
-  "alumni",
+  "personal-relationship",
+  "authorized-representative",
+  "authorized-signatory",
+  "beneficial-owner",
 ];
 
 interface GraphControlsProps {

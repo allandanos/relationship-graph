@@ -3395,7 +3395,7 @@
     {
       "source": "cust_001",
       "target": "cust_002",
-      "type": "mentor",
+      "type": "personal-relationship",
       "strength": 0.63,
       "since": "2026-09-03",
       "metadata": {}
@@ -3403,7 +3403,7 @@
     {
       "source": "cust_001",
       "target": "cust_003",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.48,
       "since": "2025-05-02",
       "metadata": {}
@@ -3411,7 +3411,7 @@
     {
       "source": "cust_001",
       "target": "cust_004",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.34,
       "since": "2026-10-03",
       "metadata": {}
@@ -3419,7 +3419,7 @@
     {
       "source": "cust_001",
       "target": "cust_005",
-      "type": "alumni",
+      "type": "personal-relationship",
       "strength": 0.46,
       "since": "2025-11-21",
       "metadata": {}
@@ -3427,7 +3427,7 @@
     {
       "source": "cust_001",
       "target": "cust_006",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.43,
       "since": "2024-03-11",
       "metadata": {}
@@ -3435,7 +3435,7 @@
     {
       "source": "cust_001",
       "target": "cust_007",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.36,
       "since": "2023-12-06",
       "metadata": {}
@@ -3443,7 +3443,7 @@
     {
       "source": "cust_001",
       "target": "cust_008",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.46,
       "since": "2023-02-21",
       "metadata": {}
@@ -3451,7 +3451,7 @@
     {
       "source": "cust_001",
       "target": "cust_009",
-      "type": "friend",
+      "type": "personal-relationship",
       "strength": 0.74,
       "since": "2026-12-04",
       "metadata": {}
@@ -3459,7 +3459,7 @@
     {
       "source": "cust_002",
       "target": "cust_010",
-      "type": "alumni",
+      "type": "personal-relationship",
       "strength": 0.59,
       "since": "2024-02-22",
       "metadata": {}
@@ -3467,7 +3467,7 @@
     {
       "source": "cust_002",
       "target": "cust_011",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.79,
       "since": "2026-07-02",
       "metadata": {}
@@ -3475,7 +3475,7 @@
     {
       "source": "cust_002",
       "target": "cust_012",
-      "type": "advisor",
+      "type": "personal-relationship",
       "strength": 0.91,
       "since": "2026-06-14",
       "metadata": {}
@@ -3483,7 +3483,7 @@
     {
       "source": "cust_003",
       "target": "cust_013",
-      "type": "alumni",
+      "type": "personal-relationship",
       "strength": 0.98,
       "since": "2024-04-28",
       "metadata": {}
@@ -3491,7 +3491,7 @@
     {
       "source": "cust_003",
       "target": "cust_014",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.54,
       "since": "2025-08-14",
       "metadata": {}
@@ -3499,7 +3499,7 @@
     {
       "source": "cust_003",
       "target": "cust_015",
-      "type": "alumni",
+      "type": "personal-relationship",
       "strength": 0.22,
       "since": "2022-04-20",
       "metadata": {}
@@ -3507,7 +3507,7 @@
     {
       "source": "cust_003",
       "target": "cust_016",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.9,
       "since": "2024-07-22",
       "metadata": {}
@@ -3515,7 +3515,7 @@
     {
       "source": "cust_004",
       "target": "cust_017",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.9,
       "since": "2024-06-09",
       "metadata": {}
@@ -3523,7 +3523,7 @@
     {
       "source": "cust_004",
       "target": "cust_018",
-      "type": "advisor",
+      "type": "personal-relationship",
       "strength": 0.94,
       "since": "2025-09-21",
       "metadata": {}
@@ -3531,7 +3531,7 @@
     {
       "source": "cust_004",
       "target": "cust_019",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.65,
       "since": "2025-10-24",
       "metadata": {}
@@ -3539,7 +3539,7 @@
     {
       "source": "cust_004",
       "target": "cust_020",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.46,
       "since": "2026-09-12",
       "metadata": {}
@@ -3547,7 +3547,7 @@
     {
       "source": "cust_005",
       "target": "cust_021",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.97,
       "since": "2023-11-16",
       "metadata": {}
@@ -3555,7 +3555,7 @@
     {
       "source": "cust_005",
       "target": "cust_022",
-      "type": "mentor",
+      "type": "personal-relationship",
       "strength": 0.65,
       "since": "2026-02-20",
       "metadata": {}
@@ -3563,7 +3563,7 @@
     {
       "source": "cust_005",
       "target": "cust_023",
-      "type": "friend",
+      "type": "personal-relationship",
       "strength": 0.35,
       "since": "2026-03-11",
       "metadata": {}
@@ -3571,7 +3571,7 @@
     {
       "source": "cust_006",
       "target": "cust_024",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.55,
       "since": "2026-06-28",
       "metadata": {}
@@ -3579,7 +3579,7 @@
     {
       "source": "cust_006",
       "target": "cust_025",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.8,
       "since": "2024-01-19",
       "metadata": {}
@@ -3587,7 +3587,7 @@
     {
       "source": "cust_006",
       "target": "cust_026",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.84,
       "since": "2025-12-07",
       "metadata": {}
@@ -3595,7 +3595,7 @@
     {
       "source": "cust_006",
       "target": "cust_027",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.27,
       "since": "2025-02-03",
       "metadata": {}
@@ -3603,7 +3603,7 @@
     {
       "source": "cust_007",
       "target": "cust_028",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.35,
       "since": "2024-09-17",
       "metadata": {}
@@ -3611,7 +3611,7 @@
     {
       "source": "cust_007",
       "target": "cust_029",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.51,
       "since": "2025-10-28",
       "metadata": {}
@@ -3619,7 +3619,7 @@
     {
       "source": "cust_007",
       "target": "cust_030",
-      "type": "mentor",
+      "type": "beneficial-owner",
       "strength": 0.65,
       "since": "2026-09-15",
       "metadata": {}
@@ -3627,7 +3627,7 @@
     {
       "source": "cust_008",
       "target": "cust_031",
-      "type": "colleague",
+      "type": "authorized-representative",
       "strength": 0.75,
       "since": "2025-06-15",
       "metadata": {}
@@ -3635,7 +3635,7 @@
     {
       "source": "cust_008",
       "target": "cust_032",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.93,
       "since": "2025-04-28",
       "metadata": {}
@@ -3643,7 +3643,7 @@
     {
       "source": "cust_008",
       "target": "cust_033",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.85,
       "since": "2025-10-28",
       "metadata": {}
@@ -3651,7 +3651,7 @@
     {
       "source": "cust_009",
       "target": "cust_034",
-      "type": "friend",
+      "type": "personal-relationship",
       "strength": 0.94,
       "since": "2024-06-09",
       "metadata": {}
@@ -3659,7 +3659,7 @@
     {
       "source": "cust_009",
       "target": "cust_035",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.55,
       "since": "2025-07-08",
       "metadata": {}
@@ -3667,7 +3667,7 @@
     {
       "source": "cust_009",
       "target": "cust_036",
-      "type": "client",
+      "type": "personal-relationship",
       "strength": 0.25,
       "since": "2025-01-09",
       "metadata": {}
@@ -3675,7 +3675,7 @@
     {
       "source": "cust_014",
       "target": "cust_023",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.6,
       "since": "2023-07-06",
       "metadata": {}
@@ -3683,7 +3683,7 @@
     {
       "source": "cust_015",
       "target": "cust_024",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.58,
       "since": "2024-10-07",
       "metadata": {}
@@ -3691,7 +3691,7 @@
     {
       "source": "cust_034",
       "target": "cust_019",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.26,
       "since": "2023-07-23",
       "metadata": {}
@@ -3699,7 +3699,7 @@
     {
       "source": "cust_034",
       "target": "cust_018",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.73,
       "since": "2024-10-23",
       "metadata": {}
@@ -3707,7 +3707,7 @@
     {
       "source": "cust_028",
       "target": "cust_021",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.41,
       "since": "2025-12-04",
       "metadata": {}
@@ -3715,7 +3715,7 @@
     {
       "source": "cust_031",
       "target": "cust_018",
-      "type": "colleague",
+      "type": "authorized-representative",
       "strength": 0.48,
       "since": "2026-07-06",
       "metadata": {}
@@ -3723,7 +3723,7 @@
     {
       "source": "cust_010",
       "target": "cust_037",
-      "type": "advisor",
+      "type": "personal-relationship",
       "strength": 0.57,
       "since": "2026-03-27",
       "metadata": {}
@@ -3731,7 +3731,7 @@
     {
       "source": "cust_010",
       "target": "cust_038",
-      "type": "advisor",
+      "type": "personal-relationship",
       "strength": 0.74,
       "since": "2025-11-13",
       "metadata": {}
@@ -3739,7 +3739,7 @@
     {
       "source": "cust_010",
       "target": "cust_039",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.27,
       "since": "2023-01-03",
       "metadata": {}
@@ -3747,7 +3747,7 @@
     {
       "source": "cust_011",
       "target": "cust_040",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.4,
       "since": "2023-03-14",
       "metadata": {}
@@ -3755,7 +3755,7 @@
     {
       "source": "cust_011",
       "target": "cust_041",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.32,
       "since": "2026-02-03",
       "metadata": {}
@@ -3763,7 +3763,7 @@
     {
       "source": "cust_011",
       "target": "cust_042",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.76,
       "since": "2024-02-07",
       "metadata": {}
@@ -3771,7 +3771,7 @@
     {
       "source": "cust_012",
       "target": "cust_043",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.62,
       "since": "2025-02-03",
       "metadata": {}
@@ -3779,7 +3779,7 @@
     {
       "source": "cust_012",
       "target": "cust_044",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.22,
       "since": "2024-04-15",
       "metadata": {}
@@ -3787,7 +3787,7 @@
     {
       "source": "cust_013",
       "target": "cust_045",
-      "type": "friend",
+      "type": "beneficial-owner",
       "strength": 0.25,
       "since": "2025-09-01",
       "metadata": {}
@@ -3795,7 +3795,7 @@
     {
       "source": "cust_013",
       "target": "cust_046",
-      "type": "advisor",
+      "type": "personal-relationship",
       "strength": 0.24,
       "since": "2026-03-16",
       "metadata": {}
@@ -3803,7 +3803,7 @@
     {
       "source": "cust_014",
       "target": "cust_047",
-      "type": "advisor",
+      "type": "personal-relationship",
       "strength": 0.53,
       "since": "2022-02-10",
       "metadata": {}
@@ -3811,7 +3811,7 @@
     {
       "source": "cust_014",
       "target": "cust_048",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.57,
       "since": "2026-08-07",
       "metadata": {}
@@ -3819,7 +3819,7 @@
     {
       "source": "cust_015",
       "target": "cust_049",
-      "type": "alumni",
+      "type": "personal-relationship",
       "strength": 0.27,
       "since": "2025-06-18",
       "metadata": {}
@@ -3827,7 +3827,7 @@
     {
       "source": "cust_015",
       "target": "cust_050",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.72,
       "since": "2026-06-26",
       "metadata": {}
@@ -3835,7 +3835,7 @@
     {
       "source": "cust_015",
       "target": "cust_051",
-      "type": "advisor",
+      "type": "personal-relationship",
       "strength": 0.23,
       "since": "2023-08-24",
       "metadata": {}
@@ -3843,7 +3843,7 @@
     {
       "source": "cust_016",
       "target": "cust_052",
-      "type": "mentor",
+      "type": "personal-relationship",
       "strength": 0.99,
       "since": "2026-12-21",
       "metadata": {}
@@ -3851,7 +3851,7 @@
     {
       "source": "cust_016",
       "target": "cust_053",
-      "type": "client",
+      "type": "authorized-signatory",
       "strength": 0.25,
       "since": "2022-11-21",
       "metadata": {}
@@ -3859,7 +3859,7 @@
     {
       "source": "cust_017",
       "target": "cust_054",
-      "type": "advisor",
+      "type": "authorized-representative",
       "strength": 1,
       "since": "2023-10-19",
       "metadata": {}
@@ -3867,7 +3867,7 @@
     {
       "source": "cust_017",
       "target": "cust_055",
-      "type": "client",
+      "type": "personal-relationship",
       "strength": 0.62,
       "since": "2026-04-13",
       "metadata": {}
@@ -3875,7 +3875,7 @@
     {
       "source": "cust_018",
       "target": "cust_056",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.54,
       "since": "2022-05-10",
       "metadata": {}
@@ -3883,7 +3883,7 @@
     {
       "source": "cust_018",
       "target": "cust_057",
-      "type": "client",
+      "type": "personal-relationship",
       "strength": 0.85,
       "since": "2022-05-17",
       "metadata": {}
@@ -3891,7 +3891,7 @@
     {
       "source": "cust_018",
       "target": "cust_058",
-      "type": "partner",
+      "type": "authorized-representative",
       "strength": 0.45,
       "since": "2023-06-07",
       "metadata": {}
@@ -3899,7 +3899,7 @@
     {
       "source": "cust_019",
       "target": "cust_059",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.92,
       "since": "2025-07-22",
       "metadata": {}
@@ -3907,7 +3907,7 @@
     {
       "source": "cust_019",
       "target": "cust_060",
-      "type": "advisor",
+      "type": "personal-relationship",
       "strength": 0.39,
       "since": "2024-07-01",
       "metadata": {}
@@ -3915,7 +3915,7 @@
     {
       "source": "cust_020",
       "target": "cust_061",
-      "type": "friend",
+      "type": "personal-relationship",
       "strength": 0.75,
       "since": "2024-05-07",
       "metadata": {}
@@ -3923,7 +3923,7 @@
     {
       "source": "cust_020",
       "target": "cust_062",
-      "type": "client",
+      "type": "personal-relationship",
       "strength": 0.93,
       "since": "2024-10-27",
       "metadata": {}
@@ -3931,7 +3931,7 @@
     {
       "source": "cust_021",
       "target": "cust_063",
-      "type": "mentor",
+      "type": "personal-relationship",
       "strength": 0.74,
       "since": "2025-05-23",
       "metadata": {}
@@ -3939,7 +3939,7 @@
     {
       "source": "cust_021",
       "target": "cust_064",
-      "type": "alumni",
+      "type": "personal-relationship",
       "strength": 0.59,
       "since": "2025-07-13",
       "metadata": {}
@@ -3947,7 +3947,7 @@
     {
       "source": "cust_022",
       "target": "cust_065",
-      "type": "vendor",
+      "type": "authorized-representative",
       "strength": 0.9,
       "since": "2026-08-24",
       "metadata": {}
@@ -3955,7 +3955,7 @@
     {
       "source": "cust_022",
       "target": "cust_066",
-      "type": "friend",
+      "type": "personal-relationship",
       "strength": 0.52,
       "since": "2024-04-02",
       "metadata": {}
@@ -3963,7 +3963,7 @@
     {
       "source": "cust_023",
       "target": "cust_067",
-      "type": "friend",
+      "type": "personal-relationship",
       "strength": 0.65,
       "since": "2024-04-01",
       "metadata": {}
@@ -3971,7 +3971,7 @@
     {
       "source": "cust_023",
       "target": "cust_068",
-      "type": "alumni",
+      "type": "personal-relationship",
       "strength": 0.83,
       "since": "2025-03-19",
       "metadata": {}
@@ -3979,7 +3979,7 @@
     {
       "source": "cust_024",
       "target": "cust_069",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.28,
       "since": "2025-06-21",
       "metadata": {}
@@ -3987,7 +3987,7 @@
     {
       "source": "cust_024",
       "target": "cust_070",
-      "type": "alumni",
+      "type": "personal-relationship",
       "strength": 0.95,
       "since": "2023-07-03",
       "metadata": {}
@@ -3995,7 +3995,7 @@
     {
       "source": "cust_025",
       "target": "cust_071",
-      "type": "advisor",
+      "type": "personal-relationship",
       "strength": 0.99,
       "since": "2023-04-20",
       "metadata": {}
@@ -4003,7 +4003,7 @@
     {
       "source": "cust_025",
       "target": "cust_072",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.66,
       "since": "2023-08-06",
       "metadata": {}
@@ -4011,7 +4011,7 @@
     {
       "source": "cust_026",
       "target": "cust_073",
-      "type": "advisor",
+      "type": "beneficial-owner",
       "strength": 0.97,
       "since": "2026-02-15",
       "metadata": {}
@@ -4019,7 +4019,7 @@
     {
       "source": "cust_026",
       "target": "cust_074",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.82,
       "since": "2023-12-25",
       "metadata": {}
@@ -4027,7 +4027,7 @@
     {
       "source": "cust_027",
       "target": "cust_075",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.91,
       "since": "2026-09-03",
       "metadata": {}
@@ -4035,7 +4035,7 @@
     {
       "source": "cust_027",
       "target": "cust_076",
-      "type": "investor",
+      "type": "authorized-representative",
       "strength": 0.98,
       "since": "2025-02-18",
       "metadata": {}
@@ -4043,7 +4043,7 @@
     {
       "source": "cust_028",
       "target": "cust_077",
-      "type": "advisor",
+      "type": "personal-relationship",
       "strength": 0.28,
       "since": "2023-06-05",
       "metadata": {}
@@ -4051,7 +4051,7 @@
     {
       "source": "cust_028",
       "target": "cust_078",
-      "type": "friend",
+      "type": "personal-relationship",
       "strength": 0.24,
       "since": "2024-03-07",
       "metadata": {}
@@ -4059,7 +4059,7 @@
     {
       "source": "cust_029",
       "target": "cust_079",
-      "type": "friend",
+      "type": "personal-relationship",
       "strength": 0.21,
       "since": "2023-12-19",
       "metadata": {}
@@ -4067,7 +4067,7 @@
     {
       "source": "cust_029",
       "target": "cust_080",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.82,
       "since": "2022-04-24",
       "metadata": {}
@@ -4075,7 +4075,7 @@
     {
       "source": "cust_030",
       "target": "cust_081",
-      "type": "mentor",
+      "type": "beneficial-owner",
       "strength": 0.44,
       "since": "2026-01-11",
       "metadata": {}
@@ -4083,7 +4083,7 @@
     {
       "source": "cust_030",
       "target": "cust_082",
-      "type": "advisor",
+      "type": "beneficial-owner",
       "strength": 0.98,
       "since": "2025-06-13",
       "metadata": {}
@@ -4091,7 +4091,7 @@
     {
       "source": "cust_031",
       "target": "cust_083",
-      "type": "friend",
+      "type": "beneficial-owner",
       "strength": 0.51,
       "since": "2025-12-21",
       "metadata": {}
@@ -4099,7 +4099,7 @@
     {
       "source": "cust_031",
       "target": "cust_084",
-      "type": "investor",
+      "type": "authorized-representative",
       "strength": 0.94,
       "since": "2022-10-19",
       "metadata": {}
@@ -4107,7 +4107,7 @@
     {
       "source": "cust_031",
       "target": "cust_085",
-      "type": "family",
+      "type": "beneficial-owner",
       "strength": 0.9,
       "since": "2024-03-02",
       "metadata": {}
@@ -4115,7 +4115,7 @@
     {
       "source": "cust_032",
       "target": "cust_086",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.88,
       "since": "2023-08-20",
       "metadata": {}
@@ -4123,7 +4123,7 @@
     {
       "source": "cust_032",
       "target": "cust_087",
-      "type": "client",
+      "type": "personal-relationship",
       "strength": 0.91,
       "since": "2026-07-06",
       "metadata": {}
@@ -4131,7 +4131,7 @@
     {
       "source": "cust_032",
       "target": "cust_088",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.23,
       "since": "2022-04-14",
       "metadata": {}
@@ -4139,7 +4139,7 @@
     {
       "source": "cust_033",
       "target": "cust_089",
-      "type": "alumni",
+      "type": "personal-relationship",
       "strength": 0.4,
       "since": "2022-02-06",
       "metadata": {}
@@ -4147,7 +4147,7 @@
     {
       "source": "cust_033",
       "target": "cust_090",
-      "type": "advisor",
+      "type": "personal-relationship",
       "strength": 0.68,
       "since": "2023-11-09",
       "metadata": {}
@@ -4155,7 +4155,7 @@
     {
       "source": "cust_033",
       "target": "cust_091",
-      "type": "mentor",
+      "type": "personal-relationship",
       "strength": 0.23,
       "since": "2025-03-16",
       "metadata": {}
@@ -4163,7 +4163,7 @@
     {
       "source": "cust_034",
       "target": "cust_092",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.77,
       "since": "2024-02-26",
       "metadata": {}
@@ -4171,7 +4171,7 @@
     {
       "source": "cust_034",
       "target": "cust_093",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.96,
       "since": "2024-11-26",
       "metadata": {}
@@ -4179,7 +4179,7 @@
     {
       "source": "cust_034",
       "target": "cust_094",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.8,
       "since": "2023-12-26",
       "metadata": {}
@@ -4187,7 +4187,7 @@
     {
       "source": "cust_035",
       "target": "cust_095",
-      "type": "vendor",
+      "type": "authorized-signatory",
       "strength": 0.95,
       "since": "2026-07-07",
       "metadata": {}
@@ -4195,7 +4195,7 @@
     {
       "source": "cust_035",
       "target": "cust_096",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.56,
       "since": "2022-12-15",
       "metadata": {}
@@ -4203,7 +4203,7 @@
     {
       "source": "cust_036",
       "target": "cust_097",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.9,
       "since": "2025-07-03",
       "metadata": {}
@@ -4211,7 +4211,7 @@
     {
       "source": "cust_036",
       "target": "cust_098",
-      "type": "client",
+      "type": "personal-relationship",
       "strength": 0.91,
       "since": "2026-12-05",
       "metadata": {}
@@ -4219,7 +4219,7 @@
     {
       "source": "cust_075",
       "target": "cust_051",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.47,
       "since": "2026-01-01",
       "metadata": {}
@@ -4227,7 +4227,7 @@
     {
       "source": "cust_066",
       "target": "cust_084",
-      "type": "friend",
+      "type": "personal-relationship",
       "strength": 0.59,
       "since": "2026-10-27",
       "metadata": {}
@@ -4235,7 +4235,7 @@
     {
       "source": "cust_064",
       "target": "cust_094",
-      "type": "alumni",
+      "type": "personal-relationship",
       "strength": 0.66,
       "since": "2026-02-23",
       "metadata": {}
@@ -4243,7 +4243,7 @@
     {
       "source": "cust_089",
       "target": "cust_069",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.54,
       "since": "2025-12-10",
       "metadata": {}
@@ -4251,7 +4251,7 @@
     {
       "source": "cust_050",
       "target": "cust_043",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.57,
       "since": "2023-03-26",
       "metadata": {}
@@ -4259,7 +4259,7 @@
     {
       "source": "cust_096",
       "target": "cust_088",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.74,
       "since": "2023-02-11",
       "metadata": {}
@@ -4267,7 +4267,7 @@
     {
       "source": "cust_093",
       "target": "cust_044",
-      "type": "mentor",
+      "type": "personal-relationship",
       "strength": 0.9,
       "since": "2022-11-21",
       "metadata": {}
@@ -4275,7 +4275,7 @@
     {
       "source": "cust_088",
       "target": "cust_094",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.5,
       "since": "2023-07-19",
       "metadata": {}
@@ -4283,7 +4283,7 @@
     {
       "source": "cust_037",
       "target": "cust_099",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.59,
       "since": "2023-12-05",
       "metadata": {}
@@ -4291,7 +4291,7 @@
     {
       "source": "cust_038",
       "target": "cust_100",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.35,
       "since": "2024-07-08",
       "metadata": {}
@@ -4299,7 +4299,7 @@
     {
       "source": "cust_039",
       "target": "cust_101",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.85,
       "since": "2022-03-14",
       "metadata": {}
@@ -4307,7 +4307,7 @@
     {
       "source": "cust_040",
       "target": "cust_102",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.99,
       "since": "2022-03-19",
       "metadata": {}
@@ -4315,7 +4315,7 @@
     {
       "source": "cust_040",
       "target": "cust_103",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.38,
       "since": "2025-08-14",
       "metadata": {}
@@ -4323,7 +4323,7 @@
     {
       "source": "cust_041",
       "target": "cust_104",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.27,
       "since": "2023-04-09",
       "metadata": {}
@@ -4331,7 +4331,7 @@
     {
       "source": "cust_042",
       "target": "cust_105",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.9,
       "since": "2023-01-01",
       "metadata": {}
@@ -4339,7 +4339,7 @@
     {
       "source": "cust_042",
       "target": "cust_106",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.9,
       "since": "2026-04-16",
       "metadata": {}
@@ -4347,7 +4347,7 @@
     {
       "source": "cust_043",
       "target": "cust_107",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.43,
       "since": "2026-11-27",
       "metadata": {}
@@ -4355,7 +4355,7 @@
     {
       "source": "cust_044",
       "target": "cust_108",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.97,
       "since": "2025-11-03",
       "metadata": {}
@@ -4363,7 +4363,7 @@
     {
       "source": "cust_044",
       "target": "cust_109",
-      "type": "friend",
+      "type": "personal-relationship",
       "strength": 0.99,
       "since": "2026-05-15",
       "metadata": {}
@@ -4371,7 +4371,7 @@
     {
       "source": "cust_045",
       "target": "cust_110",
-      "type": "advisor",
+      "type": "authorized-representative",
       "strength": 0.49,
       "since": "2025-06-17",
       "metadata": {}
@@ -4379,7 +4379,7 @@
     {
       "source": "cust_045",
       "target": "cust_111",
-      "type": "colleague",
+      "type": "authorized-representative",
       "strength": 0.79,
       "since": "2025-10-25",
       "metadata": {}
@@ -4387,7 +4387,7 @@
     {
       "source": "cust_046",
       "target": "cust_112",
-      "type": "partner",
+      "type": "authorized-representative",
       "strength": 0.53,
       "since": "2022-08-01",
       "metadata": {}
@@ -4395,7 +4395,7 @@
     {
       "source": "cust_047",
       "target": "cust_113",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.98,
       "since": "2026-06-10",
       "metadata": {}
@@ -4403,7 +4403,7 @@
     {
       "source": "cust_048",
       "target": "cust_114",
-      "type": "mentor",
+      "type": "personal-relationship",
       "strength": 0.39,
       "since": "2024-06-02",
       "metadata": {}
@@ -4411,7 +4411,7 @@
     {
       "source": "cust_049",
       "target": "cust_115",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.57,
       "since": "2023-09-13",
       "metadata": {}
@@ -4419,7 +4419,7 @@
     {
       "source": "cust_049",
       "target": "cust_116",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.89,
       "since": "2023-05-24",
       "metadata": {}
@@ -4427,7 +4427,7 @@
     {
       "source": "cust_050",
       "target": "cust_117",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.96,
       "since": "2024-04-16",
       "metadata": {}
@@ -4435,7 +4435,7 @@
     {
       "source": "cust_051",
       "target": "cust_118",
-      "type": "advisor",
+      "type": "authorized-representative",
       "strength": 0.35,
       "since": "2022-12-20",
       "metadata": {}
@@ -4443,7 +4443,7 @@
     {
       "source": "cust_052",
       "target": "cust_119",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.49,
       "since": "2025-09-16",
       "metadata": {}
@@ -4451,7 +4451,7 @@
     {
       "source": "cust_053",
       "target": "cust_120",
-      "type": "mentor",
+      "type": "authorized-representative",
       "strength": 0.41,
       "since": "2025-09-24",
       "metadata": {}
@@ -4459,7 +4459,7 @@
     {
       "source": "cust_053",
       "target": "cust_121",
-      "type": "colleague",
+      "type": "beneficial-owner",
       "strength": 0.76,
       "since": "2022-04-25",
       "metadata": {}
@@ -4467,7 +4467,7 @@
     {
       "source": "cust_054",
       "target": "cust_122",
-      "type": "partner",
+      "type": "beneficial-owner",
       "strength": 0.84,
       "since": "2024-09-02",
       "metadata": {}
@@ -4475,7 +4475,7 @@
     {
       "source": "cust_055",
       "target": "cust_123",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.36,
       "since": "2022-05-13",
       "metadata": {}
@@ -4483,7 +4483,7 @@
     {
       "source": "cust_056",
       "target": "cust_124",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.5,
       "since": "2022-03-19",
       "metadata": {}
@@ -4491,7 +4491,7 @@
     {
       "source": "cust_057",
       "target": "cust_125",
-      "type": "partner",
+      "type": "authorized-representative",
       "strength": 0.25,
       "since": "2023-02-05",
       "metadata": {}
@@ -4499,7 +4499,7 @@
     {
       "source": "cust_058",
       "target": "cust_126",
-      "type": "advisor",
+      "type": "beneficial-owner",
       "strength": 0.43,
       "since": "2024-11-14",
       "metadata": {}
@@ -4507,7 +4507,7 @@
     {
       "source": "cust_058",
       "target": "cust_127",
-      "type": "alumni",
+      "type": "authorized-representative",
       "strength": 0.22,
       "since": "2026-08-24",
       "metadata": {}
@@ -4515,7 +4515,7 @@
     {
       "source": "cust_059",
       "target": "cust_128",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.65,
       "since": "2026-09-11",
       "metadata": {}
@@ -4523,7 +4523,7 @@
     {
       "source": "cust_059",
       "target": "cust_129",
-      "type": "advisor",
+      "type": "personal-relationship",
       "strength": 0.87,
       "since": "2024-04-22",
       "metadata": {}
@@ -4531,7 +4531,7 @@
     {
       "source": "cust_060",
       "target": "cust_130",
-      "type": "mentor",
+      "type": "personal-relationship",
       "strength": 0.88,
       "since": "2023-12-28",
       "metadata": {}
@@ -4539,7 +4539,7 @@
     {
       "source": "cust_061",
       "target": "cust_131",
-      "type": "alumni",
+      "type": "personal-relationship",
       "strength": 0.21,
       "since": "2026-02-11",
       "metadata": {}
@@ -4547,7 +4547,7 @@
     {
       "source": "cust_062",
       "target": "cust_132",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.21,
       "since": "2025-12-06",
       "metadata": {}
@@ -4555,7 +4555,7 @@
     {
       "source": "cust_063",
       "target": "cust_133",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.34,
       "since": "2023-02-20",
       "metadata": {}
@@ -4563,7 +4563,7 @@
     {
       "source": "cust_064",
       "target": "cust_134",
-      "type": "advisor",
+      "type": "beneficial-owner",
       "strength": 0.96,
       "since": "2022-01-10",
       "metadata": {}
@@ -4571,7 +4571,7 @@
     {
       "source": "cust_065",
       "target": "cust_135",
-      "type": "investor",
+      "type": "beneficial-owner",
       "strength": 0.78,
       "since": "2023-11-26",
       "metadata": {}
@@ -4579,7 +4579,7 @@
     {
       "source": "cust_066",
       "target": "cust_136",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.37,
       "since": "2026-01-19",
       "metadata": {}
@@ -4587,7 +4587,7 @@
     {
       "source": "cust_067",
       "target": "cust_137",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.46,
       "since": "2025-12-13",
       "metadata": {}
@@ -4595,7 +4595,7 @@
     {
       "source": "cust_068",
       "target": "cust_138",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.98,
       "since": "2023-05-18",
       "metadata": {}
@@ -4603,7 +4603,7 @@
     {
       "source": "cust_069",
       "target": "cust_139",
-      "type": "advisor",
+      "type": "personal-relationship",
       "strength": 0.41,
       "since": "2025-01-11",
       "metadata": {}
@@ -4611,7 +4611,7 @@
     {
       "source": "cust_070",
       "target": "cust_140",
-      "type": "alumni",
+      "type": "personal-relationship",
       "strength": 0.64,
       "since": "2024-09-10",
       "metadata": {}
@@ -4619,7 +4619,7 @@
     {
       "source": "cust_071",
       "target": "cust_141",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.85,
       "since": "2023-12-11",
       "metadata": {}
@@ -4627,7 +4627,7 @@
     {
       "source": "cust_072",
       "target": "cust_142",
-      "type": "family",
+      "type": "beneficial-owner",
       "strength": 0.88,
       "since": "2023-12-21",
       "metadata": {}
@@ -4635,7 +4635,7 @@
     {
       "source": "cust_073",
       "target": "cust_143",
-      "type": "colleague",
+      "type": "beneficial-owner",
       "strength": 0.29,
       "since": "2022-12-10",
       "metadata": {}
@@ -4643,7 +4643,7 @@
     {
       "source": "cust_074",
       "target": "cust_144",
-      "type": "alumni",
+      "type": "personal-relationship",
       "strength": 0.26,
       "since": "2025-05-13",
       "metadata": {}
@@ -4651,7 +4651,7 @@
     {
       "source": "cust_075",
       "target": "cust_145",
-      "type": "advisor",
+      "type": "personal-relationship",
       "strength": 0.33,
       "since": "2022-10-13",
       "metadata": {}
@@ -4659,7 +4659,7 @@
     {
       "source": "cust_075",
       "target": "cust_146",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.73,
       "since": "2025-08-01",
       "metadata": {}
@@ -4667,7 +4667,7 @@
     {
       "source": "cust_076",
       "target": "cust_147",
-      "type": "investor",
+      "type": "authorized-signatory",
       "strength": 0.44,
       "since": "2022-11-25",
       "metadata": {}
@@ -4675,7 +4675,7 @@
     {
       "source": "cust_076",
       "target": "cust_148",
-      "type": "vendor",
+      "type": "authorized-representative",
       "strength": 0.4,
       "since": "2025-01-25",
       "metadata": {}
@@ -4683,7 +4683,7 @@
     {
       "source": "cust_077",
       "target": "cust_149",
-      "type": "mentor",
+      "type": "personal-relationship",
       "strength": 0.64,
       "since": "2024-09-28",
       "metadata": {}
@@ -4691,7 +4691,7 @@
     {
       "source": "cust_078",
       "target": "cust_150",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.62,
       "since": "2024-09-22",
       "metadata": {}
@@ -4699,7 +4699,7 @@
     {
       "source": "cust_079",
       "target": "cust_151",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.42,
       "since": "2024-08-04",
       "metadata": {}
@@ -4707,7 +4707,7 @@
     {
       "source": "cust_080",
       "target": "cust_152",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.46,
       "since": "2023-01-08",
       "metadata": {}
@@ -4715,7 +4715,7 @@
     {
       "source": "cust_081",
       "target": "cust_153",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.63,
       "since": "2025-10-22",
       "metadata": {}
@@ -4723,7 +4723,7 @@
     {
       "source": "cust_082",
       "target": "cust_154",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.87,
       "since": "2025-11-12",
       "metadata": {}
@@ -4731,7 +4731,7 @@
     {
       "source": "cust_082",
       "target": "cust_155",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.25,
       "since": "2022-02-13",
       "metadata": {}
@@ -4739,7 +4739,7 @@
     {
       "source": "cust_083",
       "target": "cust_156",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.49,
       "since": "2026-06-18",
       "metadata": {}
@@ -4747,7 +4747,7 @@
     {
       "source": "cust_083",
       "target": "cust_157",
-      "type": "advisor",
+      "type": "authorized-signatory",
       "strength": 0.48,
       "since": "2024-10-05",
       "metadata": {}
@@ -4755,7 +4755,7 @@
     {
       "source": "cust_084",
       "target": "cust_158",
-      "type": "friend",
+      "type": "beneficial-owner",
       "strength": 0.51,
       "since": "2024-12-19",
       "metadata": {}
@@ -4763,7 +4763,7 @@
     {
       "source": "cust_085",
       "target": "cust_159",
-      "type": "friend",
+      "type": "personal-relationship",
       "strength": 0.33,
       "since": "2025-05-13",
       "metadata": {}
@@ -4771,7 +4771,7 @@
     {
       "source": "cust_086",
       "target": "cust_160",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.75,
       "since": "2022-09-01",
       "metadata": {}
@@ -4779,7 +4779,7 @@
     {
       "source": "cust_087",
       "target": "cust_161",
-      "type": "client",
+      "type": "personal-relationship",
       "strength": 0.66,
       "since": "2026-12-23",
       "metadata": {}
@@ -4787,7 +4787,7 @@
     {
       "source": "cust_087",
       "target": "cust_162",
-      "type": "alumni",
+      "type": "authorized-signatory",
       "strength": 0.56,
       "since": "2026-06-16",
       "metadata": {}
@@ -4795,7 +4795,7 @@
     {
       "source": "cust_088",
       "target": "cust_163",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.84,
       "since": "2026-03-10",
       "metadata": {}
@@ -4803,7 +4803,7 @@
     {
       "source": "cust_088",
       "target": "cust_164",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.71,
       "since": "2022-03-22",
       "metadata": {}
@@ -4811,7 +4811,7 @@
     {
       "source": "cust_089",
       "target": "cust_165",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.3,
       "since": "2024-04-05",
       "metadata": {}
@@ -4819,7 +4819,7 @@
     {
       "source": "cust_090",
       "target": "cust_166",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.72,
       "since": "2023-02-21",
       "metadata": {}
@@ -4827,7 +4827,7 @@
     {
       "source": "cust_091",
       "target": "cust_167",
-      "type": "alumni",
+      "type": "personal-relationship",
       "strength": 0.97,
       "since": "2026-01-19",
       "metadata": {}
@@ -4835,7 +4835,7 @@
     {
       "source": "cust_092",
       "target": "cust_168",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.67,
       "since": "2023-10-02",
       "metadata": {}
@@ -4843,7 +4843,7 @@
     {
       "source": "cust_093",
       "target": "cust_169",
-      "type": "alumni",
+      "type": "personal-relationship",
       "strength": 0.9,
       "since": "2025-08-28",
       "metadata": {}
@@ -4851,7 +4851,7 @@
     {
       "source": "cust_093",
       "target": "cust_170",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.57,
       "since": "2023-09-13",
       "metadata": {}
@@ -4859,7 +4859,7 @@
     {
       "source": "cust_094",
       "target": "cust_171",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.25,
       "since": "2024-02-20",
       "metadata": {}
@@ -4867,7 +4867,7 @@
     {
       "source": "cust_095",
       "target": "cust_172",
-      "type": "alumni",
+      "type": "authorized-representative",
       "strength": 0.52,
       "since": "2022-10-17",
       "metadata": {}
@@ -4875,7 +4875,7 @@
     {
       "source": "cust_096",
       "target": "cust_173",
-      "type": "vendor",
+      "type": "authorized-representative",
       "strength": 0.89,
       "since": "2023-05-28",
       "metadata": {}
@@ -4883,7 +4883,7 @@
     {
       "source": "cust_097",
       "target": "cust_174",
-      "type": "alumni",
+      "type": "beneficial-owner",
       "strength": 0.52,
       "since": "2025-09-18",
       "metadata": {}
@@ -4891,7 +4891,7 @@
     {
       "source": "cust_097",
       "target": "cust_175",
-      "type": "friend",
+      "type": "personal-relationship",
       "strength": 0.51,
       "since": "2025-01-12",
       "metadata": {}
@@ -4899,7 +4899,7 @@
     {
       "source": "cust_098",
       "target": "cust_176",
-      "type": "client",
+      "type": "personal-relationship",
       "strength": 0.24,
       "since": "2022-08-09",
       "metadata": {}
@@ -4907,7 +4907,7 @@
     {
       "source": "cust_108",
       "target": "cust_138",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.69,
       "since": "2024-05-19",
       "metadata": {}
@@ -4915,7 +4915,7 @@
     {
       "source": "cust_176",
       "target": "cust_149",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.82,
       "since": "2022-02-19",
       "metadata": {}
@@ -4923,7 +4923,7 @@
     {
       "source": "cust_115",
       "target": "cust_151",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.85,
       "since": "2022-05-28",
       "metadata": {}
@@ -4931,7 +4931,7 @@
     {
       "source": "cust_170",
       "target": "cust_106",
-      "type": "advisor",
+      "type": "personal-relationship",
       "strength": 0.55,
       "since": "2024-03-11",
       "metadata": {}
@@ -4939,7 +4939,7 @@
     {
       "source": "cust_154",
       "target": "cust_115",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.95,
       "since": "2025-08-09",
       "metadata": {}
@@ -4947,7 +4947,7 @@
     {
       "source": "cust_161",
       "target": "cust_150",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.31,
       "since": "2026-03-04",
       "metadata": {}
@@ -4955,7 +4955,7 @@
     {
       "source": "cust_100",
       "target": "cust_177",
-      "type": "mentor",
+      "type": "personal-relationship",
       "strength": 0.72,
       "since": "2026-05-12",
       "metadata": {}
@@ -4963,7 +4963,7 @@
     {
       "source": "cust_102",
       "target": "cust_178",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.88,
       "since": "2024-04-10",
       "metadata": {}
@@ -4971,7 +4971,7 @@
     {
       "source": "cust_106",
       "target": "cust_179",
-      "type": "friend",
+      "type": "personal-relationship",
       "strength": 0.85,
       "since": "2026-02-16",
       "metadata": {}
@@ -4979,7 +4979,7 @@
     {
       "source": "cust_107",
       "target": "cust_180",
-      "type": "friend",
+      "type": "personal-relationship",
       "strength": 0.99,
       "since": "2022-12-16",
       "metadata": {}
@@ -4987,7 +4987,7 @@
     {
       "source": "cust_109",
       "target": "cust_181",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.73,
       "since": "2024-02-26",
       "metadata": {}
@@ -4995,7 +4995,7 @@
     {
       "source": "cust_110",
       "target": "cust_182",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.35,
       "since": "2026-05-09",
       "metadata": {}
@@ -5003,7 +5003,7 @@
     {
       "source": "cust_111",
       "target": "cust_183",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.62,
       "since": "2025-08-19",
       "metadata": {}
@@ -5011,7 +5011,7 @@
     {
       "source": "cust_112",
       "target": "cust_184",
-      "type": "colleague",
+      "type": "authorized-signatory",
       "strength": 0.57,
       "since": "2025-01-22",
       "metadata": {}
@@ -5019,7 +5019,7 @@
     {
       "source": "cust_114",
       "target": "cust_185",
-      "type": "advisor",
+      "type": "personal-relationship",
       "strength": 0.7,
       "since": "2026-01-14",
       "metadata": {}
@@ -5027,7 +5027,7 @@
     {
       "source": "cust_117",
       "target": "cust_186",
-      "type": "friend",
+      "type": "personal-relationship",
       "strength": 0.48,
       "since": "2023-11-06",
       "metadata": {}
@@ -5035,7 +5035,7 @@
     {
       "source": "cust_122",
       "target": "cust_187",
-      "type": "partner",
+      "type": "authorized-signatory",
       "strength": 0.43,
       "since": "2025-12-13",
       "metadata": {}
@@ -5043,7 +5043,7 @@
     {
       "source": "cust_128",
       "target": "cust_188",
-      "type": "mentor",
+      "type": "authorized-signatory",
       "strength": 0.46,
       "since": "2022-04-18",
       "metadata": {}
@@ -5051,7 +5051,7 @@
     {
       "source": "cust_130",
       "target": "cust_189",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.24,
       "since": "2024-12-14",
       "metadata": {}
@@ -5059,7 +5059,7 @@
     {
       "source": "cust_131",
       "target": "cust_190",
-      "type": "friend",
+      "type": "personal-relationship",
       "strength": 0.93,
       "since": "2025-08-01",
       "metadata": {}
@@ -5067,7 +5067,7 @@
     {
       "source": "cust_134",
       "target": "cust_191",
-      "type": "advisor",
+      "type": "authorized-representative",
       "strength": 0.47,
       "since": "2022-01-14",
       "metadata": {}
@@ -5075,7 +5075,7 @@
     {
       "source": "cust_135",
       "target": "cust_192",
-      "type": "alumni",
+      "type": "personal-relationship",
       "strength": 0.45,
       "since": "2024-06-26",
       "metadata": {}
@@ -5083,7 +5083,7 @@
     {
       "source": "cust_137",
       "target": "cust_193",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.84,
       "since": "2023-05-10",
       "metadata": {}
@@ -5091,7 +5091,7 @@
     {
       "source": "cust_138",
       "target": "cust_194",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.67,
       "since": "2022-03-01",
       "metadata": {}
@@ -5099,7 +5099,7 @@
     {
       "source": "cust_139",
       "target": "cust_195",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.57,
       "since": "2023-12-25",
       "metadata": {}
@@ -5107,7 +5107,7 @@
     {
       "source": "cust_141",
       "target": "cust_196",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.37,
       "since": "2022-03-17",
       "metadata": {}
@@ -5115,7 +5115,7 @@
     {
       "source": "cust_142",
       "target": "cust_197",
-      "type": "friend",
+      "type": "authorized-representative",
       "strength": 0.96,
       "since": "2026-11-08",
       "metadata": {}
@@ -5123,7 +5123,7 @@
     {
       "source": "cust_145",
       "target": "cust_198",
-      "type": "mentor",
+      "type": "personal-relationship",
       "strength": 0.27,
       "since": "2024-11-05",
       "metadata": {}
@@ -5131,7 +5131,7 @@
     {
       "source": "cust_149",
       "target": "cust_199",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.63,
       "since": "2023-06-24",
       "metadata": {}
@@ -5139,7 +5139,7 @@
     {
       "source": "cust_150",
       "target": "cust_200",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.64,
       "since": "2024-07-14",
       "metadata": {}
@@ -5147,7 +5147,7 @@
     {
       "source": "cust_151",
       "target": "cust_201",
-      "type": "family",
+      "type": "personal-relationship",
       "strength": 0.82,
       "since": "2026-03-15",
       "metadata": {}
@@ -5155,7 +5155,7 @@
     {
       "source": "cust_152",
       "target": "cust_202",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.36,
       "since": "2025-12-11",
       "metadata": {}
@@ -5163,7 +5163,7 @@
     {
       "source": "cust_154",
       "target": "cust_203",
-      "type": "mentor",
+      "type": "personal-relationship",
       "strength": 0.61,
       "since": "2024-09-16",
       "metadata": {}
@@ -5171,7 +5171,7 @@
     {
       "source": "cust_156",
       "target": "cust_204",
-      "type": "investor",
+      "type": "personal-relationship",
       "strength": 0.25,
       "since": "2026-11-01",
       "metadata": {}
@@ -5179,7 +5179,7 @@
     {
       "source": "cust_159",
       "target": "cust_205",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.63,
       "since": "2023-09-06",
       "metadata": {}
@@ -5187,7 +5187,7 @@
     {
       "source": "cust_162",
       "target": "cust_206",
-      "type": "partner",
+      "type": "authorized-signatory",
       "strength": 0.91,
       "since": "2022-08-05",
       "metadata": {}
@@ -5195,7 +5195,7 @@
     {
       "source": "cust_166",
       "target": "cust_207",
-      "type": "alumni",
+      "type": "personal-relationship",
       "strength": 0.81,
       "since": "2024-04-28",
       "metadata": {}
@@ -5203,7 +5203,7 @@
     {
       "source": "cust_170",
       "target": "cust_208",
-      "type": "friend",
+      "type": "personal-relationship",
       "strength": 0.55,
       "since": "2022-08-10",
       "metadata": {}
@@ -5211,7 +5211,7 @@
     {
       "source": "cust_171",
       "target": "cust_209",
-      "type": "colleague",
+      "type": "personal-relationship",
       "strength": 0.76,
       "since": "2022-10-06",
       "metadata": {}
@@ -5219,7 +5219,7 @@
     {
       "source": "cust_172",
       "target": "cust_210",
-      "type": "advisor",
+      "type": "personal-relationship",
       "strength": 0.2,
       "since": "2026-07-18",
       "metadata": {}
@@ -5227,7 +5227,7 @@
     {
       "source": "cust_175",
       "target": "cust_211",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.48,
       "since": "2024-05-11",
       "metadata": {}
@@ -5235,7 +5235,7 @@
     {
       "source": "cust_176",
       "target": "cust_212",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.51,
       "since": "2024-05-27",
       "metadata": {}
@@ -5243,7 +5243,7 @@
     {
       "source": "cust_193",
       "target": "cust_179",
-      "type": "mentor",
+      "type": "personal-relationship",
       "strength": 0.77,
       "since": "2022-06-06",
       "metadata": {}
@@ -5251,7 +5251,7 @@
     {
       "source": "cust_205",
       "target": "cust_198",
-      "type": "vendor",
+      "type": "personal-relationship",
       "strength": 0.94,
       "since": "2023-09-19",
       "metadata": {}
@@ -5259,7 +5259,7 @@
     {
       "source": "cust_182",
       "target": "cust_194",
-      "type": "mentor",
+      "type": "personal-relationship",
       "strength": 0.96,
       "since": "2025-12-07",
       "metadata": {}
@@ -5267,7 +5267,7 @@
     {
       "source": "cust_177",
       "target": "cust_190",
-      "type": "advisor",
+      "type": "personal-relationship",
       "strength": 0.96,
       "since": "2025-01-11",
       "metadata": {}
@@ -5275,7 +5275,7 @@
     {
       "source": "cust_025",
       "target": "cust_151",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.26,
       "since": "2022-08-22",
       "metadata": {}
@@ -5283,7 +5283,7 @@
     {
       "source": "cust_027",
       "target": "cust_104",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.86,
       "since": "2025-03-06",
       "metadata": {}
@@ -5291,7 +5291,7 @@
     {
       "source": "cust_083",
       "target": "cust_138",
-      "type": "partner",
+      "type": "personal-relationship",
       "strength": 0.95,
       "since": "2022-07-16",
       "metadata": {}
@@ -5299,7 +5299,7 @@
     {
       "source": "cust_073",
       "target": "cust_122",
-      "type": "investor",
+      "type": "authorized-representative",
       "strength": 0.56,
       "since": "2023-12-12",
       "metadata": {}
@@ -5310,11 +5310,11 @@
     "totalLinks": 239,
     "maxDepth": 5,
     "degreeDistribution": {
-      "1": 8,
-      "2": 27,
-      "3": 62,
-      "4": 78,
-      "5": 36
+      "1": 23,
+      "2": 89,
+      "3": 312,
+      "4": 278,
+      "5": 145
     }
   }
 }

@@ -98,7 +98,7 @@ export function filterToDegree(
       links.push({
         source,
         target,
-        type: attributes.type ?? "friend",
+        type: attributes.type ?? "personal-relationship",
         strength: attributes.strength ?? 0.5,
         since: attributes.since,
         metadata: attributes.metadata,

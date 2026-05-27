@@ -1,16 +1,10 @@
 export type CustomerType = "retail" | "commercial";
 
 export type RelationshipType =
-  | "colleague"
-  | "friend"
-  | "family"
-  | "advisor"
-  | "investor"
-  | "client"
-  | "vendor"
-  | "partner"
-  | "mentor"
-  | "alumni";
+  | "personal-relationship"
+  | "authorized-representative"
+  | "authorized-signatory"
+  | "beneficial-owner";
 
 export interface CustomerNode {
   id: string;

@@ -2,28 +2,16 @@ import type { RelationshipType, ThemeMode } from "@/types/graph";
 
 const relationshipColors: Record<ThemeMode, Record<RelationshipType, string>> = {
   light: {
-    colleague: "#2563eb",
-    friend: "#059669",
-    family: "#dc2626",
-    advisor: "#7c3aed",
-    investor: "#ea580c",
-    client: "#0891b2",
-    vendor: "#65a30d",
-    partner: "#be185d",
-    mentor: "#9333ea",
-    alumni: "#475569",
+    "personal-relationship": "#059669",
+    "authorized-representative": "#2563eb",
+    "authorized-signatory": "#ea580c",
+    "beneficial-owner": "#7c3aed",
   },
   dark: {
-    colleague: "#60a5fa",
-    friend: "#34d399",
-    family: "#f87171",
-    advisor: "#a78bfa",
-    investor: "#fb923c",
-    client: "#22d3ee",
-    vendor: "#a3e635",
-    partner: "#f472b6",
-    mentor: "#c084fc",
-    alumni: "#94a3b8",
+    "personal-relationship": "#34d399",
+    "authorized-representative": "#60a5fa",
+    "authorized-signatory": "#fb923c",
+    "beneficial-owner": "#a78bfa",
   },
 };
 

@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import type {
   ViewMode,
   CustomerNode,
+  CustomerType,
   RelationshipType,
   ThemeMode,
 } from "@/types/graph";
@@ -26,16 +27,10 @@ const Graph2D = dynamic(() => import("./Graph2D"), { ssr: false });
 const Graph3D = dynamic(() => import("./Graph3D"), { ssr: false });
 
 const ALL_TYPES: RelationshipType[] = [
-  "colleague",
-  "friend",
-  "family",
-  "advisor",
-  "investor",
-  "client",
-  "vendor",
-  "partner",
-  "mentor",
-  "alumni",
+  "personal-relationship",
+  "authorized-representative",
+  "authorized-signatory",
+  "beneficial-owner",
 ];
 
 interface RelationshipGraphProps {
@@ -44,7 +39,7 @@ interface RelationshipGraphProps {
 
 interface HoveredInfo {
   node: CustomerNode;
-  relationships: Array<{ type: RelationshipType; neighborName: string }>;
+  relationships: Array<{ type: RelationshipType; neighborName: string; neighborType: CustomerType }>;
 }
 
 export default function RelationshipGraph({
@@ -167,13 +162,15 @@ export default function RelationshipGraph({
       const relationships: Array<{
         type: RelationshipType;
         neighborName: string;
+        neighborType: CustomerType;
       }> = [];
       graph.forEachEdge(node.id, (_edge, attrs, source, target) => {
         const neighborId = source === node.id ? target : source;
         const neighborAttrs = graph.getNodeAttributes(neighborId);
         relationships.push({
-          type: (attrs.type as RelationshipType) ?? "friend",
+          type: (attrs.type as RelationshipType) ?? "personal-relationship",
           neighborName: neighborAttrs.name ?? neighborId,
+          neighborType: (neighborAttrs.type as CustomerType) ?? "retail",
         });
       });
 
@@ -396,11 +393,23 @@ export default function RelationshipGraph({
                   }}
                 />
                 <span style={{ color: isDark ? "#94a3b8" : "#64748b" }}>
-                  <span style={{ textTransform: "capitalize", color: isDark ? "#cbd5e1" : "#475569" }}>
-                    {rel.type}
-                  </span>
-                  {" of "}
-                  {rel.neighborName}
+                  {hoveredInfo.node.type === "commercial" && rel.neighborType === "retail" ? (
+                    <>
+                      {rel.neighborName}
+                      {" is "}
+                      <span style={{ color: isDark ? "#cbd5e1" : "#475569" }}>
+                        {rel.type.replace(/-/g, " ")}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <span style={{ color: isDark ? "#cbd5e1" : "#475569" }}>
+                        {rel.type.replace(/-/g, " ")}
+                      </span>
+                      {" of "}
+                      {rel.neighborName}
+                    </>
+                  )}
                 </span>
               </div>
             ))}
