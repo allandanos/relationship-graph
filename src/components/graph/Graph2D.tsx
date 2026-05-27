@@ -8,6 +8,7 @@ import {
   getNodeSize,
   getLinkWidth,
   getBackgroundColor,
+  getRelationshipColor,
 } from "@/lib/graph-styles";
 
 let lastMouseX = 0;
@@ -193,12 +194,8 @@ export default function Graph2D({
       }
 
       if (isSelected) {
-        ctx.strokeStyle = "#019ED8";
+        ctx.strokeStyle = theme === "dark" ? "#f8fafc" : "#1e293b";
         ctx.lineWidth = 2.5;
-        ctx.stroke();
-      } else if (isNeighbor) {
-        ctx.strokeStyle = theme === "dark" ? "#fbbf24" : "#d97706";
-        ctx.lineWidth = 1.5;
         ctx.stroke();
       }
 
@@ -214,7 +211,7 @@ export default function Graph2D({
 
       if (showLabels) {
         const label = (node.name as string) ?? node.id;
-        const fontSize = Math.max(8, 11 / globalScale);
+        const fontSize = Math.max(6, 8 / globalScale);
         ctx.font = `${fontSize}px Inter, system-ui, sans-serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
@@ -245,11 +242,14 @@ export default function Graph2D({
       const tx = (link.target as NodeObject).x ?? 0;
       const ty = (link.target as NodeObject).y ?? 0;
 
+      const linkType = (link.type as RelationshipType) ?? "personal-relationship";
+      const typeColor = getRelationshipColor(linkType, theme);
+
       if (isPath) {
         ctx.beginPath();
         ctx.moveTo(sx, sy);
         ctx.lineTo(tx, ty);
-        ctx.strokeStyle = "#019ED8";
+        ctx.strokeStyle = typeColor;
         ctx.lineWidth = 2.5;
         ctx.globalAlpha = 0.9;
         ctx.stroke();
@@ -258,7 +258,7 @@ export default function Graph2D({
         ctx.beginPath();
         ctx.moveTo(sx, sy);
         ctx.lineTo(tx, ty);
-        ctx.strokeStyle = theme === "dark" ? "#fbbf24" : "#d97706";
+        ctx.strokeStyle = typeColor;
         ctx.lineWidth = 1.8;
         ctx.globalAlpha = 0.7;
         ctx.stroke();

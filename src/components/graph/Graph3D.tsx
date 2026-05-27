@@ -8,6 +8,7 @@ import {
   getNodeColor,
   getNodeSize,
   getBackgroundColor,
+  getRelationshipColor,
 } from "@/lib/graph-styles";
 
 interface Graph3DProps {
@@ -205,20 +206,9 @@ export default function Graph3D({
         const ring = new THREE.Mesh(
           new THREE.RingGeometry(size * 0.55, size * 0.7, 32),
           new THREE.MeshBasicMaterial({
-            color: new THREE.Color("#019ED8"),
+            color: new THREE.Color(theme === "dark" ? "#f8fafc" : "#1e293b"),
             transparent: true,
-            opacity: 0.8,
-            side: THREE.DoubleSide,
-          })
-        );
-        group.add(ring);
-      } else if (isNeighbor) {
-        const ring = new THREE.Mesh(
-          new THREE.RingGeometry(size * 0.55, size * 0.7, 32),
-          new THREE.MeshBasicMaterial({
-            color: new THREE.Color(theme === "dark" ? "#fbbf24" : "#d97706"),
-            transparent: true,
-            opacity: 0.6,
+            opacity: 0.9,
             side: THREE.DoubleSide,
           })
         );
@@ -276,10 +266,12 @@ export default function Graph3D({
         const pair = edgePair(srcId, tgtId);
         if (filteredLinkPairs && !filteredLinkPairs.linkPairs.has(pair))
           return "transparent";
+        const linkType = (link.type as RelationshipType) ?? "personal-relationship";
+        const typeColor = getRelationshipColor(linkType, theme);
         if (pathEdgeKeys.has(pair))
-          return "#019ED8";
+          return typeColor;
         if (neighborEdgeKeys.has(pair))
-          return theme === "dark" ? "#fbbf24" : "#d97706";
+          return typeColor;
         return theme === "dark"
           ? "rgba(148,163,184,0.15)"
           : "rgba(100,116,139,0.12)";
