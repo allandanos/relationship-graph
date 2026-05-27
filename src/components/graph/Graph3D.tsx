@@ -45,6 +45,19 @@ function edgePair(a: string, b: string): string {
   return a < b ? `${a}::${b}` : `${b}::${a}`;
 }
 
+const textureLoader = new THREE.TextureLoader();
+const textureCache = new Map<string, THREE.Texture>();
+
+function loadTexture(url: string): THREE.Texture | null {
+  if (textureCache.has(url)) {
+    return textureCache.get(url)!;
+  }
+  const texture = textureLoader.load(url);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  textureCache.set(url, texture);
+  return texture;
+}
+
 let lastMouseX3D = 0;
 let lastMouseY3D = 0;
 if (typeof window !== "undefined") {
@@ -104,6 +117,7 @@ export default function Graph3D({
       const isRoot = node.__isRoot as boolean;
       const connectionCount = (node.__connectionCount as number) ?? 0;
       const nodeId = node.id;
+      const avatarUrl = node.avatar as string | undefined;
 
       const isFilteredOut = filteredLinkPairs
         ? !filteredLinkPairs.nodeIds.has(nodeId) && !isRoot
@@ -126,15 +140,43 @@ export default function Graph3D({
         return new THREE.Mesh(geometry, material);
       }
 
-      const geometry = new THREE.SphereGeometry(size * 0.5, 20, 20);
+      const group = new THREE.Group();
 
-      const material = new THREE.MeshLambertMaterial({
+      // Avatar circle inside the crystal ball
+      if (avatarUrl) {
+        const texture = loadTexture(avatarUrl);
+        const avatarRadius = size * 0.32;
+        const circleGeo = new THREE.CircleGeometry(avatarRadius, 32);
+        const avatarMat = new THREE.MeshBasicMaterial({
+          map: texture,
+          transparent: true,
+          side: THREE.DoubleSide,
+        });
+        group.add(new THREE.Mesh(circleGeo, avatarMat));
+      }
+
+      // Crystal ball outer shell
+      const crystalGeo = new THREE.SphereGeometry(size * 0.5, 24, 24);
+      const crystalMat = new THREE.MeshPhongMaterial({
         color: new THREE.Color(color),
         transparent: true,
-        opacity: isSelected || isNeighbor ? 1 : 0.85,
+        opacity: avatarUrl ? 0.22 : 0.55,
+        specular: new THREE.Color("#ffffff"),
+        shininess: 200,
+        depthWrite: false,
       });
+      group.add(new THREE.Mesh(crystalGeo, crystalMat));
 
-      const mesh = new THREE.Mesh(geometry, material);
+      // Specular highlight dot (simulates light reflection)
+      const highlightGeo = new THREE.SphereGeometry(size * 0.09, 8, 8);
+      const highlightMat = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.5,
+      });
+      const highlight = new THREE.Mesh(highlightGeo, highlightMat);
+      highlight.position.set(size * 0.22, size * 0.22, size * 0.35);
+      group.add(highlight);
 
       if (isRoot) {
         const glowGeometry = new THREE.SphereGeometry(size * 0.7, 16, 16);
@@ -143,7 +185,7 @@ export default function Graph3D({
           transparent: true,
           opacity: 0.25,
         });
-        mesh.add(new THREE.Mesh(glowGeometry, glowMaterial));
+        group.add(new THREE.Mesh(glowGeometry, glowMaterial));
       }
 
       if (isSelected) {
@@ -156,7 +198,7 @@ export default function Graph3D({
             side: THREE.DoubleSide,
           })
         );
-        mesh.add(ring);
+        group.add(ring);
       } else if (isNeighbor) {
         const ring = new THREE.Mesh(
           new THREE.RingGeometry(size * 0.55, size * 0.7, 32),
@@ -167,7 +209,7 @@ export default function Graph3D({
             side: THREE.DoubleSide,
           })
         );
-        mesh.add(ring);
+        group.add(ring);
       }
 
       if (isSearchMatch) {
@@ -180,10 +222,10 @@ export default function Graph3D({
             side: THREE.DoubleSide,
           })
         );
-        mesh.add(ring);
+        group.add(ring);
       }
 
-      return mesh;
+      return group;
     },
     [theme, selectedNodeId, highlightedNeighbors, searchIds, filteredLinkPairs]
   );
