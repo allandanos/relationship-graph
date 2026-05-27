@@ -137,7 +137,7 @@ export default function RelationshipGraph({
         name: attrs.name ?? nodeId,
         email: attrs.email,
         avatar: attrs.avatar,
-        type: attrs.type ?? "individual",
+        type: attrs.type ?? "retail",
         tags: attrs.tags,
         metadata: attrs.metadata,
       };
@@ -168,11 +168,12 @@ export default function RelationshipGraph({
         type: RelationshipType;
         neighborName: string;
       }> = [];
-      graph.forEachEdge(node.id, (_edge, attrs, _source, target) => {
-        const targetAttrs = graph.getNodeAttributes(target);
+      graph.forEachEdge(node.id, (_edge, attrs, source, target) => {
+        const neighborId = source === node.id ? target : source;
+        const neighborAttrs = graph.getNodeAttributes(neighborId);
         relationships.push({
           type: (attrs.type as RelationshipType) ?? "friend",
-          neighborName: targetAttrs.name ?? target,
+          neighborName: neighborAttrs.name ?? neighborId,
         });
       });
 

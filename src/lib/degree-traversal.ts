@@ -86,7 +86,7 @@ export function filterToDegree(
       name: attrs.name ?? nodeId,
       email: attrs.email,
       avatar: attrs.avatar,
-      type: attrs.type ?? "individual",
+      type: attrs.type ?? "retail",
       tags: attrs.tags,
       metadata: attrs.metadata,
     });

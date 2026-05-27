@@ -1,4 +1,4 @@
-export type CustomerType = "individual" | "organization";
+export type CustomerType = "retail" | "commercial";
 
 export type RelationshipType =
   | "colleague"

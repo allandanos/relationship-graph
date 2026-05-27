@@ -8,7 +8,7 @@
       "name": "Alexandra Chen",
       "email": "alexandra.chen@meridiantech.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F0.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "vip",
         "decision-maker",
@@ -26,7 +26,7 @@
       "name": "Deepa Toure",
       "email": "deepa_toure@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F1.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "new"
       ],
@@ -42,7 +42,7 @@
       "name": "Nicole Andersen",
       "email": "nicole_andersen@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F2.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "loyal"
       ],
@@ -58,7 +58,7 @@
       "name": "Matthew Chatterjee",
       "email": "matthew.chatterjee@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F3.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "loyal",
         "investor",
@@ -76,7 +76,7 @@
       "name": "Nicole Ahmad",
       "email": "nicole.ahmad@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F4.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "investor",
         "vip"
@@ -93,7 +93,7 @@
       "name": "Daria Nakamura",
       "email": "daria_nakamura@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F5.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "loyal",
         "vip"
@@ -110,7 +110,7 @@
       "name": "Anh Mitchell",
       "email": "anhmitchell@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F6.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Catalyst Consulting",
@@ -124,7 +124,7 @@
       "name": "Vikram Petrov",
       "email": "vikram_petrov@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F7.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "high-value"
       ],
@@ -140,7 +140,7 @@
       "name": "Sarah Sharma",
       "email": "sarah.sharma@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F0.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "strategic",
         "technical"
@@ -157,7 +157,7 @@
       "name": "Rohan Foster",
       "email": "rohan.foster@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F8.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Ironshield Security",
@@ -171,7 +171,7 @@
       "name": "Sunita Torres",
       "email": "sunita_torres@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F9.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "new",
         "decision-maker"
@@ -188,7 +188,7 @@
       "name": "Gregory Watanabe",
       "email": "gregory_watanabe@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F10.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "growth",
         "loyal"
@@ -205,7 +205,7 @@
       "name": "David Suzuki",
       "email": "david_suzuki@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F11.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "loyal"
       ],
@@ -221,7 +221,7 @@
       "name": "Gregory Kim",
       "email": "gregorykim@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F12.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "technical",
         "executive"
@@ -238,7 +238,7 @@
       "name": "Katya Grant",
       "email": "katya_grant@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F13.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "startup"
       ],
@@ -254,7 +254,7 @@
       "name": "Arjun Anderson",
       "email": "arjun_anderson@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F14.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Summit Holdings",
@@ -268,7 +268,7 @@
       "name": "Kwame Chen",
       "email": "kwame_chen@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F15.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "loyal"
       ],
@@ -284,7 +284,7 @@
       "name": "Yuki Dlamini",
       "email": "yukidlamini@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F1.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "vip",
         "loyal"
@@ -301,7 +301,7 @@
       "name": "Min-jun Lopez",
       "email": "minjun.lopez@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F16.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "enterprise"
       ],
@@ -317,7 +317,7 @@
       "name": "Ashley Porter",
       "email": "ashleyporter@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F2.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "technical"
       ],
@@ -333,7 +333,7 @@
       "name": "Ashley Webb",
       "email": "ashleywebb@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F3.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Pacifica Logistics",
@@ -347,7 +347,7 @@
       "name": "David Nakamura",
       "email": "david_nakamura@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F17.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "growth",
         "technical"
@@ -364,7 +364,7 @@
       "name": "Bao Gordon",
       "email": "bao.gordon@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F18.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "executive",
         "technical",
@@ -382,7 +382,7 @@
       "name": "Brittany Ito",
       "email": "brittany.ito@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F19.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "startup"
       ],
@@ -398,7 +398,7 @@
       "name": "Noor Anderson",
       "email": "noor.anderson@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F20.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "investor"
       ],
@@ -414,7 +414,7 @@
       "name": "Kwame Barnes",
       "email": "kwame.barnes@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F21.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "new"
       ],
@@ -430,7 +430,7 @@
       "name": "Oksana Sullivan",
       "email": "oksana_sullivan@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F22.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "startup"
       ],
@@ -446,7 +446,7 @@
       "name": "Magnus Turner",
       "email": "magnus_turner@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F23.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "churn-risk",
         "decision-maker"
@@ -463,7 +463,7 @@
       "name": "Mei Zayed",
       "email": "mei_zayed@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F4.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "loyal",
         "growth"
@@ -479,8 +479,8 @@
       "id": "cust_030",
       "name": "Redwood Manufacturing",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F24.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DRM%26background%3D2563eb%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DRedwood%2520Manufacturing",
+      "type": "commercial",
       "tags": [
         "enterprise"
       ],
@@ -495,8 +495,8 @@
       "id": "cust_031",
       "name": "Cobalt Metals",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F25.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DCM%26background%3Ddc2626%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DCobalt%2520Metals",
+      "type": "commercial",
       "tags": [
         "investor",
         "enterprise"
@@ -513,7 +513,7 @@
       "name": "Hiroshi Al-Rashid",
       "email": "hiroshialrashid@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F26.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "strategic"
       ],
@@ -529,7 +529,7 @@
       "name": "Emily Edwards",
       "email": "emily.edwards@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F5.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Apex Cloud Systems",
@@ -543,7 +543,7 @@
       "name": "Olivia Liu",
       "email": "olivia.liu@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F6.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "vip"
       ],
@@ -559,7 +559,7 @@
       "name": "Amanda Foster",
       "email": "amanda_foster@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F27.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "loyal"
       ],
@@ -575,7 +575,7 @@
       "name": "Magnus Gupta",
       "email": "magnusgupta@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F28.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "new"
       ],
@@ -591,7 +591,7 @@
       "name": "Viktor Liu",
       "email": "viktor.liu@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F29.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "growth",
         "enterprise"
@@ -608,7 +608,7 @@
       "name": "Anthony Nguyen",
       "email": "anthonynguyen@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F30.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Quantum Dynamics Inc.",
@@ -622,7 +622,7 @@
       "name": "Viktor Turner",
       "email": "viktor.turner@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F31.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Bluewave Marine",
@@ -636,7 +636,7 @@
       "name": "Sigrid Dang",
       "email": "sigrid.dang@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F32.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Prism Digital",
@@ -650,7 +650,7 @@
       "name": "Megan Tanaka",
       "email": "megan.tanaka@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F33.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Cipher Labs",
@@ -664,7 +664,7 @@
       "name": "Viktor Parker",
       "email": "viktor.parker@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F34.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "NovaCare Systems",
@@ -678,7 +678,7 @@
       "name": "Valentina Stewart",
       "email": "valentinastewart@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F7.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "strategic",
         "new"
@@ -695,7 +695,7 @@
       "name": "Obi Nguyen",
       "email": "obi.nguyen@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F35.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "vip"
       ],
@@ -710,8 +710,8 @@
       "id": "cust_045",
       "name": "Bloom Wellness",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F36.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DBW%26background%3D475569%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DBloom%2520Wellness",
+      "type": "commercial",
       "tags": [
         "enterprise"
       ],
@@ -727,7 +727,7 @@
       "name": "Min-jun Berg",
       "email": "minjun_berg@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F37.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "decision-maker",
         "loyal"
@@ -744,7 +744,7 @@
       "name": "Gregory Shaw",
       "email": "gregoryshaw@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F38.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Beacon Investment Management",
@@ -758,7 +758,7 @@
       "name": "Freya Lopez",
       "email": "freya.lopez@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F8.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Redwood Manufacturing",
@@ -772,7 +772,7 @@
       "name": "Brittany Mukherjee",
       "email": "brittany.mukherjee@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F39.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Redwood Manufacturing",
@@ -786,7 +786,7 @@
       "name": "Rohan Barnes",
       "email": "rohanbarnes@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F40.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Prism Digital",
@@ -800,7 +800,7 @@
       "name": "Amara Porter",
       "email": "amara_porter@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F9.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "board-member"
       ],
@@ -816,7 +816,7 @@
       "name": "Jun Turner",
       "email": "jun_turner@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F41.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "executive",
         "new",
@@ -833,8 +833,8 @@
       "id": "cust_053",
       "name": "Cirrus Analytics",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F42.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DCA%26background%3D7c3aed%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DCirrus%2520Analytics",
+      "type": "commercial",
       "tags": [
         "investor",
         "board-member",
@@ -851,8 +851,8 @@
       "id": "cust_054",
       "name": "Mosaic Media",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F43.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DMM%26background%3D7c3aed%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DMosaic%2520Media",
+      "type": "commercial",
       "tags": [
         "churn-risk",
         "enterprise"
@@ -869,7 +869,7 @@
       "name": "Maria Kim",
       "email": "maria_kim@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F10.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "influencer",
         "loyal"
@@ -886,7 +886,7 @@
       "name": "Amira Joshi",
       "email": "amira_joshi@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F44.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "decision-maker",
         "growth"
@@ -903,7 +903,7 @@
       "name": "Sigrid Joshi",
       "email": "sigrid.joshi@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F45.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Cirrus Analytics",
@@ -916,8 +916,8 @@
       "id": "cust_058",
       "name": "Quantum Dynamics Inc.",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F46.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DQI%26background%3D65a30d%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DQuantum%2520Dynamics%2520Inc.",
+      "type": "commercial",
       "tags": [
         "investor",
         "churn-risk",
@@ -935,7 +935,7 @@
       "name": "Elena Liu",
       "email": "elenaliu@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F11.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "board-member"
       ],
@@ -951,7 +951,7 @@
       "name": "Chidi Wallace",
       "email": "chidiwallace@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F47.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Orchid Hospitality",
@@ -965,7 +965,7 @@
       "name": "Mikhail El-Amin",
       "email": "mikhail_elamin@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F48.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "technical",
         "startup"
@@ -982,7 +982,7 @@
       "name": "Sunita Tanaka",
       "email": "sunita_tanaka@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F49.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "loyal"
       ],
@@ -998,7 +998,7 @@
       "name": "Andrei Nygaard",
       "email": "andrei.nygaard@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F50.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "executive",
         "technical"
@@ -1015,7 +1015,7 @@
       "name": "Sung-ho Garcia",
       "email": "sungho_garcia@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F51.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "decision-maker",
         "high-value",
@@ -1032,8 +1032,8 @@
       "id": "cust_065",
       "name": "Bastion Networks",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F52.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DBN%26background%3D7c3aed%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DBastion%2520Networks",
+      "type": "commercial",
       "tags": [
         "growth",
         "loyal",
@@ -1051,7 +1051,7 @@
       "name": "Stephanie Singh",
       "email": "stephanie.singh@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F53.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "BioGenesis Therapeutics",
@@ -1065,7 +1065,7 @@
       "name": "Prakash Torres",
       "email": "prakashtorres@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F54.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "startup",
         "high-value"
@@ -1082,7 +1082,7 @@
       "name": "Samantha Crawford",
       "email": "samanthacrawford@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F55.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "startup"
       ],
@@ -1098,7 +1098,7 @@
       "name": "Hiroshi Kobayashi",
       "email": "hiroshi.kobayashi@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F56.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "vip",
         "investor"
@@ -1115,7 +1115,7 @@
       "name": "Wei Kovalenko",
       "email": "wei.kovalenko@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F57.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Bluewave Marine",
@@ -1129,7 +1129,7 @@
       "name": "Javier Evans",
       "email": "javier_evans@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F58.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "investor",
         "executive"
@@ -1146,7 +1146,7 @@
       "name": "Kevin Lindqvist",
       "email": "kevin.lindqvist@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F59.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Quantum Dynamics Inc.",
@@ -1159,8 +1159,8 @@
       "id": "cust_073",
       "name": "Hive Collective",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F60.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DHC%26background%3D0891b2%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DHive%2520Collective",
+      "type": "commercial",
       "tags": [
         "enterprise"
       ],
@@ -1176,7 +1176,7 @@
       "name": "Amina Nkosi",
       "email": "amina.nkosi@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F61.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Saffron ML",
@@ -1190,7 +1190,7 @@
       "name": "Lin Park",
       "email": "lin.park@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F62.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Zenith Cloud",
@@ -1203,8 +1203,8 @@
       "id": "cust_076",
       "name": "Apex Cloud Systems",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F63.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DAS%26background%3D475569%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DApex%2520Cloud%2520Systems",
+      "type": "commercial",
       "tags": [
         "churn-risk",
         "executive",
@@ -1222,7 +1222,7 @@
       "name": "Freya Phillips",
       "email": "freyaphillips@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F12.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "startup",
         "loyal"
@@ -1239,7 +1239,7 @@
       "name": "Deepa Patel",
       "email": "deepa_patel@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F64.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Oakmont Industries",
@@ -1253,7 +1253,7 @@
       "name": "Sven Ross",
       "email": "sven_ross@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F65.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "executive"
       ],
@@ -1269,7 +1269,7 @@
       "name": "Jennifer Grant",
       "email": "jennifergrant@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F13.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "strategic",
         "board-member"
@@ -1286,7 +1286,7 @@
       "name": "Magnus Holm",
       "email": "magnusholm@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F66.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Continental Systems",
@@ -1300,7 +1300,7 @@
       "name": "Phuong Holm",
       "email": "phuongholm@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F67.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "loyal",
         "churn-risk"
@@ -1317,7 +1317,7 @@
       "name": "Kofi Mukherjee",
       "email": "kofi_mukherjee@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F68.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "high-value"
       ],
@@ -1333,7 +1333,7 @@
       "name": "Sven Suzuki",
       "email": "sven_suzuki@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F69.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "new"
       ],
@@ -1349,7 +1349,7 @@
       "name": "James Rao",
       "email": "james.rao@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F70.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "new"
       ],
@@ -1365,7 +1365,7 @@
       "name": "Maya Hernandez",
       "email": "maya_hernandez@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F71.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Vertex AI Systems",
@@ -1379,7 +1379,7 @@
       "name": "Kwame Rodriguez",
       "email": "kwame_rodriguez@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F72.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "decision-maker",
         "strategic"
@@ -1396,7 +1396,7 @@
       "name": "Amit Wallace",
       "email": "amitwallace@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F73.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Kindling Labs",
@@ -1410,7 +1410,7 @@
       "name": "Nia Le",
       "email": "nia_le@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F74.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Sapphire Retail Group",
@@ -1424,7 +1424,7 @@
       "name": "Milena Shaw",
       "email": "milena.shaw@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F75.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "churn-risk"
       ],
@@ -1440,7 +1440,7 @@
       "name": "Megan Andersen",
       "email": "meganandersen@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F76.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Bastion Networks",
@@ -1454,7 +1454,7 @@
       "name": "Hannah Ahmad",
       "email": "hannah.ahmad@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F77.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "executive",
         "loyal"
@@ -1471,7 +1471,7 @@
       "name": "Sigrid Holm",
       "email": "sigrid_holm@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F78.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "NovaTech Solutions",
@@ -1485,7 +1485,7 @@
       "name": "Seo-yun Kovalenko",
       "email": "seoyunkovalenko@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F79.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "high-value"
       ],
@@ -1500,8 +1500,8 @@
       "id": "cust_095",
       "name": "Vanguard InfoSec",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F80.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DVI%26background%3D7c3aed%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DVanguard%2520InfoSec",
+      "type": "commercial",
       "tags": [
         "executive",
         "enterprise"
@@ -1518,7 +1518,7 @@
       "name": "William Watanabe",
       "email": "william_watanabe@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F81.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "high-value",
         "enterprise"
@@ -1535,7 +1535,7 @@
       "name": "Kavitha Morris",
       "email": "kavitha.morris@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F82.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "technical",
         "strategic",
@@ -1553,7 +1553,7 @@
       "name": "Ahmed Ito",
       "email": "ahmedito@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F83.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "vip",
         "new"
@@ -1570,7 +1570,7 @@
       "name": "Priya Nygaard",
       "email": "priya_nygaard@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F14.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "loyal",
         "vip"
@@ -1587,7 +1587,7 @@
       "name": "Mark Mitchell",
       "email": "mark.mitchell@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F84.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "enterprise"
       ],
@@ -1603,7 +1603,7 @@
       "name": "Seo-yun Rao",
       "email": "seoyun.rao@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F85.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "NovaCare Systems",
@@ -1617,7 +1617,7 @@
       "name": "Chidi Reddy",
       "email": "chidi_reddy@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F86.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "executive"
       ],
@@ -1633,7 +1633,7 @@
       "name": "Mikhail Li",
       "email": "mikhail.li@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F87.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Cobalt Metals",
@@ -1647,7 +1647,7 @@
       "name": "Phuong Zhang",
       "email": "phuongzhang@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F88.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "startup"
       ],
@@ -1663,7 +1663,7 @@
       "name": "William Brooks",
       "email": "william.brooks@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F89.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "strategic"
       ],
@@ -1679,7 +1679,7 @@
       "name": "Amit Pham",
       "email": "amit_pham@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F90.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "technical",
         "executive"
@@ -1696,7 +1696,7 @@
       "name": "Sofia Nguyen",
       "email": "sofia.nguyen@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F91.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Crestwood Advisory",
@@ -1710,7 +1710,7 @@
       "name": "Obi Suzuki",
       "email": "obi.suzuki@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F92.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Drift Analytics",
@@ -1724,7 +1724,7 @@
       "name": "Layla Hernandez",
       "email": "layla.hernandez@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F93.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "enterprise",
         "high-value"
@@ -1741,7 +1741,7 @@
       "name": "Gregory Chatterjee",
       "email": "gregory.chatterjee@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F94.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "decision-maker",
         "churn-risk"
@@ -1758,7 +1758,7 @@
       "name": "Andrei Ivanova",
       "email": "andrei.ivanova@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F95.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "investor",
         "loyal"
@@ -1774,8 +1774,8 @@
       "id": "cust_112",
       "name": "Zenith Cloud",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F96.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DZC%26background%3Dbe185d%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DZenith%2520Cloud",
+      "type": "commercial",
       "tags": [
         "enterprise"
       ],
@@ -1791,7 +1791,7 @@
       "name": "Deepa Holm",
       "email": "deepa.holm@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F97.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "churn-risk"
       ],
@@ -1807,7 +1807,7 @@
       "name": "Valentina Okafor",
       "email": "valentinaokafor@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F15.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "new",
         "strategic"
@@ -1824,7 +1824,7 @@
       "name": "Wei Reddy",
       "email": "weireddy@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F98.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "new"
       ],
@@ -1840,7 +1840,7 @@
       "name": "Marcus Nakamura",
       "email": "marcus.nakamura@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F99.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "loyal",
         "investor"
@@ -1857,7 +1857,7 @@
       "name": "Hassan Nkosi",
       "email": "hassannkosi@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F0.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "loyal"
       ],
@@ -1872,8 +1872,8 @@
       "id": "cust_118",
       "name": "Beacon Investment Management",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F1.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DBM%26background%3Dea580c%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DBeacon%2520Investment%2520Management",
+      "type": "commercial",
       "tags": [
         "enterprise",
         "enterprise",
@@ -1891,7 +1891,7 @@
       "name": "Valentina Singh",
       "email": "valentina.singh@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F16.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "loyal"
       ],
@@ -1907,7 +1907,7 @@
       "name": "Amira Watanabe",
       "email": "amira.watanabe@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F2.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "investor"
       ],
@@ -1923,7 +1923,7 @@
       "name": "Elizabeth Crawford",
       "email": "elizabethcrawford@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F17.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "new",
         "startup"
@@ -1940,7 +1940,7 @@
       "name": "Amina Morgan",
       "email": "amina.morgan@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F3.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "loyal"
       ],
@@ -1956,7 +1956,7 @@
       "name": "Maria Watanabe",
       "email": "mariawatanabe@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F18.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "technical",
         "vip"
@@ -1973,7 +1973,7 @@
       "name": "Elizabeth Andersen",
       "email": "elizabeth_andersen@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F19.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Zenith Cloud",
@@ -1986,8 +1986,8 @@
       "id": "cust_125",
       "name": "Fernride",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F4.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DFE%26background%3D0891b2%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DFernride",
+      "type": "commercial",
       "tags": [
         "enterprise"
       ],
@@ -2003,7 +2003,7 @@
       "name": "Amira Al-Rashid",
       "email": "amiraalrashid@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F5.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "loyal",
         "enterprise"
@@ -2020,7 +2020,7 @@
       "name": "Brittany Chatterjee",
       "email": "brittany.chatterjee@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F6.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "investor",
         "growth"
@@ -2037,7 +2037,7 @@
       "name": "Ananya Suzuki",
       "email": "ananya.suzuki@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F20.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "high-value",
         "new"
@@ -2054,7 +2054,7 @@
       "name": "Hassan Okafor",
       "email": "hassan.okafor@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F7.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Canvas Creative",
@@ -2068,7 +2068,7 @@
       "name": "Emily Nowak",
       "email": "emilynowak@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F21.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "executive",
         "new"
@@ -2085,7 +2085,7 @@
       "name": "Lars Pham",
       "email": "lars.pham@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F8.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "strategic",
         "churn-risk"
@@ -2102,7 +2102,7 @@
       "name": "Amara Novak",
       "email": "amaranovak@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F22.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Redwood Manufacturing",
@@ -2116,7 +2116,7 @@
       "name": "Erik Pham",
       "email": "erikpham@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F9.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "investor"
       ],
@@ -2131,8 +2131,8 @@
       "id": "cust_134",
       "name": "Cumulus SaaS",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F10.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DCS%26background%3D7c3aed%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DCumulus%2520SaaS",
+      "type": "commercial",
       "tags": [
         "enterprise",
         "influencer",
@@ -2150,7 +2150,7 @@
       "name": "Priya El-Amin",
       "email": "priyaelamin@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F23.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "enterprise"
       ],
@@ -2166,7 +2166,7 @@
       "name": "Sunita Foster",
       "email": "sunita.foster@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F11.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "growth"
       ],
@@ -2182,7 +2182,7 @@
       "name": "Deepa Suzuki",
       "email": "deepa_suzuki@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F12.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Optima Advisory",
@@ -2196,7 +2196,7 @@
       "name": "Camila Peterson",
       "email": "camilapeterson@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F13.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "executive",
         "new"
@@ -2213,7 +2213,7 @@
       "name": "Cam Ferguson",
       "email": "cam.ferguson@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F14.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "new"
       ],
@@ -2229,7 +2229,7 @@
       "name": "Sofia Kobayashi",
       "email": "sofia_kobayashi@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F15.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "new"
       ],
@@ -2245,7 +2245,7 @@
       "name": "Chidi Liu",
       "email": "chidiliu@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F16.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "technical"
       ],
@@ -2260,8 +2260,8 @@
       "id": "cust_142",
       "name": "Sentinel Threat Labs",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F17.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DSL%26background%3Dea580c%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DSentinel%2520Threat%2520Labs",
+      "type": "commercial",
       "tags": [
         "enterprise"
       ],
@@ -2277,7 +2277,7 @@
       "name": "Robert Singh",
       "email": "robertsingh@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F18.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "investor",
         "high-value",
@@ -2295,7 +2295,7 @@
       "name": "Rajesh Chen",
       "email": "rajesh.chen@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F19.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "vip"
       ],
@@ -2311,7 +2311,7 @@
       "name": "Christopher Sato",
       "email": "christophersato@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F20.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "high-value"
       ],
@@ -2327,7 +2327,7 @@
       "name": "Ryan Reddy",
       "email": "ryan_reddy@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F21.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "startup",
         "new"
@@ -2344,7 +2344,7 @@
       "name": "Sven Martinez",
       "email": "svenmartinez@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F22.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Hive Collective",
@@ -2358,7 +2358,7 @@
       "name": "Ji-woo Sato",
       "email": "jiwoo_sato@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F23.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Oakmont Industries",
@@ -2372,7 +2372,7 @@
       "name": "James Holm",
       "email": "james.holm@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F24.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "loyal"
       ],
@@ -2388,7 +2388,7 @@
       "name": "Sofia Sullivan",
       "email": "sofia_sullivan@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F25.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "churn-risk",
         "enterprise"
@@ -2405,7 +2405,7 @@
       "name": "Javier Le",
       "email": "javier.le@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F26.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "strategic"
       ],
@@ -2421,7 +2421,7 @@
       "name": "Jason Sullivan",
       "email": "jason.sullivan@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F27.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "churn-risk"
       ],
@@ -2437,7 +2437,7 @@
       "name": "Sven Collins",
       "email": "svencollins@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F28.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "new"
       ],
@@ -2453,7 +2453,7 @@
       "name": "Katya Novak",
       "email": "katyanovak@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F29.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "churn-risk",
         "new"
@@ -2470,7 +2470,7 @@
       "name": "Alexandra Evans",
       "email": "alexandra.evans@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F30.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Sequoia Peak Capital",
@@ -2484,7 +2484,7 @@
       "name": "Bao Park",
       "email": "bao.park@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F31.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "new"
       ],
@@ -2499,8 +2499,8 @@
       "id": "cust_157",
       "name": "Archangel Studios",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F32.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DAS%26background%3Dbe185d%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DArchangel%2520Studios",
+      "type": "commercial",
       "tags": [
         "growth",
         "board-member",
@@ -2518,8 +2518,8 @@
       "id": "cust_158",
       "name": "Mosaic Media",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F33.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DMM%26background%3D7c3aed%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DMosaic%2520Media",
+      "type": "commercial",
       "tags": [
         "board-member",
         "enterprise"
@@ -2536,7 +2536,7 @@
       "name": "Natalie Rao",
       "email": "natalierao@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F34.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "executive",
         "vip"
@@ -2553,7 +2553,7 @@
       "name": "Carlos Kozlov",
       "email": "carlos_kozlov@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F35.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "decision-maker",
         "churn-risk"
@@ -2570,7 +2570,7 @@
       "name": "Valentina Nkosi",
       "email": "valentina_nkosi@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F24.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Canvas Creative",
@@ -2583,8 +2583,8 @@
       "id": "cust_162",
       "name": "Pinnacle Asset Management",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F36.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DPM%26background%3Dea580c%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DPinnacle%2520Asset%2520Management",
+      "type": "commercial",
       "tags": [
         "startup",
         "enterprise"
@@ -2601,7 +2601,7 @@
       "name": "Mikhail Stewart",
       "email": "mikhail.stewart@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F37.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "NovaCare Systems",
@@ -2615,7 +2615,7 @@
       "name": "Min-jun Chen",
       "email": "minjunchen@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F38.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "investor"
       ],
@@ -2631,7 +2631,7 @@
       "name": "Amit Nair",
       "email": "amit_nair@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F39.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "enterprise",
         "decision-maker"
@@ -2648,7 +2648,7 @@
       "name": "Amara Mitchell",
       "email": "amaramitchell@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F25.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Zenith Cloud",
@@ -2662,7 +2662,7 @@
       "name": "Noor Shaw",
       "email": "noor.shaw@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F40.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "technical",
         "growth"
@@ -2679,7 +2679,7 @@
       "name": "Luis Petrov",
       "email": "luispetrov@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F41.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Vertex AI Systems",
@@ -2693,7 +2693,7 @@
       "name": "Akiko Farouk",
       "email": "akiko_farouk@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F42.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "high-value",
         "new"
@@ -2710,7 +2710,7 @@
       "name": "Rachel Watanabe",
       "email": "rachelwatanabe@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F43.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "churn-risk"
       ],
@@ -2726,7 +2726,7 @@
       "name": "Christopher Tran",
       "email": "christopher_tran@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F44.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Zenith Cloud",
@@ -2740,7 +2740,7 @@
       "name": "Omar Torres",
       "email": "omar_torres@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F45.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Drift Analytics",
@@ -2753,8 +2753,8 @@
       "id": "cust_173",
       "name": "Everest Corp",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F46.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DEC%26background%3D0891b2%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DEverest%2520Corp",
+      "type": "commercial",
       "tags": [
         "growth",
         "enterprise"
@@ -2770,8 +2770,8 @@
       "id": "cust_174",
       "name": "Vanguard InfoSec",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F47.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DVI%26background%3D7c3aed%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DVanguard%2520InfoSec",
+      "type": "commercial",
       "tags": [
         "enterprise"
       ],
@@ -2787,7 +2787,7 @@
       "name": "Brittany Edwards",
       "email": "brittany.edwards@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F48.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "enterprise"
       ],
@@ -2803,7 +2803,7 @@
       "name": "Katya Bui",
       "email": "katya.bui@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F49.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "decision-maker",
         "churn-risk"
@@ -2820,7 +2820,7 @@
       "name": "Priya Edwards",
       "email": "priya.edwards@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F26.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "new"
       ],
@@ -2836,7 +2836,7 @@
       "name": "Camila Patel",
       "email": "camila_patel@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F50.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Wren Fintech",
@@ -2850,7 +2850,7 @@
       "name": "Natalie Rao",
       "email": "natalie_rao@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F51.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "startup"
       ],
@@ -2866,7 +2866,7 @@
       "name": "Kevin Suzuki",
       "email": "kevin_suzuki@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F52.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "high-value",
         "vip"
@@ -2883,7 +2883,7 @@
       "name": "Uyen Wallace",
       "email": "uyenwallace@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F53.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "strategic"
       ],
@@ -2899,7 +2899,7 @@
       "name": "Jun Kim",
       "email": "jun_kim@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F54.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "strategic",
         "high-value"
@@ -2916,7 +2916,7 @@
       "name": "Yuki Liu",
       "email": "yuki_liu@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F27.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "loyal"
       ],
@@ -2932,7 +2932,7 @@
       "name": "Fatima Zayed",
       "email": "fatima.zayed@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F28.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "technical"
       ],
@@ -2948,7 +2948,7 @@
       "name": "Zuri Foster",
       "email": "zuri_foster@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F55.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "loyal"
       ],
@@ -2964,7 +2964,7 @@
       "name": "Ahmed El-Amin",
       "email": "ahmed_elamin@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F56.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "startup"
       ],
@@ -2979,8 +2979,8 @@
       "id": "cust_187",
       "name": "Ironshield Security",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F57.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DIS%26background%3D019ED8%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DIronshield%2520Security",
+      "type": "commercial",
       "tags": [
         "enterprise",
         "loyal"
@@ -2996,8 +2996,8 @@
       "id": "cust_188",
       "name": "Wren Fintech",
       "email": null,
-      "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F58.jpg",
-      "type": "organization",
+      "avatar": "/api/avatar?url=https%3A%2F%2Fui-avatars.com%2Fapi%2F%3Fname%3DWF%26background%3D2563eb%26color%3Dfff%26size%3D128%26bold%3Dtrue%26format%3Dsvg%26company%3DWren%2520Fintech",
+      "type": "commercial",
       "tags": [
         "investor",
         "enterprise",
@@ -3015,7 +3015,7 @@
       "name": "Lauren Crawford",
       "email": "lauren_crawford@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F59.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "churn-risk",
         "influencer"
@@ -3032,7 +3032,7 @@
       "name": "Wei Sato",
       "email": "weisato@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F60.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "vip"
       ],
@@ -3048,7 +3048,7 @@
       "name": "Katherine Kowalski",
       "email": "katherine.kowalski@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F61.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "startup",
         "high-value",
@@ -3066,7 +3066,7 @@
       "name": "Oksana Chen",
       "email": "oksana_chen@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F62.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Aether Systems",
@@ -3080,7 +3080,7 @@
       "name": "Ingrid Torres",
       "email": "ingrid_torres@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F29.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Continental Systems",
@@ -3094,7 +3094,7 @@
       "name": "Elizabeth Li",
       "email": "elizabeth_li@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F30.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Zenith Cloud",
@@ -3108,7 +3108,7 @@
       "name": "Lin Mansour",
       "email": "linmansour@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F63.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "new"
       ],
@@ -3124,7 +3124,7 @@
       "name": "Sofia Nguyen",
       "email": "sofia.nguyen@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F64.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "churn-risk",
         "startup"
@@ -3141,7 +3141,7 @@
       "name": "Min-jun Park",
       "email": "minjunpark@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F65.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "executive"
       ],
@@ -3157,7 +3157,7 @@
       "name": "Prakash Vo",
       "email": "prakashvo@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F66.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Quantum Dynamics Inc.",
@@ -3171,7 +3171,7 @@
       "name": "Richard Rao",
       "email": "richard.rao@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F67.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "vip",
         "loyal",
@@ -3189,7 +3189,7 @@
       "name": "Phuong Martinez",
       "email": "phuong.martinez@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F68.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "enterprise"
       ],
@@ -3205,7 +3205,7 @@
       "name": "Thai Kozlov",
       "email": "thai.kozlov@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F69.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "growth"
       ],
@@ -3221,7 +3221,7 @@
       "name": "Ahmed Watanabe",
       "email": "ahmedwatanabe@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F70.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "new"
       ],
@@ -3237,7 +3237,7 @@
       "name": "Sven Kovalenko",
       "email": "sven_kovalenko@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F71.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Ironshield Security",
@@ -3251,7 +3251,7 @@
       "name": "Mikhail Martinez",
       "email": "mikhail.martinez@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F72.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "churn-risk"
       ],
@@ -3267,7 +3267,7 @@
       "name": "Lauren Nygaard",
       "email": "lauren.nygaard@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F73.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "technical"
       ],
@@ -3283,7 +3283,7 @@
       "name": "Deepa Brooks",
       "email": "deepa.brooks@gmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F74.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "startup"
       ],
@@ -3299,7 +3299,7 @@
       "name": "Sung-ho Li",
       "email": "sungho_li@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F75.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "loyal"
       ],
@@ -3315,7 +3315,7 @@
       "name": "Ashley Wallace",
       "email": "ashley_wallace@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F31.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "BioGenesis Therapeutics",
@@ -3329,7 +3329,7 @@
       "name": "Nisha Kumar",
       "email": "nisha_kumar@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F76.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "vip",
         "technical",
@@ -3347,7 +3347,7 @@
       "name": "Brittany Kumar",
       "email": "brittanykumar@icloud.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fmen%2F77.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "churn-risk",
         "decision-maker"
@@ -3364,7 +3364,7 @@
       "name": "Maria Sato",
       "email": "maria.sato@protonmail.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F32.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [
         "new",
         "loyal"
@@ -3381,7 +3381,7 @@
       "name": "Emily Chatterjee",
       "email": "emilychatterjee@outlook.com",
       "avatar": "/api/avatar?url=https%3A%2F%2Frandomuser.me%2Fapi%2Fportraits%2Fwomen%2F33.jpg",
-      "type": "individual",
+      "type": "retail",
       "tags": [],
       "metadata": {
         "company": "Forge Strategy Group",

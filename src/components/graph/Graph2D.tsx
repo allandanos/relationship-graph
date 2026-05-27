@@ -184,7 +184,7 @@ export default function Graph2D({
       }
 
       if (isSelected) {
-        ctx.strokeStyle = theme === "dark" ? "#f8fafc" : "#0f172a";
+        ctx.strokeStyle = "#019ED8";
         ctx.lineWidth = 2.5;
         ctx.stroke();
       } else if (isNeighbor) {
@@ -295,7 +295,7 @@ export default function Graph2D({
           name: (n.name as string) ?? n.id,
           email: n.email,
           avatar: n.avatar,
-          type: n.type ?? "individual",
+          type: n.type ?? "retail",
           tags: n.tags,
           metadata: n.metadata,
         });
@@ -312,7 +312,7 @@ export default function Graph2D({
             name: (n.name as string) ?? n.id,
             email: n.email,
             avatar: n.avatar,
-            type: n.type ?? "individual",
+            type: n.type ?? "retail",
             tags: n.tags,
             metadata: n.metadata,
           },
