@@ -39,7 +39,7 @@ export function getNodeColor(
   isRoot: boolean,
   theme: ThemeMode
 ): string {
-  if (isRoot) return theme === "dark" ? "#fbbf24" : "#d97706";
+  if (isRoot) return "#019ED8";
 
   const degreeColors: Record<ThemeMode, Record<number, string>> = {
     light: {

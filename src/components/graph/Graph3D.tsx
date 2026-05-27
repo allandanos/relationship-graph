@@ -26,6 +26,7 @@ interface Graph3DProps {
   highlightedNeighbors: Set<string>;
   pathEdgeKeys: Set<string>;
   neighborEdgeKeys: Set<string>;
+  filteredLinkPairs: { linkPairs: Set<string>; nodeIds: Set<string> } | null;
   searchResults: Array<{ id: string }>;
   onNodeClick: (node: CustomerNode) => void;
   onNodeHover: (node: CustomerNode | null, x: number, y: number) => void;
@@ -64,6 +65,7 @@ export default function Graph3D({
   highlightedNeighbors,
   pathEdgeKeys,
   neighborEdgeKeys,
+  filteredLinkPairs,
   searchResults,
   onNodeClick,
   onNodeHover,
@@ -95,12 +97,27 @@ export default function Graph3D({
       const connectionCount = (node.__connectionCount as number) ?? 0;
       const nodeId = node.id;
 
+      const isFilteredOut = filteredLinkPairs
+        ? !filteredLinkPairs.nodeIds.has(nodeId) && !isRoot
+        : false;
+
       const isSelected = nodeId === selectedNodeId;
       const isNeighbor = highlightedNeighbors.has(nodeId);
       const isSearchMatch = searchIds.has(nodeId);
 
       const size = getNodeSize(connectionCount, isRoot);
       const color = getNodeColor(degree, isRoot, theme);
+
+      if (isFilteredOut) {
+        const geometry = new THREE.SphereGeometry(1, 8, 8);
+        const material = new THREE.MeshLambertMaterial({
+          color: new THREE.Color("#64748b"),
+          transparent: true,
+          opacity: 0.1,
+        });
+        return new THREE.Mesh(geometry, material);
+      }
+
       const geometry = new THREE.SphereGeometry(size * 0.5, 20, 20);
 
       const material = new THREE.MeshLambertMaterial({
@@ -136,7 +153,7 @@ export default function Graph3D({
         const ring = new THREE.Mesh(
           new THREE.RingGeometry(size * 0.55, size * 0.7, 32),
           new THREE.MeshBasicMaterial({
-            color: new THREE.Color(theme === "dark" ? "#60a5fa" : "#3b82f6"),
+            color: new THREE.Color(theme === "dark" ? "#fbbf24" : "#d97706"),
             transparent: true,
             opacity: 0.6,
             side: THREE.DoubleSide,
@@ -160,7 +177,7 @@ export default function Graph3D({
 
       return mesh;
     },
-    [theme, selectedNodeId, highlightedNeighbors, searchIds]
+    [theme, selectedNodeId, highlightedNeighbors, searchIds, filteredLinkPairs]
   );
 
   return (
@@ -179,6 +196,7 @@ export default function Graph3D({
             ? (link.target as NodeObject3D).id
             : String(link.target);
         const pair = edgePair(srcId, tgtId);
+        if (filteredLinkPairs && !filteredLinkPairs.linkPairs.has(pair)) return 0;
         if (pathEdgeKeys.has(pair)) return 2.5;
         if (neighborEdgeKeys.has(pair)) return 2;
         return ((link.strength as number) ?? 0.5) * 1.2;
@@ -193,10 +211,12 @@ export default function Graph3D({
             ? (link.target as NodeObject3D).id
             : String(link.target);
         const pair = edgePair(srcId, tgtId);
+        if (filteredLinkPairs && !filteredLinkPairs.linkPairs.has(pair))
+          return "transparent";
         if (pathEdgeKeys.has(pair))
-          return theme === "dark" ? "#fbbf24" : "#d97706";
+          return "#019ED8";
         if (neighborEdgeKeys.has(pair))
-          return theme === "dark" ? "#60a5fa" : "#3b82f6";
+          return theme === "dark" ? "#fbbf24" : "#d97706";
         return theme === "dark"
           ? "rgba(148,163,184,0.15)"
           : "rgba(100,116,139,0.12)";

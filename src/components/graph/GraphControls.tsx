@@ -292,7 +292,7 @@ export default function GraphControls({
             style={{
               fontSize: 18,
               fontWeight: 700,
-              color: isDark ? "#fbbf24" : "#d97706",
+              color: "#019ED8",
             }}
           >
             {maxDegree}

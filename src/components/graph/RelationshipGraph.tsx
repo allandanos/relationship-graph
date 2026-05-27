@@ -81,31 +81,30 @@ export default function RelationshipGraph({
     maxDegree
   );
 
-  const { nodes, links } = useMemo(() => {
-    if (activeTypes.size === ALL_TYPES.length) {
-      return { nodes: degreeNodes, links: degreeLinks };
+  const nodes = degreeNodes;
+  const links = degreeLinks;
+
+  const filteredLinkPairs = useMemo(() => {
+    if (activeTypes.size === ALL_TYPES.length) return null;
+    const pairs = new Set<string>();
+    for (const link of degreeLinks) {
+      if (activeTypes.has(link.type as RelationshipType)) {
+        const src = typeof link.source === "string" ? link.source : String(link.source);
+        const tgt = typeof link.target === "string" ? link.target : String(link.target);
+        pairs.add(src < tgt ? `${src}::${tgt}` : `${tgt}::${src}`);
+      }
     }
-
-    const filteredLinks = degreeLinks.filter((link) =>
-      activeTypes.has(link.type as RelationshipType)
-    );
-
     const connectedNodeIds = new Set<string>();
-    for (const link of filteredLinks) {
-      const src =
-        typeof link.source === "string" ? link.source : String(link.source);
-      const tgt =
-        typeof link.target === "string" ? link.target : String(link.target);
-      connectedNodeIds.add(src);
-      connectedNodeIds.add(tgt);
+    for (const link of degreeLinks) {
+      if (activeTypes.has(link.type as RelationshipType)) {
+        const src = typeof link.source === "string" ? link.source : String(link.source);
+        const tgt = typeof link.target === "string" ? link.target : String(link.target);
+        connectedNodeIds.add(src);
+        connectedNodeIds.add(tgt);
+      }
     }
-
-    const filteredNodes = degreeNodes.filter((node) =>
-      connectedNodeIds.has(node.id)
-    );
-
-    return { nodes: filteredNodes, links: filteredLinks };
-  }, [degreeNodes, degreeLinks, activeTypes]);
+    return { linkPairs: pairs, nodeIds: connectedNodeIds };
+  }, [degreeLinks, activeTypes]);
 
   const handleNodeClick = useCallback(
     (node: CustomerNode) => {
@@ -266,6 +265,7 @@ export default function RelationshipGraph({
           highlightedNeighbors={highlightedNeighbors}
           pathEdgeKeys={pathEdgeKeys}
           neighborEdgeKeys={neighborEdgeKeys}
+          filteredLinkPairs={filteredLinkPairs}
           searchResults={results}
           onNodeClick={handleNodeClick}
           onNodeHover={handleNodeHover}
@@ -283,6 +283,7 @@ export default function RelationshipGraph({
           highlightedNeighbors={highlightedNeighbors}
           pathEdgeKeys={pathEdgeKeys}
           neighborEdgeKeys={neighborEdgeKeys}
+          filteredLinkPairs={filteredLinkPairs}
           searchResults={results}
           onNodeClick={handleNodeClick}
           onNodeHover={handleNodeHover}
@@ -302,8 +303,8 @@ export default function RelationshipGraph({
         activeTypes={activeTypes}
         onActiveTypesChange={setActiveTypes}
         totalNodes={payload?.meta.totalNodes ?? 0}
-        visibleNodes={nodes.length}
-        visibleLinks={links.length}
+        visibleNodes={filteredLinkPairs ? filteredLinkPairs.nodeIds.size : nodes.length}
+        visibleLinks={filteredLinkPairs ? filteredLinkPairs.linkPairs.size : links.length}
         searchQuery={query}
         searchResults={results}
         onSearch={search}

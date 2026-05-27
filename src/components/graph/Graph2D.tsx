@@ -35,6 +35,7 @@ interface Graph2DProps {
   highlightedNeighbors: Set<string>;
   pathEdgeKeys: Set<string>;
   neighborEdgeKeys: Set<string>;
+  filteredLinkPairs: { linkPairs: Set<string>; nodeIds: Set<string> } | null;
   searchResults: Array<{ id: string }>;
   onNodeClick: (node: CustomerNode) => void;
   onNodeHover: (node: CustomerNode | null, x: number, y: number) => void;
@@ -66,6 +67,7 @@ export default function Graph2D({
   highlightedNeighbors,
   pathEdgeKeys,
   neighborEdgeKeys,
+  filteredLinkPairs,
   searchResults,
   onNodeClick,
   onNodeHover,
@@ -127,6 +129,20 @@ export default function Graph2D({
       const nodeId = node.id;
       const avatarUrl = node.avatar as string | undefined;
 
+      const isFilteredOut = filteredLinkPairs
+        ? !filteredLinkPairs.nodeIds.has(nodeId) && !isRoot
+        : false;
+
+      if (isFilteredOut) {
+        ctx.beginPath();
+        ctx.arc(node.x ?? 0, node.y ?? 0, 2, 0, 2 * Math.PI);
+        ctx.fillStyle = theme === "dark"
+          ? "rgba(148,163,184,0.08)"
+          : "rgba(100,116,139,0.06)";
+        ctx.fill();
+        return;
+      }
+
       const isSelected = nodeId === selectedNodeId;
       const isNeighbor = highlightedNeighbors.has(nodeId);
       const isSearchMatch = searchIds.has(nodeId);
@@ -162,7 +178,7 @@ export default function Graph2D({
       ctx.arc(x, y, size, 0, 2 * Math.PI);
 
       if (isRoot) {
-        ctx.strokeStyle = theme === "dark" ? "#fbbf24" : "#d97706";
+        ctx.strokeStyle = "#019ED8";
         ctx.lineWidth = 2.5;
         ctx.stroke();
       }
@@ -172,7 +188,7 @@ export default function Graph2D({
         ctx.lineWidth = 2.5;
         ctx.stroke();
       } else if (isNeighbor) {
-        ctx.strokeStyle = theme === "dark" ? "#60a5fa" : "#3b82f6";
+        ctx.strokeStyle = theme === "dark" ? "#fbbf24" : "#d97706";
         ctx.lineWidth = 1.5;
         ctx.stroke();
       }
@@ -197,7 +213,7 @@ export default function Graph2D({
         ctx.fillText(label, x, y + size + 2);
       }
     },
-    [theme, showLabels, selectedNodeId, highlightedNeighbors, searchIds, getAvatar]
+    [theme, showLabels, selectedNodeId, highlightedNeighbors, searchIds, getAvatar, filteredLinkPairs]
   );
 
   const paintLink = useCallback(
@@ -207,6 +223,10 @@ export default function Graph2D({
       const srcId = srcObj.id;
       const tgtId = tgtObj.id;
       const pairKey = edgePair(srcId, tgtId);
+
+      if (filteredLinkPairs && !filteredLinkPairs.linkPairs.has(pairKey)) {
+        return;
+      }
 
       const isPath = pathEdgePairs.has(pairKey);
       const isNeighborEdge = neighborEdgePairs.has(pairKey);
@@ -220,7 +240,7 @@ export default function Graph2D({
         ctx.beginPath();
         ctx.moveTo(sx, sy);
         ctx.lineTo(tx, ty);
-        ctx.strokeStyle = theme === "dark" ? "#fbbf24" : "#d97706";
+        ctx.strokeStyle = "#019ED8";
         ctx.lineWidth = 2.5;
         ctx.globalAlpha = 0.9;
         ctx.stroke();
@@ -229,7 +249,7 @@ export default function Graph2D({
         ctx.beginPath();
         ctx.moveTo(sx, sy);
         ctx.lineTo(tx, ty);
-        ctx.strokeStyle = theme === "dark" ? "#60a5fa" : "#3b82f6";
+        ctx.strokeStyle = theme === "dark" ? "#fbbf24" : "#d97706";
         ctx.lineWidth = 1.8;
         ctx.globalAlpha = 0.7;
         ctx.stroke();
@@ -245,7 +265,7 @@ export default function Graph2D({
         ctx.stroke();
       }
     },
-    [theme, pathEdgePairs, neighborEdgePairs]
+    [theme, pathEdgePairs, neighborEdgePairs, filteredLinkPairs]
   );
 
   return (
