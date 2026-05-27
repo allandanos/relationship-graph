@@ -1,0 +1,342 @@
+
+
+import { useCallback, useMemo, useRef, useEffect } from "react";
+import ForceGraph2D, { type ForceGraphMethods } from "react-force-graph-2d";
+import type { CustomerNode, ThemeMode, RelationshipType } from "@/types/graph";
+import {
+  getNodeColor,
+  getNodeSize,
+  getLinkWidth,
+  getBackgroundColor,
+  getRelationshipColor,
+} from "@/lib/graph-styles";
+
+let lastMouseX = 0;
+let lastMouseY = 0;
+if (typeof window !== "undefined") {
+  window.addEventListener("mousemove", (e) => {
+    lastMouseX = e.clientX;
+    lastMouseY = e.clientY;
+  });
+}
+
+interface Graph2DProps {
+  nodes: CustomerNode[];
+  links: Array<{
+    source: string;
+    target: string;
+    type: RelationshipType;
+    strength: number;
+  }>;
+  rootId: string;
+  degrees: Map<string, number> | null;
+  theme: ThemeMode;
+  showLabels: boolean;
+  selectedNodeId: string | null;
+  highlightedNeighbors: Set<string>;
+  pathEdgeKeys: Set<string>;
+  neighborEdgeKeys: Set<string>;
+  filteredLinkPairs: { linkPairs: Set<string>; nodeIds: Set<string> } | null;
+  searchResults: Array<{ id: string }>;
+  onNodeClick: (node: CustomerNode) => void;
+  onNodeHover: (node: CustomerNode | null, x: number, y: number) => void;
+  onBackgroundClick: () => void;
+}
+
+interface NodeObject {
+  id: string;
+  x?: number;
+  y?: number;
+  avatar?: string;
+  [key: string]: unknown;
+}
+
+interface LinkObject {
+  source: NodeObject;
+  target: NodeObject;
+  [key: string]: unknown;
+}
+
+export default function Graph2D({
+  nodes,
+  links,
+  rootId,
+  degrees,
+  theme,
+  showLabels,
+  selectedNodeId,
+  highlightedNeighbors,
+  pathEdgeKeys,
+  neighborEdgeKeys,
+  filteredLinkPairs,
+  searchResults,
+  onNodeClick,
+  onNodeHover,
+  onBackgroundClick,
+}: Graph2DProps) {
+  const avatarCache = useRef<Map<string, HTMLImageElement>>(new Map());
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const graphRef = useRef<any>(null);
+
+  useEffect(() => {
+    const fg = graphRef.current;
+    if (fg) {
+      fg.zoom(3, 500);
+    }
+  }, [nodes]);
+
+  const pathEdgePairs = useMemo(() => pathEdgeKeys, [pathEdgeKeys]);
+  const neighborEdgePairs = useMemo(() => neighborEdgeKeys, [neighborEdgeKeys]);
+
+  function edgePair(a: string, b: string): string {
+    return a < b ? `${a}::${b}` : `${b}::${a}`;
+  }
+
+  const graphData = useMemo(
+    () => ({
+      nodes: nodes.map((n) => ({
+        id: n.id,
+        name: n.name,
+        email: n.email,
+        avatar: n.avatar,
+        type: n.type,
+        tags: n.tags,
+        metadata: n.metadata,
+        __degree: degrees?.get(n.id) ?? -1,
+        __isRoot: n.id === rootId,
+        __connectionCount: links.filter(
+          (l) => l.source === n.id || l.target === n.id
+        ).length,
+      })),
+      links: links.map((l) => ({
+        source: l.source,
+        target: l.target,
+        type: l.type,
+        strength: l.strength,
+      })),
+    }),
+    [nodes, links, degrees, rootId]
+  );
+
+  const searchIds = new Set(searchResults.map((r) => r.id));
+
+  const getAvatar = useCallback((url: string): HTMLImageElement | null => {
+    if (avatarCache.current.has(url)) {
+      return avatarCache.current.get(url)!;
+    }
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.src = url;
+    avatarCache.current.set(url, img);
+    return img;
+  }, []);
+
+  const paintNode = useCallback(
+    (node: NodeObject, ctx: CanvasRenderingContext2D, globalScale: number) => {
+      const degree = (node.__degree as number) ?? -1;
+      const isRoot = node.__isRoot as boolean;
+      const connectionCount = (node.__connectionCount as number) ?? 0;
+      const nodeId = node.id;
+      const avatarUrl = node.avatar as string | undefined;
+
+      const isFilteredOut = filteredLinkPairs
+        ? !filteredLinkPairs.nodeIds.has(nodeId) && !isRoot
+        : false;
+
+      if (isFilteredOut) {
+        ctx.beginPath();
+        ctx.arc(node.x ?? 0, node.y ?? 0, 2, 0, 2 * Math.PI);
+        ctx.fillStyle = theme === "dark"
+          ? "rgba(148,163,184,0.08)"
+          : "rgba(100,116,139,0.06)";
+        ctx.fill();
+        return;
+      }
+
+      const isSelected = nodeId === selectedNodeId;
+      const isNeighbor = highlightedNeighbors.has(nodeId);
+      const isSearchMatch = searchIds.has(nodeId);
+
+      const size = getNodeSize(connectionCount, isRoot);
+      const color = getNodeColor(degree, isRoot, theme);
+      const x = node.x ?? 0;
+      const y = node.y ?? 0;
+
+      if (avatarUrl) {
+        const img = getAvatar(avatarUrl);
+        if (img?.complete && img.naturalWidth > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(x, y, size, 0, 2 * Math.PI);
+          ctx.clip();
+          ctx.drawImage(img, x - size, y - size, size * 2, size * 2);
+          ctx.restore();
+        } else {
+          ctx.beginPath();
+          ctx.arc(x, y, size, 0, 2 * Math.PI);
+          ctx.fillStyle = color;
+          ctx.fill();
+        }
+      } else {
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, 2 * Math.PI);
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+
+      ctx.beginPath();
+      ctx.arc(x, y, size, 0, 2 * Math.PI);
+
+      if (isRoot) {
+        ctx.strokeStyle = "#019ED8";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
+
+      if (isSelected) {
+        ctx.strokeStyle = theme === "dark" ? "#f8fafc" : "#1e293b";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
+
+      if (isSearchMatch) {
+        ctx.beginPath();
+        ctx.arc(x, y, size + 4, 0, 2 * Math.PI);
+        ctx.strokeStyle = theme === "dark" ? "#fbbf24" : "#f59e0b";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([3, 3]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      if (showLabels) {
+        const label = (node.name as string) ?? node.id;
+        const fontSize = Math.max(6, 8 / globalScale);
+        ctx.font = `${fontSize}px Inter, system-ui, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        ctx.fillStyle = theme === "dark" ? "#cbd5e1" : "#334155";
+        ctx.fillText(label, x, y + size + 2);
+      }
+    },
+    [theme, showLabels, selectedNodeId, highlightedNeighbors, searchIds, getAvatar, filteredLinkPairs]
+  );
+
+  const paintLink = useCallback(
+    (link: LinkObject, ctx: CanvasRenderingContext2D) => {
+      const srcObj = link.source as NodeObject;
+      const tgtObj = link.target as NodeObject;
+      const srcId = srcObj.id;
+      const tgtId = tgtObj.id;
+      const pairKey = edgePair(srcId, tgtId);
+
+      if (filteredLinkPairs && !filteredLinkPairs.linkPairs.has(pairKey)) {
+        return;
+      }
+
+      const isPath = pathEdgePairs.has(pairKey);
+      const isNeighborEdge = neighborEdgePairs.has(pairKey);
+
+      const sx = (link.source as NodeObject).x ?? 0;
+      const sy = (link.source as NodeObject).y ?? 0;
+      const tx = (link.target as NodeObject).x ?? 0;
+      const ty = (link.target as NodeObject).y ?? 0;
+
+      const linkType = (link.type as RelationshipType) ?? "personal-relationship";
+      const typeColor = getRelationshipColor(linkType, theme);
+
+      if (isPath) {
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(tx, ty);
+        ctx.strokeStyle = typeColor;
+        ctx.lineWidth = 2.5;
+        ctx.globalAlpha = 0.9;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      } else if (isNeighborEdge) {
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(tx, ty);
+        ctx.strokeStyle = typeColor;
+        ctx.lineWidth = 1.8;
+        ctx.globalAlpha = 0.7;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(tx, ty);
+        ctx.strokeStyle = theme === "dark"
+          ? "rgba(148, 163, 184, 0.15)"
+          : "rgba(100, 116, 139, 0.12)";
+        ctx.lineWidth = getLinkWidth((link.strength as number) ?? 0.5);
+        ctx.stroke();
+      }
+    },
+    [theme, pathEdgePairs, neighborEdgePairs, filteredLinkPairs]
+  );
+
+  return (
+    <ForceGraph2D
+      graphData={graphData as never}
+      nodeLabel=""
+      backgroundColor={getBackgroundColor(theme)}
+      nodeCanvasObject={paintNode}
+      nodePointerAreaPaint={(node: NodeObject, color: string, ctx: CanvasRenderingContext2D) => {
+        const size = getNodeSize(
+          (node.__connectionCount as number) ?? 0,
+          node.__isRoot as boolean
+        );
+        ctx.beginPath();
+        ctx.arc(node.x ?? 0, node.y ?? 0, size + 2, 0, 2 * Math.PI);
+        ctx.fillStyle = color;
+        ctx.fill();
+      }}
+      linkCanvasObject={paintLink}
+      linkWidth={getLinkWidth(0.5)}
+      linkColor={() => "transparent"}
+      linkDirectionalParticles={0}
+      onNodeClick={(node) => {
+        const n = node as unknown as CustomerNode & { id: string };
+        onNodeClick({
+          id: n.id,
+          name: (n.name as string) ?? n.id,
+          email: n.email,
+          avatar: n.avatar,
+          type: n.type ?? "retail",
+          tags: n.tags,
+          metadata: n.metadata,
+        });
+      }}
+      onNodeHover={(node) => {
+        if (!node) {
+          onNodeHover(null, 0, 0);
+          return;
+        }
+        const n = node as unknown as CustomerNode & { id: string };
+        onNodeHover(
+          {
+            id: n.id,
+            name: (n.name as string) ?? n.id,
+            email: n.email,
+            avatar: n.avatar,
+            type: n.type ?? "retail",
+            tags: n.tags,
+            metadata: n.metadata,
+          },
+          lastMouseX,
+          lastMouseY
+        );
+      }}
+      onBackgroundClick={onBackgroundClick}
+      cooldownTicks={200}
+      enableNodeDrag={true}
+      enableZoomInteraction={true}
+      enablePanInteraction={true}
+      minZoom={0.3}
+      maxZoom={8}
+      ref={graphRef}
+    />
+  );
+}

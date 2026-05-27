@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Relationship Graph
 
-## Getting Started
+A React widget that renders customer relationship graphs supporting tens to thousands of nodes, with 2D and 3D views, degree-of-separation filtering, and dual theme support.
 
-First, run the development server:
+## Demos
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+| Directory | Framework | Run |
+|-----------|-----------|-----|
+| [`nextjs-demo/`](./nextjs-demo/) | Next.js + TypeScript | `pnpm dev` |
+| [`vite-demo/`](./vite-demo/) | Vite + React + TypeScript | `pnpm dev` |
+
+Both demos share the same core — graphology for graph algorithms, react-force-graph for rendering, and identical component logic.
+
+## Features
+
+- **2D / 3D views** — Canvas-based 2D and WebGL-based 3D with crystal ball nodes
+- **Degree of separation** — Filter from 1st to 5th degree via BFS from root customer
+- **Relationship type filter** — Personal Relationship, Authorized Representative, Authorized Signatory, Beneficial Owner
+- **Light / dark theme** — Toggle with localStorage persistence
+- **Path highlighting** — Click a node to see the shortest path from root and direct connections, colored by relationship type
+- **Avatar support** — Portraits for retail nodes, logo-style initials for commercial nodes
+- **Search** — Find customers by name across the graph
+- **Labels toggle** — Show or hide node names
+- **Tooltips** — Hover to see relationship details, filtered to visible connections
+
+## JSON Payload Schema
+
+### Nodes (Customers)
+
+```json
+{
+  "id": "cust_001",
+  "name": "Alexandra Chen",
+  "email": "alex.chen@example.com",
+  "avatar": "/api/avatar?url=...",
+  "type": "retail",
+  "tags": ["vip", "decision-maker"],
+  "metadata": {
+    "company": "Acme Corp",
+    "title": "CTO",
+    "location": "San Francisco",
+    "joinedAt": "2024-01-15"
+  }
+}
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Customer types:** `retail` (individual) | `commercial` (corporate)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Links (Relationships)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```json
+{
+  "source": "cust_001",
+  "target": "cust_002",
+  "type": "authorized-representative",
+  "strength": 0.85
+}
+```
 
-## Learn More
+**Relationship types:**
+- `personal-relationship` — Between retail individuals
+- `authorized-representative` — Commercial → retail
+- `authorized-signatory` — Commercial → retail
+- `beneficial-owner` — Commercial → retail
 
-To learn more about Next.js, take a look at the following resources:
+### Top-level Envelope
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```json
+{
+  "version": "1.0",
+  "rootCustomer": "cust_001",
+  "nodes": [],
+  "links": [],
+  "meta": {
+    "totalNodes": 212,
+    "totalLinks": 239,
+    "maxDepth": 5,
+    "degreeDistribution": { "1": 23, "2": 89, "3": 68, "4": 22, "5": 10 }
+  }
+}
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tech Stack
 
-## Deploy on Vercel
+| Layer | Library |
+|-------|---------|
+| Graph data model | graphology |
+| 2D renderer | react-force-graph-2d (Canvas) |
+| 3D renderer | react-force-graph-3d (WebGL / Three.js) |
+| Framework | Next.js or Vite |
+| Styling | CSS custom properties |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Visual Design
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Root node** — Cyan (#019ED8) ring
+- **Selected node** — White (dark mode) / dark slate (light mode) ring
+- **Path + neighbor links** — Colored by relationship type (green, blue, orange, purple)
+- **3D nodes** — Transparent crystal balls with avatar sprites inside, always facing camera
+- **2D nodes** — Circles with clipped avatar images
+
+## License
+
+MIT
