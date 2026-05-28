@@ -81,6 +81,8 @@ if (typeof window !== "undefined") {
   });
 }
 
+const SIZE_SCALE = 1.8;
+
 export default function Graph3D({
   nodes,
   links,
@@ -96,6 +98,7 @@ export default function Graph3D({
   searchResults,
   onNodeClick,
   onNodeHover,
+  onBackgroundClick,
 }: Graph3DProps) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const graphRef = useRef<any>(null);
@@ -141,7 +144,7 @@ export default function Graph3D({
       const isNeighbor = highlightedNeighbors.has(nodeId);
       const isSearchMatch = searchIds.has(nodeId);
 
-      const size = getNodeSize(connectionCount, isRoot);
+      const size = getNodeSize(connectionCount, isRoot) * SIZE_SCALE;
       const color = getNodeColor(degree, isRoot, theme);
 
       if (isFilteredOut) {
@@ -312,11 +315,21 @@ export default function Graph3D({
       }}
       cooldownTicks={300}
       enableNodeDrag={true}
-      showNavInfo={false}
+      showNavInfo={true}
+      onBackgroundClick={onBackgroundClick}
       onEngineStop={() => {
         if (!hasZoomedRef.current) {
           hasZoomedRef.current = true;
-          graphRef.current?.zoomToFit(500, 60);
+          graphRef.current?.zoomToFit(500, 40);
+
+          const controls = graphRef.current?.controls();
+          if (controls) {
+            controls.enablePan = true;
+            controls.panSpeed = 0.8;
+            controls.rotateSpeed = 0.5;
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.1;
+          }
         }
       }}
       ref={graphRef}
