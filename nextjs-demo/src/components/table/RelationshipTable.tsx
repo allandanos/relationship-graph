@@ -1,0 +1,878 @@
+"use client";
+
+import { useState, useMemo, useCallback } from "react";
+import Link from "next/link";
+import type {
+  CustomerNode,
+  CustomerType,
+  RelationshipType,
+  ThemeMode,
+} from "@/types/graph";
+import {
+  CATEGORY_GROUPS,
+  RELATIONSHIP_LABELS,
+} from "@/types/graph";
+import { useGraphData } from "@/hooks/useGraphData";
+import { useTheme } from "@/hooks/useTheme";
+import { computeAllPaths, reconstructPath, getNeighbors } from "@/lib/degree-traversal";
+import { getRelationshipColor } from "@/lib/graph-styles";
+import CustomerCard from "./CustomerCard";
+
+const ALL_TYPES: RelationshipType[] = CATEGORY_GROUPS.flatMap((g) => g.types);
+
+const PAGE_SIZES = [25, 50, 100];
+
+type SortKey = "degree" | "name" | "type";
+type SortDir = "asc" | "desc";
+
+interface TableRow {
+  nodeId: string;
+  name: string;
+  type: CustomerType;
+  degree: number;
+  pathNames: string[];
+  pathTypes: RelationshipType[];
+  node: CustomerNode;
+}
+
+export default function RelationshipTable() {
+  const { payload, graph, degrees, getNodeDegree, loading, error } =
+    useGraphData("/sample-data.json");
+  const { theme, toggleTheme } = useTheme();
+
+  const [maxDegree, setMaxDegree] = useState(5);
+  const [activeTypes, setActiveTypes] = useState<Set<RelationshipType>>(
+    () => new Set(ALL_TYPES)
+  );
+  const [searchQuery, setSearchQuery] = useState("");
+  const [page, setPage] = useState(0);
+  const [pageSize, setPageSize] = useState(25);
+  const [sortKey, setSortKey] = useState<SortKey>("degree");
+  const [sortDir, setSortDir] = useState<SortDir>("asc");
+  const [selectedNode, setSelectedNode] = useState<CustomerNode | null>(null);
+
+  const isDark = theme === "dark";
+
+  const allPaths = useMemo(() => {
+    if (!graph || !payload) return null;
+    return computeAllPaths(graph, payload.rootCustomer, 5);
+  }, [graph, payload]);
+
+  const rows: TableRow[] = useMemo(() => {
+    if (!graph || !payload || !allPaths) return [];
+
+    const rootId = payload.rootCustomer;
+    const rootAttrs = graph.getNodeAttributes(rootId);
+    const rootName = rootAttrs.name ?? rootId;
+    const result: TableRow[] = [];
+
+    for (const [nodeId, degree] of allPaths.degrees) {
+      if (degree === 0) continue;
+      if (degree > maxDegree) continue;
+
+      const path = reconstructPath(nodeId, allPaths, graph, rootId);
+      const lastEdgeType = path.edgeTypes[path.edgeTypes.length - 1];
+      if (lastEdgeType && !activeTypes.has(lastEdgeType)) continue;
+
+      const attrs = graph.getNodeAttributes(nodeId);
+      const node: CustomerNode = {
+        id: nodeId,
+        name: attrs.name ?? nodeId,
+        email: attrs.email,
+        avatar: attrs.avatar,
+        type: attrs.type ?? "retail",
+        tags: attrs.tags,
+        metadata: attrs.metadata,
+      };
+
+      result.push({
+        nodeId,
+        name: node.name,
+        type: node.type,
+        degree,
+        pathNames: path.nodeNames,
+        pathTypes: path.edgeTypes,
+        node,
+      });
+    }
+
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      return result.filter(
+        (r) =>
+          r.name.toLowerCase().includes(q) ||
+          r.nodeId.toLowerCase().includes(q)
+      );
+    }
+
+    return result;
+  }, [graph, payload, allPaths, maxDegree, activeTypes, searchQuery]);
+
+  const sortedRows = useMemo(() => {
+    const sorted = [...rows];
+    sorted.sort((a, b) => {
+      let cmp = 0;
+      if (sortKey === "degree") cmp = a.degree - b.degree;
+      else if (sortKey === "name") cmp = a.name.localeCompare(b.name);
+      else if (sortKey === "type") cmp = a.type.localeCompare(b.type);
+      return sortDir === "asc" ? cmp : -cmp;
+    });
+    return sorted;
+  }, [rows, sortKey, sortDir]);
+
+  const totalPages = Math.ceil(sortedRows.length / pageSize);
+  const pageRows = sortedRows.slice(page * pageSize, (page + 1) * pageSize);
+
+  const handleSort = useCallback(
+    (key: SortKey) => {
+      if (sortKey === key) {
+        setSortDir((d) => (d === "asc" ? "desc" : "asc"));
+      } else {
+        setSortKey(key);
+        setSortDir("asc");
+      }
+      setPage(0);
+    },
+    [sortKey]
+  );
+
+  const handleRowClick = useCallback(
+    (row: TableRow) => {
+      setSelectedNode(row.node);
+    },
+    []
+  );
+
+  const rootName = useMemo(() => {
+    if (!graph || !payload) return "";
+    const attrs = graph.getNodeAttributes(payload.rootCustomer);
+    return attrs.name ?? payload.rootCustomer;
+  }, [graph, payload]);
+
+  if (loading) {
+    return (
+      <div
+        style={{
+          width: "100%",
+          height: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: isDark ? "#0f172a" : "#faf9f6",
+          color: isDark ? "#e2e8f0" : "#1e293b",
+          fontFamily: "Inter, system-ui, sans-serif",
+        }}
+      >
+        Loading table data...
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div
+        style={{
+          width: "100%",
+          height: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: isDark ? "#0f172a" : "#faf9f6",
+          color: isDark ? "#f87171" : "#dc2626",
+          fontFamily: "Inter, system-ui, sans-serif",
+        }}
+      >
+        Failed to load data: {error}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        background: isDark ? "#0f172a" : "#faf9f6",
+        fontFamily: "Inter, system-ui, sans-serif",
+        color: isDark ? "#e2e8f0" : "#1e293b",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
+      {/* Header */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "12px 24px",
+          borderBottom: `1px solid ${isDark ? "rgba(148,163,184,0.15)" : "rgba(0,0,0,0.08)"}`,
+          background: isDark
+            ? "rgba(15,23,42,0.95)"
+            : "rgba(255,255,255,0.95)",
+          backdropFilter: "blur(8px)",
+          position: "sticky",
+          top: 0,
+          zIndex: 30,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <h1
+            style={{
+              fontSize: 16,
+              fontWeight: 700,
+              margin: 0,
+            }}
+          >
+            Relationship Table
+          </h1>
+          <nav style={{ display: "flex", gap: 4 }}>
+            <Link
+              href="/"
+              style={{
+                padding: "5px 12px",
+                borderRadius: 6,
+                fontSize: 13,
+                fontWeight: 500,
+                textDecoration: "none",
+                color: isDark ? "#94a3b8" : "#64748b",
+              }}
+            >
+              Graph View
+            </Link>
+            <span
+              style={{
+                padding: "5px 12px",
+                borderRadius: 6,
+                fontSize: 13,
+                fontWeight: 600,
+                background: isDark
+                  ? "rgba(1,158,216,0.15)"
+                  : "rgba(1,158,216,0.1)",
+                color: "#019ED8",
+              }}
+            >
+              Table View
+            </span>
+          </nav>
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          {/* Search */}
+          <input
+            type="text"
+            placeholder="Search customers..."
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setPage(0);
+            }}
+            style={{
+              padding: "7px 12px",
+              borderRadius: 6,
+              border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
+              background: isDark
+                ? "rgba(30,41,59,0.9)"
+                : "rgba(255,255,255,0.9)",
+              color: isDark ? "#e2e8f0" : "#1e293b",
+              fontSize: 13,
+              outline: "none",
+              width: 220,
+            }}
+          />
+
+          {/* Theme toggle */}
+          <button
+            onClick={toggleTheme}
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: 8,
+              border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
+              background: isDark
+                ? "rgba(30,41,59,0.9)"
+                : "rgba(255,255,255,0.9)",
+              color: isDark ? "#fbbf24" : "#1e293b",
+              cursor: "pointer",
+              fontSize: 16,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+            title={`Switch to ${isDark ? "light" : "dark"} mode`}
+          >
+            {isDark ? "☀" : "☽"}
+          </button>
+        </div>
+      </div>
+
+      {/* Controls bar */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 20,
+          padding: "12px 24px",
+          borderBottom: `1px solid ${isDark ? "rgba(148,163,184,0.1)" : "rgba(0,0,0,0.05)"}`,
+          background: isDark
+            ? "rgba(15,23,42,0.6)"
+            : "rgba(255,255,255,0.6)",
+          flexWrap: "wrap",
+        }}
+      >
+        {/* Degree */}
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <span
+            style={{
+              fontSize: 12,
+              fontWeight: 600,
+              color: isDark ? "#94a3b8" : "#64748b",
+              textTransform: "uppercase",
+              letterSpacing: "0.5px",
+            }}
+          >
+            Degree
+          </span>
+          <input
+            type="range"
+            min={1}
+            max={5}
+            value={maxDegree}
+            onChange={(e) => {
+              setMaxDegree(Number(e.target.value));
+              setPage(0);
+            }}
+            style={{ width: 100, accentColor: "#019ED8" }}
+          />
+          <span
+            style={{
+              fontSize: 16,
+              fontWeight: 700,
+              color: "#019ED8",
+              minWidth: 16,
+              textAlign: "center",
+            }}
+          >
+            {maxDegree}
+          </span>
+        </div>
+
+        {/* Type filter pills */}
+        <div style={{ display: "flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
+          {ALL_TYPES.map((type) => {
+            const isActive = activeTypes.has(type);
+            return (
+              <button
+                key={type}
+                onClick={() => {
+                  const next = new Set(activeTypes);
+                  if (next.has(type)) next.delete(type);
+                  else next.add(type);
+                  setActiveTypes(next);
+                  setPage(0);
+                }}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 4,
+                  padding: "3px 7px",
+                  borderRadius: 5,
+                  fontSize: 10,
+                  border: `1px solid ${
+                    isActive
+                      ? getRelationshipColor(type, theme)
+                      : isDark
+                        ? "rgba(148,163,184,0.15)"
+                        : "rgba(0,0,0,0.08)"
+                  }`,
+                  background: isActive
+                    ? isDark
+                      ? `${getRelationshipColor(type, theme)}22`
+                      : `${getRelationshipColor(type, theme)}18`
+                    : "transparent",
+                  cursor: "pointer",
+                  fontWeight: isActive ? 500 : 400,
+                  color: isActive
+                    ? isDark ? "#e2e8f0" : "#1e293b"
+                    : isDark ? "#64748b" : "#94a3b8",
+                  transition: "all 0.15s ease",
+                }}
+              >
+                <div
+                  style={{
+                    width: 8,
+                    height: 8,
+                    borderRadius: 2,
+                    background: isActive
+                      ? getRelationshipColor(type, theme)
+                      : "transparent",
+                    border: isActive
+                      ? "none"
+                      : `1px solid ${isDark ? "rgba(148,163,184,0.3)" : "rgba(0,0,0,0.15)"}`,
+                  }}
+                />
+                {RELATIONSHIP_LABELS[type]}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Count */}
+        <span
+          style={{
+            fontSize: 12,
+            color: isDark ? "#64748b" : "#94a3b8",
+            marginLeft: "auto",
+          }}
+        >
+          {sortedRows.length} customers
+        </span>
+      </div>
+
+      {/* Table */}
+      <div style={{ flex: 1, overflow: "auto" }}>
+        <table
+          style={{
+            width: "100%",
+            borderCollapse: "collapse",
+            fontSize: 13,
+          }}
+        >
+          <thead>
+            <tr
+              style={{
+                position: "sticky",
+                top: 0,
+                background: isDark ? "#1e293b" : "#ffffff",
+                borderBottom: `2px solid ${isDark ? "rgba(148,163,184,0.15)" : "rgba(0,0,0,0.08)"}`,
+              }}
+            >
+              <Th isDark={isDark} width={160}>
+                Root
+              </Th>
+              <Th
+                isDark={isDark}
+                width={70}
+                sortable
+                sorted={sortKey === "degree"}
+                sortDir={sortDir}
+                onSort={() => handleSort("degree")}
+              >
+                Degree
+              </Th>
+              <Th
+                isDark={isDark}
+                width={200}
+                sortable
+                sorted={sortKey === "name"}
+                sortDir={sortDir}
+                onSort={() => handleSort("name")}
+              >
+                Customer
+              </Th>
+              <Th
+                isDark={isDark}
+                width={100}
+                sortable
+                sorted={sortKey === "type"}
+                sortDir={sortDir}
+                onSort={() => handleSort("type")}
+              >
+                Type
+              </Th>
+              <Th isDark={isDark}>Path</Th>
+              <Th isDark={isDark} width={280}>
+                Relationship
+              </Th>
+            </tr>
+          </thead>
+          <tbody>
+            {pageRows.map((row) => (
+              <tr
+                key={row.nodeId}
+                onClick={() => handleRowClick(row)}
+                style={{
+                  cursor: "pointer",
+                  borderBottom: `1px solid ${isDark ? "rgba(148,163,184,0.06)" : "rgba(0,0,0,0.04)"}`,
+                  background:
+                    selectedNode?.id === row.nodeId
+                      ? isDark
+                        ? "rgba(1,158,216,0.08)"
+                        : "rgba(1,158,216,0.05)"
+                      : "transparent",
+                  transition: "background 0.1s ease",
+                }}
+                onMouseEnter={(e) => {
+                  if (selectedNode?.id !== row.nodeId) {
+                    e.currentTarget.style.background = isDark
+                      ? "rgba(148,163,184,0.04)"
+                      : "rgba(0,0,0,0.02)";
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (selectedNode?.id !== row.nodeId) {
+                    e.currentTarget.style.background = "transparent";
+                  }
+                }}
+              >
+                <Td isDark={isDark} monospace>
+                  {rootName}
+                </Td>
+                <Td isDark={isDark} center>
+                  <span
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      width: 28,
+                      height: 28,
+                      borderRadius: 6,
+                      background: isDark
+                        ? "rgba(1,158,216,0.12)"
+                        : "rgba(1,158,216,0.08)",
+                      color: "#019ED8",
+                      fontWeight: 700,
+                      fontSize: 13,
+                    }}
+                  >
+                    {row.degree}
+                  </span>
+                </Td>
+                <Td isDark={isDark}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    {row.node.avatar ? (
+                      <img
+                        src={row.node.avatar}
+                        alt=""
+                        style={{
+                          width: 28,
+                          height: 28,
+                          borderRadius: "50%",
+                          objectFit: "cover",
+                          border: `1px solid ${isDark ? "rgba(148,163,184,0.15)" : "rgba(0,0,0,0.08)"}`,
+                        }}
+                      />
+                    ) : (
+                      <div
+                        style={{
+                          width: 28,
+                          height: 28,
+                          borderRadius: "50%",
+                          background: "linear-gradient(135deg, #019ED8, #60a5fa)",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          fontSize: 10,
+                          fontWeight: 700,
+                          color: "#fff",
+                          flexShrink: 0,
+                        }}
+                      >
+                        {row.name.slice(0, 2).toUpperCase()}
+                      </div>
+                    )}
+                    <span style={{ fontWeight: 500 }}>{row.name}</span>
+                  </div>
+                </Td>
+                <Td isDark={isDark}>
+                  <span
+                    style={{
+                      fontSize: 11,
+                      padding: "2px 6px",
+                      borderRadius: 4,
+                      fontWeight: 500,
+                      textTransform: "uppercase",
+                      letterSpacing: "0.3px",
+                      background:
+                        row.type === "commercial"
+                          ? isDark
+                            ? "rgba(96,165,250,0.12)"
+                            : "rgba(59,130,246,0.08)"
+                          : isDark
+                            ? "rgba(52,211,153,0.12)"
+                            : "rgba(5,150,105,0.08)",
+                      color:
+                        row.type === "commercial"
+                          ? isDark
+                            ? "#60a5fa"
+                            : "#2563eb"
+                          : isDark
+                            ? "#34d399"
+                            : "#059669",
+                    }}
+                  >
+                    {row.type}
+                  </span>
+                </Td>
+                <Td isDark={isDark} monospace>
+                  <PathDisplay pathNames={row.pathNames} isDark={isDark} />
+                </Td>
+                <Td isDark={isDark}>
+                  <div style={{ display: "flex", gap: 3, flexWrap: "wrap" }}>
+                    {row.pathTypes.map((t, i) => (
+                      <span
+                        key={i}
+                        style={{
+                          fontSize: 10,
+                          padding: "2px 6px",
+                          borderRadius: 3,
+                          background: `${getRelationshipColor(t, theme)}20`,
+                          color: getRelationshipColor(t, theme),
+                          fontWeight: 500,
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {RELATIONSHIP_LABELS[t]}
+                      </span>
+                    ))}
+                  </div>
+                </Td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Pagination */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "10px 24px",
+          borderTop: `1px solid ${isDark ? "rgba(148,163,184,0.15)" : "rgba(0,0,0,0.08)"}`,
+          background: isDark
+            ? "rgba(15,23,42,0.95)"
+            : "rgba(255,255,255,0.95)",
+          fontSize: 12,
+          color: isDark ? "#94a3b8" : "#64748b",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <span>Rows per page:</span>
+          <select
+            value={pageSize}
+            onChange={(e) => {
+              setPageSize(Number(e.target.value));
+              setPage(0);
+            }}
+            style={{
+              padding: "3px 6px",
+              borderRadius: 4,
+              border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
+              background: isDark ? "#1e293b" : "#fff",
+              color: isDark ? "#e2e8f0" : "#1e293b",
+              fontSize: 12,
+            }}
+          >
+            {PAGE_SIZES.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <span>
+          {sortedRows.length === 0
+            ? "No results"
+            : `${page * pageSize + 1}–${Math.min((page + 1) * pageSize, sortedRows.length)} of ${sortedRows.length}`}
+        </span>
+
+        <div style={{ display: "flex", gap: 4 }}>
+          <button
+            disabled={page === 0}
+            onClick={() => setPage(page - 1)}
+            style={{
+              padding: "4px 10px",
+              borderRadius: 4,
+              border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
+              background: isDark ? "#1e293b" : "#fff",
+              color: isDark ? "#e2e8f0" : "#1e293b",
+              cursor: page === 0 ? "not-allowed" : "pointer",
+              opacity: page === 0 ? 0.4 : 1,
+              fontSize: 12,
+            }}
+          >
+            Prev
+          </button>
+          {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+            let pageNum: number;
+            if (totalPages <= 5) {
+              pageNum = i;
+            } else if (page < 3) {
+              pageNum = i;
+            } else if (page > totalPages - 4) {
+              pageNum = totalPages - 5 + i;
+            } else {
+              pageNum = page - 2 + i;
+            }
+            return (
+              <button
+                key={pageNum}
+                onClick={() => setPage(pageNum)}
+                style={{
+                  padding: "4px 8px",
+                  borderRadius: 4,
+                  border: `1px solid ${
+                    page === pageNum
+                      ? "#019ED8"
+                      : isDark
+                        ? "rgba(148,163,184,0.2)"
+                        : "rgba(0,0,0,0.1)"
+                  }`,
+                  background:
+                    page === pageNum
+                      ? isDark
+                        ? "rgba(1,158,216,0.15)"
+                        : "rgba(1,158,216,0.1)"
+                      : isDark
+                        ? "#1e293b"
+                        : "#fff",
+                  color: page === pageNum ? "#019ED8" : isDark ? "#e2e8f0" : "#1e293b",
+                  cursor: "pointer",
+                  fontWeight: page === pageNum ? 700 : 400,
+                  fontSize: 12,
+                  minWidth: 32,
+                }}
+              >
+                {pageNum + 1}
+              </button>
+            );
+          })}
+          <button
+            disabled={page >= totalPages - 1}
+            onClick={() => setPage(page + 1)}
+            style={{
+              padding: "4px 10px",
+              borderRadius: 4,
+              border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
+              background: isDark ? "#1e293b" : "#fff",
+              color: isDark ? "#e2e8f0" : "#1e293b",
+              cursor: page >= totalPages - 1 ? "not-allowed" : "pointer",
+              opacity: page >= totalPages - 1 ? 0.4 : 1,
+              fontSize: 12,
+            }}
+          >
+            Next
+          </button>
+        </div>
+      </div>
+
+      {/* Customer detail card */}
+      {selectedNode && graph && (
+        <CustomerCard
+          node={selectedNode}
+          neighborCount={getNeighbors(graph, selectedNode.id).length}
+          degree={getNodeDegree(selectedNode.id)}
+          theme={theme}
+          onClose={() => setSelectedNode(null)}
+        />
+      )}
+    </div>
+  );
+}
+
+function Th({
+  isDark,
+  children,
+  width,
+  sortable,
+  sorted,
+  sortDir,
+  onSort,
+}: {
+  isDark: boolean;
+  children: React.ReactNode;
+  width?: number;
+  sortable?: boolean;
+  sorted?: boolean;
+  sortDir?: string;
+  onSort?: () => void;
+}) {
+  return (
+    <th
+      onClick={sortable ? onSort : undefined}
+      style={{
+        padding: "10px 12px",
+        textAlign: "left",
+        fontSize: 11,
+        fontWeight: 600,
+        color: isDark ? "#94a3b8" : "#64748b",
+        textTransform: "uppercase",
+        letterSpacing: "0.5px",
+        cursor: sortable ? "pointer" : "default",
+        userSelect: "none",
+        width,
+        whiteSpace: "nowrap",
+      }}
+    >
+      {children}
+      {sorted && (
+        <span style={{ marginLeft: 4, fontSize: 10 }}>
+          {sortDir === "asc" ? "↑" : "↓"}
+        </span>
+      )}
+    </th>
+  );
+}
+
+function Td({
+  isDark,
+  children,
+  monospace,
+  center,
+}: {
+  isDark: boolean;
+  children: React.ReactNode;
+  monospace?: boolean;
+  center?: boolean;
+}) {
+  return (
+    <td
+      style={{
+        padding: "8px 12px",
+        color: isDark ? "#cbd5e1" : "#334155",
+        fontFamily: monospace ? "ui-monospace, monospace" : undefined,
+        fontSize: monospace ? 12 : undefined,
+        textAlign: center ? "center" : undefined,
+        verticalAlign: "middle",
+      }}
+    >
+      {children}
+    </td>
+  );
+}
+
+function PathDisplay({
+  pathNames,
+  isDark,
+}: {
+  pathNames: string[];
+  isDark: boolean;
+}) {
+  return (
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
+      {pathNames.map((name, i) => (
+        <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
+          {i > 0 && (
+            <span style={{ color: isDark ? "#475569" : "#cbd5e1", fontSize: 10 }}>
+              →
+            </span>
+          )}
+          <span
+            style={{
+              fontSize: 11,
+              color:
+                i === pathNames.length - 1
+                  ? isDark ? "#e2e8f0" : "#1e293b"
+                  : isDark ? "#64748b" : "#94a3b8",
+              fontWeight: i === pathNames.length - 1 ? 600 : 400,
+            }}
+          >
+            {name}
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+}

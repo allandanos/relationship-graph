@@ -20,6 +20,7 @@ import {
 import { getRelationshipColor } from "@/lib/graph-styles";
 import GraphControls from "./GraphControls";
 import NodeDetail from "./NodeDetail";
+import GraphNav from "./GraphNav";
 
 const Graph2D = lazy(() => import("./Graph2D"));
 const Graph3D = lazy(() => import("./Graph3D"));
@@ -371,6 +372,8 @@ export default function RelationshipGraph({
         fontFamily: "Inter, system-ui, sans-serif",
       }}
     >
+      <GraphNav active="graph" />
+
       <Suspense fallback={null}>
         {viewMode === "2d" ? (
           <Graph2D

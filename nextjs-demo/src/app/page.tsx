@@ -1,5 +1,11 @@
 import RelationshipGraph from "@/components/graph/RelationshipGraph";
+import GraphNav from "@/components/graph/GraphNav";
 
 export default function Home() {
-  return <RelationshipGraph />;
+  return (
+    <>
+      <GraphNav active="graph" />
+      <RelationshipGraph />
+    </>
+  );
 }

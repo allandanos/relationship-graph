@@ -1,5 +1,5 @@
 import Graph from "graphology";
-import type { CustomerNode, RelationshipLink } from "@/types/graph";
+import type { CustomerNode, RelationshipLink, RelationshipType } from "@/types/graph";
 
 export function buildGraphologyGraph(
   nodes: CustomerNode[],
@@ -193,4 +193,89 @@ export function searchNodes(
   });
 
   return results;
+}
+
+export interface AllPathsResult {
+  degrees: Map<string, number>;
+  parent: Map<string, string>;
+  parentEdgeType: Map<string, RelationshipType>;
+}
+
+export function computeAllPaths(
+  graph: Graph,
+  rootId: string,
+  maxDepth: number = 5
+): AllPathsResult {
+  const degrees = new Map<string, number>();
+  const parent = new Map<string, string>();
+  const parentEdgeType = new Map<string, RelationshipType>();
+  const visited = new Set<string>();
+  const queue: Array<{ id: string; depth: number }> = [
+    { id: rootId, depth: 0 },
+  ];
+
+  visited.add(rootId);
+  degrees.set(rootId, 0);
+
+  while (queue.length > 0) {
+    const { id, depth } = queue.shift()!;
+
+    if (depth >= maxDepth) continue;
+
+    graph.forEachNeighbor(id, (neighbor) => {
+      if (!visited.has(neighbor)) {
+        visited.add(neighbor);
+        const nextDepth = depth + 1;
+        degrees.set(neighbor, nextDepth);
+        parent.set(neighbor, id);
+
+        graph.forEachEdge(id, (_edge, attrs, src, tgt) => {
+          if (
+            (src === id && tgt === neighbor) ||
+            (src === neighbor && tgt === id)
+          ) {
+            parentEdgeType.set(
+              neighbor,
+              (attrs.type as RelationshipType) ?? "personal-relationship"
+            );
+          }
+        });
+
+        queue.push({ id: neighbor, depth: nextDepth });
+      }
+    });
+  }
+
+  return { degrees, parent, parentEdgeType };
+}
+
+export interface PathInfo {
+  nodeIds: string[];
+  nodeNames: string[];
+  edgeTypes: RelationshipType[];
+}
+
+export function reconstructPath(
+  nodeId: string,
+  paths: AllPathsResult,
+  graph: Graph,
+  rootId: string
+): PathInfo {
+  const nodeIds: string[] = [nodeId];
+  const edgeTypes: RelationshipType[] = [];
+  let current = nodeId;
+
+  while (current !== rootId && paths.parent.has(current)) {
+    const prev = paths.parent.get(current)!;
+    edgeTypes.unshift(paths.parentEdgeType.get(current) ?? "personal-relationship");
+    nodeIds.unshift(prev);
+    current = prev;
+  }
+
+  const nodeNames = nodeIds.map((id) => {
+    const attrs = graph.getNodeAttributes(id);
+    return attrs.name ?? id;
+  });
+
+  return { nodeIds, nodeNames, edgeTypes };
 }
