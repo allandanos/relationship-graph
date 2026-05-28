@@ -5303,11 +5303,320 @@
       "strength": 0.56,
       "since": "2023-12-12",
       "metadata": {}
+    },
+    {
+      "source": "cust_032",
+      "target": "cust_166",
+      "type": "joint-holder-or",
+      "strength": 0.72,
+      "since": "2024-08-17",
+      "metadata": {
+        "accountRef": "ACC-2024-100",
+        "accountType": "savings"
+      }
+    },
+    {
+      "source": "cust_146",
+      "target": "cust_201",
+      "type": "joint-holder-or",
+      "strength": 0.78,
+      "since": "2024-06-08",
+      "metadata": {
+        "accountRef": "ACC-2024-101",
+        "accountType": "checking"
+      }
+    },
+    {
+      "source": "cust_027",
+      "target": "cust_128",
+      "type": "joint-holder-or",
+      "strength": 0.76,
+      "since": "2024-02-14",
+      "metadata": {
+        "accountRef": "ACC-2024-102",
+        "accountType": "investment"
+      }
+    },
+    {
+      "source": "cust_150",
+      "target": "cust_198",
+      "type": "joint-holder-or",
+      "strength": 0.57,
+      "since": "2024-07-17",
+      "metadata": {
+        "accountRef": "ACC-2024-103",
+        "accountType": "savings"
+      }
+    },
+    {
+      "source": "cust_164",
+      "target": "cust_028",
+      "type": "joint-holder-or",
+      "strength": 0.56,
+      "since": "2024-02-10",
+      "metadata": {
+        "accountRef": "ACC-2024-104",
+        "accountType": "checking"
+      }
+    },
+    {
+      "source": "cust_179",
+      "target": "cust_056",
+      "type": "joint-holder-or",
+      "strength": 0.61,
+      "since": "2024-09-09",
+      "metadata": {
+        "accountRef": "ACC-2024-105",
+        "accountType": "investment"
+      }
+    },
+    {
+      "source": "cust_178",
+      "target": "cust_119",
+      "type": "joint-holder-or",
+      "strength": 0.83,
+      "since": "2024-02-14",
+      "metadata": {
+        "accountRef": "ACC-2024-106",
+        "accountType": "savings"
+      }
+    },
+    {
+      "source": "cust_144",
+      "target": "cust_170",
+      "type": "joint-holder-and",
+      "strength": 0.85,
+      "since": "2024-01-02",
+      "metadata": {
+        "accountRef": "ACC-2024-200",
+        "accountType": "savings"
+      }
+    },
+    {
+      "source": "cust_110",
+      "target": "cust_179",
+      "type": "joint-holder-and",
+      "strength": 0.91,
+      "since": "2024-05-23",
+      "metadata": {
+        "accountRef": "ACC-2024-201",
+        "accountType": "checking"
+      }
+    },
+    {
+      "source": "cust_124",
+      "target": "cust_201",
+      "type": "joint-holder-and",
+      "strength": 0.78,
+      "since": "2024-06-02",
+      "metadata": {
+        "accountRef": "ACC-2024-202",
+        "accountType": "investment"
+      }
+    },
+    {
+      "source": "cust_124",
+      "target": "cust_050",
+      "type": "joint-holder-and",
+      "strength": 0.63,
+      "since": "2024-03-15",
+      "metadata": {
+        "accountRef": "ACC-2024-203",
+        "accountType": "savings"
+      }
+    },
+    {
+      "source": "cust_144",
+      "target": "cust_040",
+      "type": "joint-holder-and",
+      "strength": 0.93,
+      "since": "2024-01-28",
+      "metadata": {
+        "accountRef": "ACC-2024-204",
+        "accountType": "checking"
+      }
+    },
+    {
+      "source": "cust_071",
+      "target": "cust_011",
+      "type": "joint-holder-and",
+      "strength": 0.94,
+      "since": "2024-07-19",
+      "metadata": {
+        "accountRef": "ACC-2024-205",
+        "accountType": "investment"
+      }
+    },
+    {
+      "source": "cust_029",
+      "target": "cust_131",
+      "type": "joint-holder-and",
+      "strength": 0.84,
+      "since": "2024-09-08",
+      "metadata": {
+        "accountRef": "ACC-2024-206",
+        "accountType": "savings"
+      }
+    },
+    {
+      "source": "cust_197",
+      "target": "cust_069",
+      "type": "joint-holder-and",
+      "strength": 0.74,
+      "since": "2024-04-21",
+      "metadata": {
+        "accountRef": "ACC-2024-207",
+        "accountType": "checking"
+      }
+    },
+    {
+      "source": "cust_112",
+      "target": "cust_031",
+      "type": "business-client",
+      "strength": 0.68,
+      "since": "2024-06-10",
+      "metadata": {}
+    },
+    {
+      "source": "cust_142",
+      "target": "cust_030",
+      "type": "business-client",
+      "strength": 0.72,
+      "since": "2024-06-03",
+      "metadata": {}
+    },
+    {
+      "source": "cust_173",
+      "target": "cust_065",
+      "type": "business-client",
+      "strength": 0.73,
+      "since": "2024-08-25",
+      "metadata": {}
+    },
+    {
+      "source": "cust_030",
+      "target": "cust_188",
+      "type": "business-client",
+      "strength": 0.68,
+      "since": "2024-01-26",
+      "metadata": {}
+    },
+    {
+      "source": "cust_134",
+      "target": "cust_073",
+      "type": "business-vendor",
+      "strength": 0.63,
+      "since": "2024-05-20",
+      "metadata": {}
+    },
+    {
+      "source": "cust_125",
+      "target": "cust_065",
+      "type": "business-vendor",
+      "strength": 0.62,
+      "since": "2024-05-27",
+      "metadata": {}
+    },
+    {
+      "source": "cust_053",
+      "target": "cust_054",
+      "type": "business-vendor",
+      "strength": 0.65,
+      "since": "2024-01-11",
+      "metadata": {}
+    },
+    {
+      "source": "cust_187",
+      "target": "cust_076",
+      "type": "business-partner",
+      "strength": 0.83,
+      "since": "2024-03-02",
+      "metadata": {}
+    },
+    {
+      "source": "cust_173",
+      "target": "cust_125",
+      "type": "business-partner",
+      "strength": 0.93,
+      "since": "2024-09-25",
+      "metadata": {}
+    },
+    {
+      "source": "cust_073",
+      "target": "cust_058",
+      "type": "business-partner",
+      "strength": 0.95,
+      "since": "2024-09-06",
+      "metadata": {}
+    },
+    {
+      "source": "cust_031",
+      "target": "cust_075",
+      "type": "business-employer",
+      "strength": 0.67,
+      "since": "2024-09-23",
+      "metadata": {}
+    },
+    {
+      "source": "cust_142",
+      "target": "cust_057",
+      "type": "business-employer",
+      "strength": 0.54,
+      "since": "2024-06-14",
+      "metadata": {}
+    },
+    {
+      "source": "cust_118",
+      "target": "cust_204",
+      "type": "business-employer",
+      "strength": 0.79,
+      "since": "2024-04-14",
+      "metadata": {}
+    },
+    {
+      "source": "cust_157",
+      "target": "cust_005",
+      "type": "business-employer",
+      "strength": 0.54,
+      "since": "2024-06-11",
+      "metadata": {}
+    },
+    {
+      "source": "cust_139",
+      "target": "cust_194",
+      "type": "business-colleague",
+      "strength": 0.9,
+      "since": "2024-06-10",
+      "metadata": {}
+    },
+    {
+      "source": "cust_028",
+      "target": "cust_156",
+      "type": "business-colleague",
+      "strength": 0.63,
+      "since": "2024-04-03",
+      "metadata": {}
+    },
+    {
+      "source": "cust_001",
+      "target": "cust_097",
+      "type": "business-colleague",
+      "strength": 0.54,
+      "since": "2024-06-19",
+      "metadata": {}
+    },
+    {
+      "source": "cust_077",
+      "target": "cust_186",
+      "type": "business-colleague",
+      "strength": 0.95,
+      "since": "2024-07-11",
+      "metadata": {}
     }
   ],
   "meta": {
     "totalNodes": 212,
-    "totalLinks": 239,
+    "totalLinks": 272,
     "maxDepth": 5,
     "degreeDistribution": {
       "1": 23,

@@ -1,14 +1,12 @@
 
-
 import type { ThemeMode, ViewMode, RelationshipType } from "@/types/graph";
+import {
+  CATEGORY_GROUPS,
+  RELATIONSHIP_LABELS,
+} from "@/types/graph";
 import { getRelationshipColor } from "@/lib/graph-styles";
 
-const RELATIONSHIP_TYPES: RelationshipType[] = [
-  "personal-relationship",
-  "authorized-representative",
-  "authorized-signatory",
-  "beneficial-owner",
-];
+const ALL_TYPES: RelationshipType[] = CATEGORY_GROUPS.flatMap((g) => g.types);
 
 interface GraphControlsProps {
   viewMode: ViewMode;
@@ -366,11 +364,9 @@ export default function GraphControls({
           </span>
           <button
             onClick={() => {
-              const allSelected = activeTypes.size === RELATIONSHIP_TYPES.length;
+              const allSelected = activeTypes.size === ALL_TYPES.length;
               onActiveTypesChange(
-                allSelected
-                  ? new Set()
-                  : new Set(RELATIONSHIP_TYPES)
+                allSelected ? new Set() : new Set(ALL_TYPES)
               );
             }}
             style={{
@@ -383,106 +379,174 @@ export default function GraphControls({
               padding: 0,
             }}
           >
-            {activeTypes.size === RELATIONSHIP_TYPES.length
+            {activeTypes.size === ALL_TYPES.length
               ? "Clear all"
               : activeTypes.size === 0
                 ? "Select all"
                 : "Select all"}
           </button>
         </div>
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: 4,
-          }}
-        >
-          {RELATIONSHIP_TYPES.map((type) => {
-            const isActive = activeTypes.has(type);
-            return (
-              <button
-                key={type}
-                onClick={() => {
-                  const next = new Set(activeTypes);
-                  if (next.has(type)) {
-                    next.delete(type);
-                  } else {
-                    next.add(type);
-                  }
-                  onActiveTypesChange(next);
-                }}
+
+        {CATEGORY_GROUPS.map((group, gi) => {
+          const allGroupActive = group.types.every((t) =>
+            activeTypes.has(t)
+          );
+          const someGroupActive = group.types.some((t) =>
+            activeTypes.has(t)
+          );
+
+          return (
+            <div key={group.category} style={gi > 0 ? { marginTop: 8 } : {}}>
+              <div
                 style={{
                   display: "flex",
+                  justifyContent: "space-between",
                   alignItems: "center",
-                  gap: 5,
-                  padding: "4px 8px",
-                  borderRadius: 6,
-                  border: `1px solid ${
-                    isActive
-                      ? getRelationshipColor(type, theme)
-                      : isDark
-                        ? "rgba(148,163,184,0.15)"
-                        : "rgba(0,0,0,0.08)"
-                  }`,
-                  background: isActive
-                    ? isDark
-                      ? `${getRelationshipColor(type, theme)}22`
-                      : `${getRelationshipColor(type, theme)}18`
-                    : "transparent",
-                  cursor: "pointer",
-                  transition: "all 0.15s ease",
+                  marginBottom: 4,
+                  paddingTop: gi > 0 ? 6 : 0,
+                  borderTop:
+                    gi > 0
+                      ? `1px solid ${isDark ? "rgba(148,163,184,0.1)" : "rgba(0,0,0,0.06)"}`
+                      : "none",
                 }}
               >
-                <div
-                  style={{
-                    width: 12,
-                    height: 12,
-                    borderRadius: 3,
-                    border: isActive
-                      ? "none"
-                      : `1.5px solid ${isDark ? "rgba(148,163,184,0.3)" : "rgba(0,0,0,0.15)"}`,
-                    background: isActive
-                      ? getRelationshipColor(type, theme)
-                      : "transparent",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexShrink: 0,
-                  }}
-                >
-                  {isActive && (
-                    <svg
-                      width="8"
-                      height="8"
-                      viewBox="0 0 12 12"
-                      fill="none"
-                    >
-                      <path
-                        d="M2 6L5 9L10 3"
-                        stroke="white"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  )}
-                </div>
                 <span
                   style={{
-                    fontSize: 11,
-                    color: isActive
-                      ? isDark ? "#e2e8f0" : "#1e293b"
-                      : isDark ? "#64748b" : "#94a3b8",
-                    textTransform: "capitalize" as const,
-                    fontWeight: isActive ? 500 : 400,
+                    fontSize: 10,
+                    fontWeight: 600,
+                    color: isDark ? "#64748b" : "#94a3b8",
+                    textTransform: "uppercase",
+                    letterSpacing: "0.8px",
                   }}
                 >
-                  {type}
+                  {group.label}
                 </span>
-              </button>
-            );
-          })}
-        </div>
+                <button
+                  onClick={() => {
+                    const next = new Set(activeTypes);
+                    if (allGroupActive) {
+                      group.types.forEach((t) => next.delete(t));
+                    } else {
+                      group.types.forEach((t) => next.add(t));
+                    }
+                    onActiveTypesChange(next);
+                  }}
+                  style={{
+                    fontSize: 10,
+                    fontWeight: 500,
+                    color: isDark ? "#60a5fa" : "#3b82f6",
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                    padding: 0,
+                  }}
+                >
+                  {allGroupActive
+                    ? "Clear"
+                    : someGroupActive
+                      ? "Clear"
+                      : "Select"}
+                </button>
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: 4,
+                }}
+              >
+                {group.types.map((type) => {
+                  const isActive = activeTypes.has(type);
+                  return (
+                    <button
+                      key={type}
+                      onClick={() => {
+                        const next = new Set(activeTypes);
+                        if (next.has(type)) {
+                          next.delete(type);
+                        } else {
+                          next.add(type);
+                        }
+                        onActiveTypesChange(next);
+                      }}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 5,
+                        padding: "4px 8px",
+                        borderRadius: 6,
+                        border: `1px solid ${
+                          isActive
+                            ? getRelationshipColor(type, theme)
+                            : isDark
+                              ? "rgba(148,163,184,0.15)"
+                              : "rgba(0,0,0,0.08)"
+                        }`,
+                        background: isActive
+                          ? isDark
+                            ? `${getRelationshipColor(type, theme)}22`
+                            : `${getRelationshipColor(type, theme)}18`
+                          : "transparent",
+                        cursor: "pointer",
+                        transition: "all 0.15s ease",
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: 12,
+                          height: 12,
+                          borderRadius: 3,
+                          border: isActive
+                            ? "none"
+                            : `1.5px solid ${isDark ? "rgba(148,163,184,0.3)" : "rgba(0,0,0,0.15)"}`,
+                          background: isActive
+                            ? getRelationshipColor(type, theme)
+                            : "transparent",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          flexShrink: 0,
+                        }}
+                      >
+                        {isActive && (
+                          <svg
+                            width="8"
+                            height="8"
+                            viewBox="0 0 12 12"
+                            fill="none"
+                          >
+                            <path
+                              d="M2 6L5 9L10 3"
+                              stroke="white"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        )}
+                      </div>
+                      <span
+                        style={{
+                          fontSize: 11,
+                          color: isActive
+                            ? isDark
+                              ? "#e2e8f0"
+                              : "#1e293b"
+                            : isDark
+                              ? "#64748b"
+                              : "#94a3b8",
+                          fontWeight: isActive ? 500 : 400,
+                        }}
+                      >
+                        {RELATIONSHIP_LABELS[type]}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

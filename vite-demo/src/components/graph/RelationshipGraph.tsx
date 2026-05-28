@@ -6,6 +6,7 @@ import type {
   RelationshipType,
   ThemeMode,
 } from "@/types/graph";
+import { CATEGORY_GROUPS, RELATIONSHIP_LABELS } from "@/types/graph";
 import { useGraphData } from "@/hooks/useGraphData";
 import { useDegreeFilter } from "@/hooks/useDegreeFilter";
 import { useGraphSearch } from "@/hooks/useGraphSearch";
@@ -23,12 +24,7 @@ import NodeDetail from "./NodeDetail";
 const Graph2D = lazy(() => import("./Graph2D"));
 const Graph3D = lazy(() => import("./Graph3D"));
 
-const ALL_TYPES: RelationshipType[] = [
-  "personal-relationship",
-  "authorized-representative",
-  "authorized-signatory",
-  "beneficial-owner",
-];
+const ALL_TYPES: RelationshipType[] = CATEGORY_GROUPS.flatMap((g) => g.types);
 
 interface RelationshipGraphProps {
   dataUrl?: string;
@@ -37,6 +33,121 @@ interface RelationshipGraphProps {
 interface HoveredInfo {
   node: CustomerNode;
   relationships: Array<{ type: RelationshipType; neighborName: string; neighborType: CustomerType }>;
+}
+
+const emphasized = (isDark: boolean) =>
+  isDark ? "#cbd5e1" : "#475569";
+
+function formatTooltipRelationship(
+  hoveredType: CustomerType,
+  relType: RelationshipType,
+  neighborName: string,
+  neighborType: CustomerType,
+  isDark: boolean
+) {
+  const label = RELATIONSHIP_LABELS[relType];
+  const emph = { color: emphasized(isDark) };
+
+  switch (relType) {
+    case "authorized-representative":
+    case "authorized-signatory":
+    case "beneficial-owner":
+      if (hoveredType === "commercial" && neighborType === "retail") {
+        return (
+          <>
+            {neighborName}
+            {" is "}
+            <span style={emph}>{label}</span>
+          </>
+        );
+      }
+      return (
+        <>
+          <span style={emph}>{label}</span>
+          {" of "}
+          {neighborName}
+        </>
+      );
+
+    case "personal-relationship":
+      return (
+        <>
+          <span style={emph}>{label}</span>
+          {" with "}
+          {neighborName}
+        </>
+      );
+
+    case "joint-holder-or":
+    case "joint-holder-and":
+      return (
+        <>
+          <span style={emph}>{label}</span>
+          {" with "}
+          {neighborName}
+        </>
+      );
+
+    case "business-client":
+      return (
+        <>
+          <span style={emph}>Client / Customer</span>
+          {" of "}
+          {neighborName}
+        </>
+      );
+    case "business-vendor":
+      return (
+        <>
+          <span style={emph}>Vendor / Supplier</span>
+          {" of "}
+          {neighborName}
+        </>
+      );
+    case "business-partner":
+      return (
+        <>
+          <span style={emph}>B2B Partner</span>
+          {" with "}
+          {neighborName}
+        </>
+      );
+
+    case "business-employer":
+      if (hoveredType === "commercial") {
+        return (
+          <>
+            <span style={emph}>Employer</span>
+            {" of "}
+            {neighborName}
+          </>
+        );
+      }
+      return (
+        <>
+          <span style={emph}>Employee</span>
+          {" of "}
+          {neighborName}
+        </>
+      );
+    case "business-colleague":
+      return (
+        <>
+          <span style={emph}>Colleague / Peer</span>
+          {" with "}
+          {neighborName}
+        </>
+      );
+
+    default:
+      return (
+        <>
+          <span style={emph}>{label}</span>
+          {" — "}
+          {neighborName}
+        </>
+      );
+  }
 }
 
 export default function RelationshipGraph({
@@ -404,22 +515,12 @@ export default function RelationshipGraph({
                   }}
                 />
                 <span style={{ color: isDark ? "#94a3b8" : "#64748b" }}>
-                  {hoveredInfo.node.type === "commercial" && rel.neighborType === "retail" ? (
-                    <>
-                      {rel.neighborName}
-                      {" is "}
-                      <span style={{ color: isDark ? "#cbd5e1" : "#475569" }}>
-                        {rel.type.replace(/-/g, " ")}
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <span style={{ color: isDark ? "#cbd5e1" : "#475569" }}>
-                        {rel.type.replace(/-/g, " ")}
-                      </span>
-                      {" of "}
-                      {rel.neighborName}
-                    </>
+                  {formatTooltipRelationship(
+                    hoveredInfo.node.type,
+                    rel.type,
+                    rel.neighborName,
+                    rel.neighborType,
+                    isDark
                   )}
                 </span>
               </div>
