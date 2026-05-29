@@ -2,13 +2,12 @@
 
 import { useCallback, useMemo, useRef, useEffect } from "react";
 import ForceGraph2D, { type ForceGraphMethods } from "react-force-graph-2d";
-import type { CustomerNode, ThemeMode, RelationshipType } from "@/types/graph";
+import type { CustomerNode, ThemeMode } from "@/types/graph";
 import {
   getNodeColor,
   getNodeSize,
   getLinkWidth,
   getBackgroundColor,
-  getRelationshipColor,
 } from "@/lib/graph-styles";
 
 let lastMouseX = 0;
@@ -25,7 +24,7 @@ interface Graph2DProps {
   links: Array<{
     source: string;
     target: string;
-    type: RelationshipType;
+    type: string;
     strength: number;
   }>;
   rootId: string;
@@ -41,6 +40,7 @@ interface Graph2DProps {
   onNodeClick: (node: CustomerNode) => void;
   onNodeHover: (node: CustomerNode | null, x: number, y: number) => void;
   onBackgroundClick: () => void;
+  getColor: (typeId: string, theme: ThemeMode) => string;
 }
 
 interface NodeObject {
@@ -73,6 +73,7 @@ export default function Graph2D({
   onNodeClick,
   onNodeHover,
   onBackgroundClick,
+  getColor,
 }: Graph2DProps) {
   const avatarCache = useRef<Map<string, HTMLImageElement>>(new Map());
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -242,8 +243,8 @@ export default function Graph2D({
       const tx = (link.target as NodeObject).x ?? 0;
       const ty = (link.target as NodeObject).y ?? 0;
 
-      const linkType = (link.type as RelationshipType) ?? "personal-relationship";
-      const typeColor = getRelationshipColor(linkType, theme);
+      const linkType = (link.type as string) ?? "";
+      const typeColor = getColor(linkType, theme);
 
       if (isPath) {
         ctx.beginPath();
@@ -274,7 +275,7 @@ export default function Graph2D({
         ctx.stroke();
       }
     },
-    [theme, pathEdgePairs, neighborEdgePairs, filteredLinkPairs]
+    [theme, pathEdgePairs, neighborEdgePairs, filteredLinkPairs, getColor]
   );
 
   return (

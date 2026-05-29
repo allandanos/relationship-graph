@@ -1,87 +1,27 @@
 export type CustomerType = "retail" | "commercial";
 
-export type RelationshipCategory =
-  | "related-party"
-  | "joint-holder"
-  | "business-external"
-  | "business-internal";
+export type RelationshipType = string;
 
-export type RelationshipType =
-  // Related Parties
-  | "personal-relationship"
-  | "authorized-representative"
-  | "authorized-signatory"
-  | "beneficial-owner"
-  // Joint Holders
-  | "joint-holder-or"
-  | "joint-holder-and"
-  // Business — External
-  | "business-client"
-  | "business-vendor"
-  | "business-partner"
-  // Business — Internal
-  | "business-employer"
-  | "business-colleague";
-
-export const RELATIONSHIP_CATEGORY: Record<RelationshipType, RelationshipCategory> = {
-  "personal-relationship": "related-party",
-  "authorized-representative": "related-party",
-  "authorized-signatory": "related-party",
-  "beneficial-owner": "related-party",
-  "joint-holder-or": "joint-holder",
-  "joint-holder-and": "joint-holder",
-  "business-client": "business-external",
-  "business-vendor": "business-external",
-  "business-partner": "business-external",
-  "business-employer": "business-internal",
-  "business-colleague": "business-internal",
-};
-
-export const RELATIONSHIP_LABELS: Record<RelationshipType, string> = {
-  "personal-relationship": "Personal Relationship",
-  "authorized-representative": "Authorized Representative",
-  "authorized-signatory": "Authorized Signatory",
-  "beneficial-owner": "Beneficial Owner",
-  "joint-holder-or": "Joint Holder (OR)",
-  "joint-holder-and": "Joint Holder (AND)",
-  "business-client": "Client / Customer",
-  "business-vendor": "Vendor / Supplier",
-  "business-partner": "B2B Partner",
-  "business-employer": "Employer / Employee",
-  "business-colleague": "Colleague / Peer",
-};
-
-export const CATEGORY_GROUPS: Array<{
-  category: RelationshipCategory;
+export interface RelationshipTypeConfig {
+  id: string;
   label: string;
-  types: RelationshipType[];
-}> = [
-  {
-    category: "related-party",
-    label: "Related Parties",
-    types: [
-      "personal-relationship",
-      "authorized-representative",
-      "authorized-signatory",
-      "beneficial-owner",
-    ],
-  },
-  {
-    category: "joint-holder",
-    label: "Joint Holders",
-    types: ["joint-holder-or", "joint-holder-and"],
-  },
-  {
-    category: "business-external",
-    label: "Business — External",
-    types: ["business-client", "business-vendor", "business-partner"],
-  },
-  {
-    category: "business-internal",
-    label: "Business — Internal",
-    types: ["business-employer", "business-colleague"],
-  },
-];
+  colors: { light: string; dark: string };
+  tooltip: {
+    default: string;
+    commercialToRetail?: string;
+    retailToCommercial?: string;
+  };
+}
+
+export interface RelationshipCategoryConfig {
+  id: string;
+  label: string;
+  types: RelationshipTypeConfig[];
+}
+
+export interface RelationshipTypesConfig {
+  categories: RelationshipCategoryConfig[];
+}
 
 export interface CustomerNode {
   id: string;

@@ -1,48 +1,4 @@
-import type { RelationshipType, ThemeMode } from "@/types/graph";
-
-const relationshipColors: Record<ThemeMode, Record<RelationshipType, string>> = {
-  light: {
-    // Related Parties
-    "personal-relationship": "#059669",
-    "authorized-representative": "#2563eb",
-    "authorized-signatory": "#ea580c",
-    "beneficial-owner": "#7c3aed",
-    // Joint Holders
-    "joint-holder-or": "#0891b2",
-    "joint-holder-and": "#0d9488",
-    // Business External
-    "business-client": "#e11d48",
-    "business-vendor": "#dc2626",
-    "business-partner": "#be185d",
-    // Business Internal
-    "business-employer": "#9333ea",
-    "business-colleague": "#ca8a04",
-  },
-  dark: {
-    // Related Parties
-    "personal-relationship": "#34d399",
-    "authorized-representative": "#60a5fa",
-    "authorized-signatory": "#fb923c",
-    "beneficial-owner": "#a78bfa",
-    // Joint Holders
-    "joint-holder-or": "#22d3ee",
-    "joint-holder-and": "#2dd4bf",
-    // Business External
-    "business-client": "#fb7185",
-    "business-vendor": "#f87171",
-    "business-partner": "#f472b6",
-    // Business Internal
-    "business-employer": "#c084fc",
-    "business-colleague": "#fbbf24",
-  },
-};
-
-export function getRelationshipColor(
-  type: RelationshipType,
-  theme: ThemeMode
-): string {
-  return relationshipColors[theme][type] ?? "#94a3b8";
-}
+import type { ThemeMode } from "@/types/graph";
 
 export function getNodeColor(
   degree: number,

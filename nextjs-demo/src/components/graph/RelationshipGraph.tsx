@@ -9,18 +9,17 @@ import type {
   RelationshipType,
   ThemeMode,
 } from "@/types/graph";
-import { CATEGORY_GROUPS, RELATIONSHIP_LABELS } from "@/types/graph";
 import { useGraphData } from "@/hooks/useGraphData";
 import { useDegreeFilter } from "@/hooks/useDegreeFilter";
 import { useGraphSearch } from "@/hooks/useGraphSearch";
 import { useNodeSelection } from "@/hooks/useNodeSelection";
 import { useTheme } from "@/hooks/useTheme";
+import { useRelationshipConfig } from "@/hooks/useRelationshipConfig";
 import {
   getNeighbors,
   shortestPathEdgeKeys,
   getNeighborEdgeKeys,
 } from "@/lib/degree-traversal";
-import { getRelationshipColor } from "@/lib/graph-styles";
 import GraphControls from "./GraphControls";
 import NodeDetail from "./NodeDetail";
 import GraphNav from "./GraphNav";
@@ -28,135 +27,17 @@ import GraphNav from "./GraphNav";
 const Graph2D = dynamic(() => import("./Graph2D"), { ssr: false });
 const Graph3D = dynamic(() => import("./Graph3D"), { ssr: false });
 
-const ALL_TYPES: RelationshipType[] = CATEGORY_GROUPS.flatMap((g) => g.types);
-
 interface RelationshipGraphProps {
   dataUrl?: string;
 }
 
-const emphasized = (isDark: boolean) =>
-  isDark ? "#cbd5e1" : "#475569";
-
-function formatTooltipRelationship(
-  hoveredType: CustomerType,
-  relType: RelationshipType,
-  neighborName: string,
-  neighborType: CustomerType,
-  isDark: boolean
-) {
-  const label = RELATIONSHIP_LABELS[relType];
-  const emph = { color: emphasized(isDark) };
-
-  switch (relType) {
-    // Related Parties — commercial→retail direction
-    case "authorized-representative":
-    case "authorized-signatory":
-    case "beneficial-owner":
-      if (hoveredType === "commercial" && neighborType === "retail") {
-        return (
-          <>
-            {neighborName}
-            {" is "}
-            <span style={emph}>{label}</span>
-          </>
-        );
-      }
-      return (
-        <>
-          <span style={emph}>{label}</span>
-          {" of "}
-          {neighborName}
-        </>
-      );
-
-    // Related Parties — retail↔retail
-    case "personal-relationship":
-      return (
-        <>
-          <span style={emph}>{label}</span>
-          {" with "}
-          {neighborName}
-        </>
-      );
-
-    // Joint Holders — retail↔retail
-    case "joint-holder-or":
-    case "joint-holder-and":
-      return (
-        <>
-          <span style={emph}>{label}</span>
-          {" with "}
-          {neighborName}
-        </>
-      );
-
-    // Business External — commercial↔commercial
-    case "business-client":
-      return (
-        <>
-          <span style={emph}>Client / Customer</span>
-          {" of "}
-          {neighborName}
-        </>
-      );
-    case "business-vendor":
-      return (
-        <>
-          <span style={emph}>Vendor / Supplier</span>
-          {" of "}
-          {neighborName}
-        </>
-      );
-    case "business-partner":
-      return (
-        <>
-          <span style={emph}>B2B Partner</span>
-          {" with "}
-          {neighborName}
-        </>
-      );
-
-    // Business Internal — commercial→retail (employer), retail↔retail (colleague)
-    case "business-employer":
-      if (hoveredType === "commercial") {
-        return (
-          <>
-            <span style={emph}>Employer</span>
-            {" of "}
-            {neighborName}
-          </>
-        );
-      }
-      return (
-        <>
-          <span style={emph}>Employee</span>
-          {" of "}
-          {neighborName}
-        </>
-      );
-    case "business-colleague":
-      return (
-        <>
-          <span style={emph}>Colleague / Peer</span>
-          {" with "}
-          {neighborName}
-        </>
-      );
-
-    default:
-      return (
-        <>
-          <span style={emph}>{label}</span>
-          {" — "}
-          {neighborName}
-        </>
-      );
-  }
-}
-
 interface HoveredInfo {
   node: CustomerNode;
-  relationships: Array<{ type: RelationshipType; neighborName: string; neighborType: CustomerType }>;
+  relationships: Array<{
+    type: RelationshipType;
+    neighborName: string;
+    neighborType: CustomerType;
+  }>;
 }
 
 export default function RelationshipGraph({
@@ -168,9 +49,7 @@ export default function RelationshipGraph({
   const [viewMode, setViewMode] = useState<ViewMode>("2d");
   const [maxDegree, setMaxDegree] = useState(2);
   const [showLabels, setShowLabels] = useState(false);
-  const [activeTypes, setActiveTypes] = useState<Set<RelationshipType>>(
-    () => new Set(ALL_TYPES)
-  );
+  const [activeTypes, setActiveTypes] = useState<Set<string>>(() => new Set());
   const {
     selectedNode,
     highlightedNeighbors,
@@ -187,6 +66,17 @@ export default function RelationshipGraph({
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
   const tooltipRef = useRef<HTMLDivElement>(null);
 
+  const config = useRelationshipConfig();
+
+  const allTypes = config.allTypes;
+
+  const initialized = useMemo(() => {
+    if (allTypes.length > 0 && activeTypes.size === 0) {
+      return new Set(allTypes);
+    }
+    return activeTypes;
+  }, [allTypes, activeTypes]);
+
   const { nodes: degreeNodes, links: degreeLinks } = useDegreeFilter(
     graph,
     payload?.rootCustomer ?? null,
@@ -197,26 +87,30 @@ export default function RelationshipGraph({
   const links = degreeLinks;
 
   const filteredLinkPairs = useMemo(() => {
-    if (activeTypes.size === ALL_TYPES.length) return null;
+    if (initialized.size === allTypes.length) return null;
     const pairs = new Set<string>();
     for (const link of degreeLinks) {
-      if (activeTypes.has(link.type as RelationshipType)) {
-        const src = typeof link.source === "string" ? link.source : String(link.source);
-        const tgt = typeof link.target === "string" ? link.target : String(link.target);
+      if (initialized.has(link.type as string)) {
+        const src =
+          typeof link.source === "string" ? link.source : String(link.source);
+        const tgt =
+          typeof link.target === "string" ? link.target : String(link.target);
         pairs.add(src < tgt ? `${src}::${tgt}` : `${tgt}::${src}`);
       }
     }
     const connectedNodeIds = new Set<string>();
     for (const link of degreeLinks) {
-      if (activeTypes.has(link.type as RelationshipType)) {
-        const src = typeof link.source === "string" ? link.source : String(link.source);
-        const tgt = typeof link.target === "string" ? link.target : String(link.target);
+      if (initialized.has(link.type as string)) {
+        const src =
+          typeof link.source === "string" ? link.source : String(link.source);
+        const tgt =
+          typeof link.target === "string" ? link.target : String(link.target);
         connectedNodeIds.add(src);
         connectedNodeIds.add(tgt);
       }
     }
     return { linkPairs: pairs, nodeIds: connectedNodeIds };
-  }, [degreeLinks, activeTypes]);
+  }, [degreeLinks, initialized, allTypes.length]);
 
   const handleNodeClick = useCallback(
     (node: CustomerNode) => {
@@ -281,7 +175,7 @@ export default function RelationshipGraph({
         a < b ? `${a}::${b}` : `${b}::${a}`;
 
       const relationships: Array<{
-        type: RelationshipType;
+        type: string;
         neighborName: string;
         neighborType: CustomerType;
       }> = [];
@@ -297,7 +191,7 @@ export default function RelationshipGraph({
 
         const neighborAttrs = graph.getNodeAttributes(neighborId);
         relationships.push({
-          type: (attrs.type as RelationshipType) ?? "personal-relationship",
+          type: (attrs.type as string) ?? "",
           neighborName: neighborAttrs.name ?? neighborId,
           neighborType: (neighborAttrs.type as CustomerType) ?? "retail",
         });
@@ -399,6 +293,7 @@ export default function RelationshipGraph({
           onNodeClick={handleNodeClick}
           onNodeHover={handleNodeHover}
           onBackgroundClick={handleBackgroundClick}
+          getColor={config.getColor}
         />
       ) : (
         <Graph3D
@@ -417,6 +312,7 @@ export default function RelationshipGraph({
           onNodeClick={handleNodeClick}
           onNodeHover={handleNodeHover}
           onBackgroundClick={handleBackgroundClick}
+          getColor={config.getColor}
         />
       )}
 
@@ -429,16 +325,21 @@ export default function RelationshipGraph({
         onDegreeChange={setMaxDegree}
         showLabels={showLabels}
         onShowLabelsChange={setShowLabels}
-        activeTypes={activeTypes}
+        activeTypes={initialized}
         onActiveTypesChange={setActiveTypes}
         totalNodes={payload?.meta.totalNodes ?? 0}
-        visibleNodes={filteredLinkPairs ? filteredLinkPairs.nodeIds.size : nodes.length}
-        visibleLinks={filteredLinkPairs ? filteredLinkPairs.linkPairs.size : links.length}
+        visibleNodes={
+          filteredLinkPairs ? filteredLinkPairs.nodeIds.size : nodes.length
+        }
+        visibleLinks={
+          filteredLinkPairs ? filteredLinkPairs.linkPairs.size : links.length
+        }
         searchQuery={query}
         searchResults={results}
         onSearch={search}
         onSearchClear={clear}
         onSearchResultClick={handleSearchResultClick}
+        config={config}
       />
 
       <NodeDetail
@@ -519,16 +420,17 @@ export default function RelationshipGraph({
                     width: 6,
                     height: 6,
                     borderRadius: "50%",
-                    background: getRelationshipColor(rel.type, theme as ThemeMode),
+                    background: config.getColor(rel.type, theme as ThemeMode),
                     flexShrink: 0,
                   }}
                 />
                 <span style={{ color: isDark ? "#94a3b8" : "#64748b" }}>
-                  {formatTooltipRelationship(
-                    hoveredInfo.node.type,
+                  {config.formatTooltip(
                     rel.type,
+                    hoveredInfo.node.type,
                     rel.neighborName,
                     rel.neighborType,
+                    hoveredInfo.node.name,
                     isDark
                   )}
                 </span>

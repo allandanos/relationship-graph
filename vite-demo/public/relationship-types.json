@@ -1,0 +1,121 @@
+{
+  "categories": [
+    {
+      "id": "related-party",
+      "label": "Related Parties",
+      "types": [
+        {
+          "id": "personal-relationship",
+          "label": "Personal Relationship",
+          "colors": { "light": "#059669", "dark": "#34d399" },
+          "tooltip": {
+            "default": "{label} with {neighbor}"
+          }
+        },
+        {
+          "id": "authorized-representative",
+          "label": "Authorized Representative",
+          "colors": { "light": "#2563eb", "dark": "#60a5fa" },
+          "tooltip": {
+            "default": "{label} of {neighbor}",
+            "commercialToRetail": "{neighbor} is {label}"
+          }
+        },
+        {
+          "id": "authorized-signatory",
+          "label": "Authorized Signatory",
+          "colors": { "light": "#ea580c", "dark": "#fb923c" },
+          "tooltip": {
+            "default": "{label} of {neighbor}",
+            "commercialToRetail": "{neighbor} is {label}"
+          }
+        },
+        {
+          "id": "beneficial-owner",
+          "label": "Beneficial Owner",
+          "colors": { "light": "#7c3aed", "dark": "#a78bfa" },
+          "tooltip": {
+            "default": "{label} of {neighbor}",
+            "commercialToRetail": "{neighbor} is {label}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "joint-holder",
+      "label": "Joint Holders",
+      "types": [
+        {
+          "id": "joint-holder-or",
+          "label": "Joint Holder (OR)",
+          "colors": { "light": "#0891b2", "dark": "#22d3ee" },
+          "tooltip": {
+            "default": "{label} with {neighbor}"
+          }
+        },
+        {
+          "id": "joint-holder-and",
+          "label": "Joint Holder (AND)",
+          "colors": { "light": "#0d9488", "dark": "#2dd4bf" },
+          "tooltip": {
+            "default": "{label} with {neighbor}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "business-external",
+      "label": "Business — External",
+      "types": [
+        {
+          "id": "business-client",
+          "label": "Client / Customer",
+          "colors": { "light": "#e11d48", "dark": "#fb7185" },
+          "tooltip": {
+            "default": "{label} of {neighbor}"
+          }
+        },
+        {
+          "id": "business-vendor",
+          "label": "Vendor / Supplier",
+          "colors": { "light": "#dc2626", "dark": "#f87171" },
+          "tooltip": {
+            "default": "{label} of {neighbor}"
+          }
+        },
+        {
+          "id": "business-partner",
+          "label": "B2B Partner",
+          "colors": { "light": "#be185d", "dark": "#f472b6" },
+          "tooltip": {
+            "default": "{label} with {neighbor}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "business-internal",
+      "label": "Business — Internal",
+      "types": [
+        {
+          "id": "business-employer",
+          "label": "Employer / Employee",
+          "colors": { "light": "#9333ea", "dark": "#c084fc" },
+          "tooltip": {
+            "default": "{label} — {neighbor}",
+            "commercialToRetail": "*Employer* of {neighbor}",
+            "retailToCommercial": "*Employee* of {neighbor}"
+          }
+        },
+        {
+          "id": "business-colleague",
+          "label": "Colleague / Peer",
+          "colors": { "light": "#ca8a04", "dark": "#fbbf24" },
+          "tooltip": {
+            "default": "{label} with {neighbor}"
+          }
+        }
+      ]
+    }
+  ]
+}

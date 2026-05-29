@@ -1,5 +1,5 @@
 import Graph from "graphology";
-import type { CustomerNode, RelationshipLink, RelationshipType } from "@/types/graph";
+import type { CustomerNode, RelationshipLink } from "@/types/graph";
 
 export function buildGraphologyGraph(
   nodes: CustomerNode[],
@@ -98,7 +98,7 @@ export function filterToDegree(
       links.push({
         source,
         target,
-        type: attributes.type ?? "personal-relationship",
+        type: attributes.type ?? "",
         strength: attributes.strength ?? 0.5,
         since: attributes.since,
         metadata: attributes.metadata,
@@ -198,7 +198,7 @@ export function searchNodes(
 export interface AllPathsResult {
   degrees: Map<string, number>;
   parent: Map<string, string>;
-  parentEdgeType: Map<string, RelationshipType>;
+  parentEdgeType: Map<string, string>;
 }
 
 export function computeAllPaths(
@@ -208,7 +208,7 @@ export function computeAllPaths(
 ): AllPathsResult {
   const degrees = new Map<string, number>();
   const parent = new Map<string, string>();
-  const parentEdgeType = new Map<string, RelationshipType>();
+  const parentEdgeType = new Map<string, string>();
   const visited = new Set<string>();
   const queue: Array<{ id: string; depth: number }> = [
     { id: rootId, depth: 0 },
@@ -236,7 +236,7 @@ export function computeAllPaths(
           ) {
             parentEdgeType.set(
               neighbor,
-              (attrs.type as RelationshipType) ?? "personal-relationship"
+              (attrs.type as string) ?? ""
             );
           }
         });
@@ -252,7 +252,7 @@ export function computeAllPaths(
 export interface PathInfo {
   nodeIds: string[];
   nodeNames: string[];
-  edgeTypes: RelationshipType[];
+  edgeTypes: string[];
 }
 
 export function reconstructPath(
@@ -262,12 +262,12 @@ export function reconstructPath(
   rootId: string
 ): PathInfo {
   const nodeIds: string[] = [nodeId];
-  const edgeTypes: RelationshipType[] = [];
+  const edgeTypes: string[] = [];
   let current = nodeId;
 
   while (current !== rootId && paths.parent.has(current)) {
     const prev = paths.parent.get(current)!;
-    edgeTypes.unshift(paths.parentEdgeType.get(current) ?? "personal-relationship");
+    edgeTypes.unshift(paths.parentEdgeType.get(current) ?? "");
     nodeIds.unshift(prev);
     current = prev;
   }

@@ -4,20 +4,17 @@ import { Link } from "react-router-dom";
 import type {
   CustomerNode,
   CustomerType,
-  RelationshipType,
   ThemeMode,
-} from "@/types/graph";
-import {
-  CATEGORY_GROUPS,
-  RELATIONSHIP_LABELS,
 } from "@/types/graph";
 import { useGraphData } from "@/hooks/useGraphData";
 import { useTheme } from "@/hooks/useTheme";
-import { computeAllPaths, reconstructPath, getNeighbors } from "@/lib/degree-traversal";
-import { getRelationshipColor } from "@/lib/graph-styles";
+import { useRelationshipConfig } from "@/hooks/useRelationshipConfig";
+import {
+  computeAllPaths,
+  reconstructPath,
+  getNeighbors,
+} from "@/lib/degree-traversal";
 import CustomerCard from "./CustomerCard";
-
-const ALL_TYPES: RelationshipType[] = CATEGORY_GROUPS.flatMap((g) => g.types);
 
 const PAGE_SIZES = [25, 50, 100];
 
@@ -30,7 +27,7 @@ interface TableRow {
   type: CustomerType;
   degree: number;
   pathNames: string[];
-  pathTypes: RelationshipType[];
+  pathTypes: string[];
   node: CustomerNode;
 }
 
@@ -38,17 +35,25 @@ export default function RelationshipTable() {
   const { payload, graph, degrees, getNodeDegree, loading, error } =
     useGraphData("/sample-data.json");
   const { theme, toggleTheme } = useTheme();
+  const config = useRelationshipConfig();
+
+  const { allTypes, getColor, getLabel } = config;
 
   const [maxDegree, setMaxDegree] = useState(5);
-  const [activeTypes, setActiveTypes] = useState<Set<RelationshipType>>(
-    () => new Set(ALL_TYPES)
-  );
+  const [activeTypes, setActiveTypes] = useState<Set<string>>(() => new Set());
   const [searchQuery, setSearchQuery] = useState("");
   const [page, setPage] = useState(0);
   const [pageSize, setPageSize] = useState(25);
   const [sortKey, setSortKey] = useState<SortKey>("degree");
   const [sortDir, setSortDir] = useState<SortDir>("asc");
   const [selectedNode, setSelectedNode] = useState<CustomerNode | null>(null);
+
+  const initialized = useMemo(() => {
+    if (allTypes.length > 0 && activeTypes.size === 0) {
+      return new Set(allTypes);
+    }
+    return activeTypes;
+  }, [allTypes, activeTypes]);
 
   const isDark = theme === "dark";
 
@@ -61,8 +66,6 @@ export default function RelationshipTable() {
     if (!graph || !payload || !allPaths) return [];
 
     const rootId = payload.rootCustomer;
-    const rootAttrs = graph.getNodeAttributes(rootId);
-    const rootName = rootAttrs.name ?? rootId;
     const result: TableRow[] = [];
 
     for (const [nodeId, degree] of allPaths.degrees) {
@@ -71,7 +74,7 @@ export default function RelationshipTable() {
 
       const path = reconstructPath(nodeId, allPaths, graph, rootId);
       const lastEdgeType = path.edgeTypes[path.edgeTypes.length - 1];
-      if (lastEdgeType && !activeTypes.has(lastEdgeType)) continue;
+      if (lastEdgeType && !initialized.has(lastEdgeType)) continue;
 
       const attrs = graph.getNodeAttributes(nodeId);
       const node: CustomerNode = {
@@ -105,7 +108,7 @@ export default function RelationshipTable() {
     }
 
     return result;
-  }, [graph, payload, allPaths, maxDegree, activeTypes, searchQuery]);
+  }, [graph, payload, allPaths, maxDegree, initialized, searchQuery]);
 
   const sortedRows = useMemo(() => {
     const sorted = [...rows];
@@ -135,12 +138,9 @@ export default function RelationshipTable() {
     [sortKey]
   );
 
-  const handleRowClick = useCallback(
-    (row: TableRow) => {
-      setSelectedNode(row.node);
-    },
-    []
-  );
+  const handleRowClick = useCallback((row: TableRow) => {
+    setSelectedNode(row.node);
+  }, []);
 
   const rootName = useMemo(() => {
     if (!graph || !payload) return "";
@@ -189,13 +189,12 @@ export default function RelationshipTable() {
   return (
     <div
       style={{
-        height: "100vh",
+        minHeight: "100vh",
         background: isDark ? "#0f172a" : "#faf9f6",
         fontFamily: "Inter, system-ui, sans-serif",
         color: isDark ? "#e2e8f0" : "#1e293b",
         display: "flex",
         flexDirection: "column",
-        overflow: "hidden",
       }}
     >
       {/* Header */}
@@ -357,14 +356,21 @@ export default function RelationshipTable() {
         </div>
 
         {/* Type filter pills */}
-        <div style={{ display: "flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
-          {ALL_TYPES.map((type) => {
-            const isActive = activeTypes.has(type);
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 4,
+            flexWrap: "wrap",
+          }}
+        >
+          {allTypes.map((type) => {
+            const isActive = initialized.has(type);
             return (
               <button
                 key={type}
                 onClick={() => {
-                  const next = new Set(activeTypes);
+                  const next = new Set(initialized);
                   if (next.has(type)) next.delete(type);
                   else next.add(type);
                   setActiveTypes(next);
@@ -379,21 +385,25 @@ export default function RelationshipTable() {
                   fontSize: 10,
                   border: `1px solid ${
                     isActive
-                      ? getRelationshipColor(type, theme)
+                      ? getColor(type, theme)
                       : isDark
                         ? "rgba(148,163,184,0.15)"
                         : "rgba(0,0,0,0.08)"
                   }`,
                   background: isActive
                     ? isDark
-                      ? `${getRelationshipColor(type, theme)}22`
-                      : `${getRelationshipColor(type, theme)}18`
+                      ? `${getColor(type, theme)}22`
+                      : `${getColor(type, theme)}18`
                     : "transparent",
                   cursor: "pointer",
                   fontWeight: isActive ? 500 : 400,
                   color: isActive
-                    ? isDark ? "#e2e8f0" : "#1e293b"
-                    : isDark ? "#64748b" : "#94a3b8",
+                    ? isDark
+                      ? "#e2e8f0"
+                      : "#1e293b"
+                    : isDark
+                      ? "#64748b"
+                      : "#94a3b8",
                   transition: "all 0.15s ease",
                 }}
               >
@@ -402,15 +412,13 @@ export default function RelationshipTable() {
                     width: 8,
                     height: 8,
                     borderRadius: 2,
-                    background: isActive
-                      ? getRelationshipColor(type, theme)
-                      : "transparent",
+                    background: isActive ? getColor(type, theme) : "transparent",
                     border: isActive
                       ? "none"
                       : `1px solid ${isDark ? "rgba(148,163,184,0.3)" : "rgba(0,0,0,0.15)"}`,
                   }}
                 />
-                {RELATIONSHIP_LABELS[type]}
+                {getLabel(type)}
               </button>
             );
           })}
@@ -538,7 +546,9 @@ export default function RelationshipTable() {
                   </span>
                 </Td>
                 <Td isDark={isDark}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <div
+                    style={{ display: "flex", alignItems: "center", gap: 8 }}
+                  >
                     {row.node.avatar ? (
                       <img
                         src={row.node.avatar}
@@ -557,7 +567,8 @@ export default function RelationshipTable() {
                           width: 28,
                           height: 28,
                           borderRadius: "50%",
-                          background: "linear-gradient(135deg, #019ED8, #60a5fa)",
+                          background:
+                            "linear-gradient(135deg, #019ED8, #60a5fa)",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -615,13 +626,13 @@ export default function RelationshipTable() {
                           fontSize: 10,
                           padding: "2px 6px",
                           borderRadius: 3,
-                          background: `${getRelationshipColor(t, theme)}20`,
-                          color: getRelationshipColor(t, theme),
+                          background: `${getColor(t, theme)}20`,
+                          color: getColor(t, theme),
                           fontWeight: 500,
                           whiteSpace: "nowrap",
                         }}
                       >
-                        {RELATIONSHIP_LABELS[t]}
+                        {getLabel(t)}
                       </span>
                     ))}
                   </div>
@@ -728,7 +739,12 @@ export default function RelationshipTable() {
                       : isDark
                         ? "#1e293b"
                         : "#fff",
-                  color: page === pageNum ? "#019ED8" : isDark ? "#e2e8f0" : "#1e293b",
+                  color:
+                    page === pageNum
+                      ? "#019ED8"
+                      : isDark
+                        ? "#e2e8f0"
+                        : "#1e293b",
                   cursor: "pointer",
                   fontWeight: page === pageNum ? 700 : 400,
                   fontSize: 12,
@@ -853,9 +869,17 @@ function PathDisplay({
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
       {pathNames.map((name, i) => (
-        <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
+        <span
+          key={i}
+          style={{ display: "inline-flex", alignItems: "center", gap: 3 }}
+        >
           {i > 0 && (
-            <span style={{ color: isDark ? "#475569" : "#cbd5e1", fontSize: 10 }}>
+            <span
+              style={{
+                color: isDark ? "#475569" : "#cbd5e1",
+                fontSize: 10,
+              }}
+            >
               →
             </span>
           )}
@@ -864,8 +888,12 @@ function PathDisplay({
               fontSize: 11,
               color:
                 i === pathNames.length - 1
-                  ? isDark ? "#e2e8f0" : "#1e293b"
-                  : isDark ? "#64748b" : "#94a3b8",
+                  ? isDark
+                    ? "#e2e8f0"
+                    : "#1e293b"
+                  : isDark
+                    ? "#64748b"
+                    : "#94a3b8",
               fontWeight: i === pathNames.length - 1 ? 600 : 400,
             }}
           >

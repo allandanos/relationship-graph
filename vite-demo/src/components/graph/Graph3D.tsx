@@ -2,12 +2,11 @@
 import { useCallback, useMemo, useRef, useEffect } from "react";
 import ForceGraph3D from "react-force-graph-3d";
 import * as THREE from "three";
-import type { CustomerNode, ThemeMode, RelationshipType } from "@/types/graph";
+import type { CustomerNode, ThemeMode } from "@/types/graph";
 import {
   getNodeColor,
   getNodeSize,
   getBackgroundColor,
-  getRelationshipColor,
 } from "@/lib/graph-styles";
 
 interface Graph3DProps {
@@ -15,7 +14,7 @@ interface Graph3DProps {
   links: Array<{
     source: string;
     target: string;
-    type: RelationshipType;
+    type: string;
     strength: number;
   }>;
   rootId: string;
@@ -31,6 +30,7 @@ interface Graph3DProps {
   onNodeClick: (node: CustomerNode) => void;
   onNodeHover: (node: CustomerNode | null, x: number, y: number) => void;
   onBackgroundClick: () => void;
+  getColor: (typeId: string, theme: ThemeMode) => string;
 }
 
 interface NodeObject3D {
@@ -98,6 +98,7 @@ export default function Graph3D({
   onNodeClick,
   onNodeHover,
   onBackgroundClick,
+  getColor,
 }: Graph3DProps) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const graphRef = useRef<any>(null);
@@ -268,8 +269,8 @@ export default function Graph3D({
         const pair = edgePair(srcId, tgtId);
         if (filteredLinkPairs && !filteredLinkPairs.linkPairs.has(pair))
           return "transparent";
-        const linkType = (link.type as RelationshipType) ?? "personal-relationship";
-        const typeColor = getRelationshipColor(linkType, theme);
+        const linkType = (link.type as string) ?? "";
+        const typeColor = getColor(linkType, theme);
         if (pathEdgeKeys.has(pair))
           return typeColor;
         if (neighborEdgeKeys.has(pair))

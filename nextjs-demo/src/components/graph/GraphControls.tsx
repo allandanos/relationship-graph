@@ -1,13 +1,7 @@
 "use client";
 
-import type { ThemeMode, ViewMode, RelationshipType } from "@/types/graph";
-import {
-  CATEGORY_GROUPS,
-  RELATIONSHIP_LABELS,
-} from "@/types/graph";
-import { getRelationshipColor } from "@/lib/graph-styles";
-
-const ALL_TYPES: RelationshipType[] = CATEGORY_GROUPS.flatMap((g) => g.types);
+import type { ThemeMode, ViewMode } from "@/types/graph";
+import type { RelationshipConfig } from "@/hooks/useRelationshipConfig";
 
 interface GraphControlsProps {
   viewMode: ViewMode;
@@ -18,8 +12,8 @@ interface GraphControlsProps {
   onDegreeChange: (degree: number) => void;
   showLabels: boolean;
   onShowLabelsChange: (show: boolean) => void;
-  activeTypes: Set<RelationshipType>;
-  onActiveTypesChange: (types: Set<RelationshipType>) => void;
+  activeTypes: Set<string>;
+  onActiveTypesChange: (types: Set<string>) => void;
   totalNodes: number;
   visibleNodes: number;
   visibleLinks: number;
@@ -28,6 +22,7 @@ interface GraphControlsProps {
   onSearch: (query: string) => void;
   onSearchClear: () => void;
   onSearchResultClick: (id: string) => void;
+  config: RelationshipConfig;
 }
 
 export default function GraphControls({
@@ -49,8 +44,10 @@ export default function GraphControls({
   onSearch,
   onSearchClear,
   onSearchResultClick,
+  config,
 }: GraphControlsProps) {
   const isDark = theme === "dark";
+  const { allTypes, categories, getColor, getLabel } = config;
 
   return (
     <div
@@ -138,17 +135,27 @@ export default function GraphControls({
             borderRadius: 8,
             border: `1px solid ${
               showLabels
-                ? isDark ? "rgba(96,165,250,0.4)" : "rgba(59,130,246,0.3)"
-                : isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"
+                ? isDark
+                  ? "rgba(96,165,250,0.4)"
+                  : "rgba(59,130,246,0.3)"
+                : isDark
+                  ? "rgba(148,163,184,0.2)"
+                  : "rgba(0,0,0,0.1)"
             }`,
             background: showLabels
-              ? isDark ? "rgba(96,165,250,0.15)" : "rgba(59,130,246,0.1)"
+              ? isDark
+                ? "rgba(96,165,250,0.15)"
+                : "rgba(59,130,246,0.1)"
               : isDark
                 ? "rgba(30,41,59,0.9)"
                 : "rgba(255,255,255,0.9)",
             color: showLabels
-              ? isDark ? "#60a5fa" : "#3b82f6"
-              : isDark ? "#94a3b8" : "#64748b",
+              ? isDark
+                ? "#60a5fa"
+                : "#3b82f6"
+              : isDark
+                ? "#94a3b8"
+                : "#64748b",
             cursor: "pointer",
             fontSize: 15,
             display: "flex",
@@ -365,9 +372,9 @@ export default function GraphControls({
           </span>
           <button
             onClick={() => {
-              const allSelected = activeTypes.size === ALL_TYPES.length;
+              const allSelected = activeTypes.size === allTypes.length;
               onActiveTypesChange(
-                allSelected ? new Set() : new Set(ALL_TYPES)
+                allSelected ? new Set() : new Set(allTypes)
               );
             }}
             style={{
@@ -380,7 +387,7 @@ export default function GraphControls({
               padding: 0,
             }}
           >
-            {activeTypes.size === ALL_TYPES.length
+            {activeTypes.size === allTypes.length
               ? "Clear all"
               : activeTypes.size === 0
                 ? "Select all"
@@ -388,16 +395,17 @@ export default function GraphControls({
           </button>
         </div>
 
-        {CATEGORY_GROUPS.map((group, gi) => {
-          const allGroupActive = group.types.every((t) =>
+        {categories.map((group, gi) => {
+          const groupTypeIds = group.types.map((t) => t.id);
+          const allGroupActive = groupTypeIds.every((t) =>
             activeTypes.has(t)
           );
-          const someGroupActive = group.types.some((t) =>
+          const someGroupActive = groupTypeIds.some((t) =>
             activeTypes.has(t)
           );
 
           return (
-            <div key={group.category} style={gi > 0 ? { marginTop: 8 } : {}}>
+            <div key={group.id} style={gi > 0 ? { marginTop: 8 } : {}}>
               <div
                 style={{
                   display: "flex",
@@ -426,9 +434,9 @@ export default function GraphControls({
                   onClick={() => {
                     const next = new Set(activeTypes);
                     if (allGroupActive) {
-                      group.types.forEach((t) => next.delete(t));
+                      groupTypeIds.forEach((t) => next.delete(t));
                     } else {
-                      group.types.forEach((t) => next.add(t));
+                      groupTypeIds.forEach((t) => next.add(t));
                     }
                     onActiveTypesChange(next);
                   }}
@@ -456,7 +464,8 @@ export default function GraphControls({
                   gap: 4,
                 }}
               >
-                {group.types.map((type) => {
+                {group.types.map((typeConfig) => {
+                  const type = typeConfig.id;
                   const isActive = activeTypes.has(type);
                   return (
                     <button
@@ -478,15 +487,15 @@ export default function GraphControls({
                         borderRadius: 6,
                         border: `1px solid ${
                           isActive
-                            ? getRelationshipColor(type, theme)
+                            ? getColor(type, theme)
                             : isDark
                               ? "rgba(148,163,184,0.15)"
                               : "rgba(0,0,0,0.08)"
                         }`,
                         background: isActive
                           ? isDark
-                            ? `${getRelationshipColor(type, theme)}22`
-                            : `${getRelationshipColor(type, theme)}18`
+                            ? `${getColor(type, theme)}22`
+                            : `${getColor(type, theme)}18`
                           : "transparent",
                         cursor: "pointer",
                         transition: "all 0.15s ease",
@@ -501,7 +510,7 @@ export default function GraphControls({
                             ? "none"
                             : `1.5px solid ${isDark ? "rgba(148,163,184,0.3)" : "rgba(0,0,0,0.15)"}`,
                           background: isActive
-                            ? getRelationshipColor(type, theme)
+                            ? getColor(type, theme)
                             : "transparent",
                           display: "flex",
                           alignItems: "center",
@@ -539,7 +548,7 @@ export default function GraphControls({
                           fontWeight: isActive ? 500 : 400,
                         }}
                       >
-                        {RELATIONSHIP_LABELS[type]}
+                        {getLabel(type)}
                       </span>
                     </button>
                   );
