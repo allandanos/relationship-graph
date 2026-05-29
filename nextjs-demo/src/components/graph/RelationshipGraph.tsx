@@ -15,6 +15,7 @@ import { useGraphSearch } from "@/hooks/useGraphSearch";
 import { useNodeSelection } from "@/hooks/useNodeSelection";
 import { useTheme } from "@/hooks/useTheme";
 import { useRelationshipConfig } from "@/hooks/useRelationshipConfig";
+import { useIsTouchDevice } from "@/hooks/useIsTouchDevice";
 import {
   getNeighbors,
   shortestPathEdgeKeys,
@@ -67,6 +68,7 @@ export default function RelationshipGraph({
   const tooltipRef = useRef<HTMLDivElement>(null);
 
   const config = useRelationshipConfig();
+  const isTouch = useIsTouchDevice();
 
   const allTypes = config.allTypes;
 
@@ -350,7 +352,7 @@ export default function RelationshipGraph({
         onClose={clearSelection}
       />
 
-      {hoveredInfo && (
+      {hoveredInfo && !isTouch && (
         <div
           ref={tooltipRef}
           style={{

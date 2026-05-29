@@ -9,6 +9,8 @@ import type {
 import { useGraphData } from "@/hooks/useGraphData";
 import { useTheme } from "@/hooks/useTheme";
 import { useRelationshipConfig } from "@/hooks/useRelationshipConfig";
+import { useBreakpoint } from "@/hooks/useBreakpoint";
+import { useIsTouchDevice } from "@/hooks/useIsTouchDevice";
 import {
   computeAllPaths,
   reconstructPath,
@@ -36,6 +38,8 @@ export default function RelationshipTable() {
     useGraphData("/sample-data.json");
   const { theme, toggleTheme } = useTheme();
   const config = useRelationshipConfig();
+  const { isMobile } = useBreakpoint();
+  const isTouch = useIsTouchDevice();
 
   const { allTypes, getColor, getLabel } = config;
 
@@ -201,9 +205,11 @@ export default function RelationshipTable() {
       <div
         style={{
           display: "flex",
-          alignItems: "center",
+          flexDirection: isMobile ? "column" : "row",
+          alignItems: isMobile ? "stretch" : "center",
           justifyContent: "space-between",
-          padding: "12px 24px",
+          gap: isMobile ? 10 : 0,
+          padding: isMobile ? "12px 16px" : "12px 24px",
           borderBottom: `1px solid ${isDark ? "rgba(148,163,184,0.15)" : "rgba(0,0,0,0.08)"}`,
           background: isDark
             ? "rgba(15,23,42,0.95)"
@@ -214,49 +220,75 @@ export default function RelationshipTable() {
           zIndex: 30,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <h1
-            style={{
-              fontSize: 16,
-              fontWeight: 700,
-              margin: 0,
-            }}
-          >
-            Relationship Table
-          </h1>
-          <nav style={{ display: "flex", gap: 4 }}>
-            <Link
-              to="/"
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <h1
               style={{
-                padding: "5px 12px",
-                borderRadius: 6,
-                fontSize: 13,
-                fontWeight: 500,
-                textDecoration: "none",
-                color: isDark ? "#94a3b8" : "#64748b",
+                fontSize: 16,
+                fontWeight: 700,
+                margin: 0,
               }}
             >
-              Graph View
-            </Link>
-            <span
+              Relationship Table
+            </h1>
+            <nav style={{ display: "flex", gap: 4 }}>
+              <Link
+                to="/"
+                style={{
+                  padding: isMobile ? "7px 12px" : "5px 12px",
+                  borderRadius: 6,
+                  fontSize: 13,
+                  fontWeight: 500,
+                  textDecoration: "none",
+                  color: isDark ? "#94a3b8" : "#64748b",
+                }}
+              >
+                Graph View
+              </Link>
+              <span
+                style={{
+                  padding: isMobile ? "7px 12px" : "5px 12px",
+                  borderRadius: 6,
+                  fontSize: 13,
+                  fontWeight: 600,
+                  background: isDark
+                    ? "rgba(1,158,216,0.15)"
+                    : "rgba(1,158,216,0.1)",
+                  color: "#019ED8",
+                }}
+              >
+                Table View
+              </span>
+            </nav>
+          </div>
+
+          {isMobile && (
+            <button
+              onClick={toggleTheme}
               style={{
-                padding: "5px 12px",
-                borderRadius: 6,
-                fontSize: 13,
-                fontWeight: 600,
+                width: 36,
+                height: 36,
+                borderRadius: 8,
+                border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
                 background: isDark
-                  ? "rgba(1,158,216,0.15)"
-                  : "rgba(1,158,216,0.1)",
-                color: "#019ED8",
+                  ? "rgba(30,41,59,0.9)"
+                  : "rgba(255,255,255,0.9)",
+                color: isDark ? "#fbbf24" : "#1e293b",
+                cursor: "pointer",
+                fontSize: 16,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
               }}
+              title={`Switch to ${isDark ? "light" : "dark"} mode`}
             >
-              Table View
-            </span>
-          </nav>
+              {isDark ? "☀" : "☽"}
+            </button>
+          )}
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          {/* Search */}
+        {isMobile ? (
           <input
             type="text"
             placeholder="Search customers..."
@@ -266,42 +298,64 @@ export default function RelationshipTable() {
               setPage(0);
             }}
             style={{
-              padding: "7px 12px",
+              padding: "10px 12px",
               borderRadius: 6,
               border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
               background: isDark
                 ? "rgba(30,41,59,0.9)"
                 : "rgba(255,255,255,0.9)",
               color: isDark ? "#e2e8f0" : "#1e293b",
-              fontSize: 13,
+              fontSize: 16,
               outline: "none",
-              width: 220,
+              width: "100%",
             }}
           />
-
-          {/* Theme toggle */}
-          <button
-            onClick={toggleTheme}
-            style={{
-              width: 36,
-              height: 36,
-              borderRadius: 8,
-              border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
-              background: isDark
-                ? "rgba(30,41,59,0.9)"
-                : "rgba(255,255,255,0.9)",
-              color: isDark ? "#fbbf24" : "#1e293b",
-              cursor: "pointer",
-              fontSize: 16,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-            title={`Switch to ${isDark ? "light" : "dark"} mode`}
-          >
-            {isDark ? "☀" : "☽"}
-          </button>
-        </div>
+        ) : (
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <input
+              type="text"
+              placeholder="Search customers..."
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setPage(0);
+              }}
+              style={{
+                padding: "7px 12px",
+                borderRadius: 6,
+                border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
+                background: isDark
+                  ? "rgba(30,41,59,0.9)"
+                  : "rgba(255,255,255,0.9)",
+                color: isDark ? "#e2e8f0" : "#1e293b",
+                fontSize: 13,
+                outline: "none",
+                width: 220,
+              }}
+            />
+            <button
+              onClick={toggleTheme}
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: 8,
+                border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
+                background: isDark
+                  ? "rgba(30,41,59,0.9)"
+                  : "rgba(255,255,255,0.9)",
+                color: isDark ? "#fbbf24" : "#1e293b",
+                cursor: "pointer",
+                fontSize: 16,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+              title={`Switch to ${isDark ? "light" : "dark"} mode`}
+            >
+              {isDark ? "☀" : "☽"}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Controls bar */}
@@ -310,7 +364,7 @@ export default function RelationshipTable() {
           display: "flex",
           alignItems: "center",
           gap: 20,
-          padding: "12px 24px",
+          padding: isMobile ? "10px 16px" : "12px 24px",
           borderBottom: `1px solid ${isDark ? "rgba(148,163,184,0.1)" : "rgba(0,0,0,0.05)"}`,
           background: isDark
             ? "rgba(15,23,42,0.6)"
@@ -509,18 +563,20 @@ export default function RelationshipTable() {
                       : "transparent",
                   transition: "background 0.1s ease",
                 }}
-                onMouseEnter={(e) => {
-                  if (selectedNode?.id !== row.nodeId) {
-                    e.currentTarget.style.background = isDark
-                      ? "rgba(148,163,184,0.04)"
-                      : "rgba(0,0,0,0.02)";
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  if (selectedNode?.id !== row.nodeId) {
-                    e.currentTarget.style.background = "transparent";
-                  }
-                }}
+                {...(!isTouch ? {
+                  onMouseEnter: (e: React.MouseEvent<HTMLTableRowElement>) => {
+                    if (selectedNode?.id !== row.nodeId) {
+                      e.currentTarget.style.background = isDark
+                        ? "rgba(148,163,184,0.04)"
+                        : "rgba(0,0,0,0.02)";
+                    }
+                  },
+                  onMouseLeave: (e: React.MouseEvent<HTMLTableRowElement>) => {
+                    if (selectedNode?.id !== row.nodeId) {
+                      e.currentTarget.style.background = "transparent";
+                    }
+                  },
+                } : {})}
               >
                 <Td isDark={isDark} monospace>
                   {rootName}
@@ -649,7 +705,7 @@ export default function RelationshipTable() {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "10px 24px",
+          padding: isMobile ? "10px 16px" : "10px 24px",
           borderTop: `1px solid ${isDark ? "rgba(148,163,184,0.15)" : "rgba(0,0,0,0.08)"}`,
           background: isDark
             ? "rgba(15,23,42,0.95)"
@@ -658,30 +714,32 @@ export default function RelationshipTable() {
           color: isDark ? "#94a3b8" : "#64748b",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span>Rows per page:</span>
-          <select
-            value={pageSize}
-            onChange={(e) => {
-              setPageSize(Number(e.target.value));
-              setPage(0);
-            }}
-            style={{
-              padding: "3px 6px",
-              borderRadius: 4,
-              border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
-              background: isDark ? "#1e293b" : "#fff",
-              color: isDark ? "#e2e8f0" : "#1e293b",
-              fontSize: 12,
-            }}
-          >
-            {PAGE_SIZES.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </select>
-        </div>
+        {!isMobile && (
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <span>Rows per page:</span>
+            <select
+              value={pageSize}
+              onChange={(e) => {
+                setPageSize(Number(e.target.value));
+                setPage(0);
+              }}
+              style={{
+                padding: "3px 6px",
+                borderRadius: 4,
+                border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
+                background: isDark ? "#1e293b" : "#fff",
+                color: isDark ? "#e2e8f0" : "#1e293b",
+                fontSize: 12,
+              }}
+            >
+              {PAGE_SIZES.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
 
         <span>
           {sortedRows.length === 0
@@ -694,7 +752,7 @@ export default function RelationshipTable() {
             disabled={page === 0}
             onClick={() => setPage(page - 1)}
             style={{
-              padding: "4px 10px",
+              padding: isMobile ? "8px 14px" : "4px 10px",
               borderRadius: 4,
               border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
               background: isDark ? "#1e293b" : "#fff",
@@ -706,7 +764,7 @@ export default function RelationshipTable() {
           >
             Prev
           </button>
-          {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+          {!isMobile && Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
             let pageNum: number;
             if (totalPages <= 5) {
               pageNum = i;
@@ -759,7 +817,7 @@ export default function RelationshipTable() {
             disabled={page >= totalPages - 1}
             onClick={() => setPage(page + 1)}
             style={{
-              padding: "4px 10px",
+              padding: isMobile ? "8px 14px" : "4px 10px",
               borderRadius: 4,
               border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
               background: isDark ? "#1e293b" : "#fff",

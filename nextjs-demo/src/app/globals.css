@@ -84,3 +84,19 @@ input[type="range"]::-webkit-slider-runnable-track {
   background: rgba(148, 163, 184, 0.3);
   border-radius: 2px;
 }
+
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+
+@media screen and (max-width: 640px) {
+  input[type="text"],
+  input[type="search"],
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

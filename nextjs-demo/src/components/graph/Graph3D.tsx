@@ -79,6 +79,12 @@ if (typeof window !== "undefined") {
     lastMouseX3D = e.clientX;
     lastMouseY3D = e.clientY;
   });
+  window.addEventListener("touchstart", (e) => {
+    if (e.touches.length > 0) {
+      lastMouseX3D = e.touches[0].clientX;
+      lastMouseY3D = e.touches[0].clientY;
+    }
+  }, { passive: true });
 }
 
 const SIZE_SCALE = 1.8;

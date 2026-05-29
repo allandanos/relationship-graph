@@ -1,6 +1,7 @@
 
 
 import type { CustomerNode, ThemeMode } from "@/types/graph";
+import { useBreakpoint } from "@/hooks/useBreakpoint";
 
 interface NodeDetailProps {
   node: CustomerNode | null;
@@ -17,6 +18,8 @@ export default function NodeDetail({
   theme,
   onClose,
 }: NodeDetailProps) {
+  const { isMobile } = useBreakpoint();
+
   if (!node) return null;
 
   const isDark = theme === "dark";
@@ -28,23 +31,64 @@ export default function NodeDetail({
     .toUpperCase()
     .slice(0, 2);
 
+  const mobilePanelStyle: React.CSSProperties = {
+    position: "fixed",
+    bottom: 0,
+    left: 0,
+    right: 0,
+    width: "100%",
+    maxHeight: "60vh",
+    overflowY: "auto",
+    borderRadius: "12px 12px 0 0",
+    border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
+    background: isDark
+      ? "rgba(30,41,59,0.97)"
+      : "rgba(255,255,255,0.97)",
+    backdropFilter: "blur(12px)",
+    zIndex: 15,
+  };
+
+  const desktopPanelStyle: React.CSSProperties = {
+    position: "absolute",
+    top: 16,
+    right: 16,
+    width: 280,
+    borderRadius: 12,
+    border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
+    background: isDark
+      ? "rgba(30,41,59,0.95)"
+      : "rgba(255,255,255,0.95)",
+    backdropFilter: "blur(12px)",
+    zIndex: 10,
+    overflow: "hidden",
+  };
+
+  const panelStyle = isMobile ? mobilePanelStyle : desktopPanelStyle;
+
   return (
-    <div
-      style={{
-        position: "absolute",
-        top: 16,
-        right: 16,
-        width: 280,
-        borderRadius: 12,
-        border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
-        background: isDark
-          ? "rgba(30,41,59,0.95)"
-          : "rgba(255,255,255,0.95)",
-        backdropFilter: "blur(12px)",
-        zIndex: 10,
-        overflow: "hidden",
-      }}
-    >
+    <div style={panelStyle}>
+      {/* Drag handle on mobile */}
+      {isMobile && (
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            padding: "8px 0 4px",
+          }}
+        >
+          <div
+            style={{
+              width: 36,
+              height: 4,
+              borderRadius: 2,
+              background: isDark
+                ? "rgba(148,163,184,0.3)"
+                : "rgba(0,0,0,0.15)",
+            }}
+          />
+        </div>
+      )}
+
       {/* Header */}
       <div
         style={{
@@ -69,13 +113,23 @@ export default function NodeDetail({
         <button
           onClick={onClose}
           style={{
-            background: "none",
+            background: isMobile
+              ? isDark
+                ? "rgba(148,163,184,0.1)"
+                : "rgba(0,0,0,0.05)"
+              : "none",
             border: "none",
             color: isDark ? "#94a3b8" : "#64748b",
             cursor: "pointer",
-            fontSize: 18,
+            fontSize: 16,
             lineHeight: 1,
-            padding: 0,
+            padding: isMobile ? 8 : 0,
+            borderRadius: isMobile ? 6 : 0,
+            minWidth: isMobile ? 36 : undefined,
+            minHeight: isMobile ? 36 : undefined,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
           }}
         >
           ×

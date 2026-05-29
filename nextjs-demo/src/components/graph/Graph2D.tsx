@@ -17,6 +17,12 @@ if (typeof window !== "undefined") {
     lastMouseX = e.clientX;
     lastMouseY = e.clientY;
   });
+  window.addEventListener("touchstart", (e) => {
+    if (e.touches.length > 0) {
+      lastMouseX = e.touches[0].clientX;
+      lastMouseY = e.touches[0].clientY;
+    }
+  }, { passive: true });
 }
 
 interface Graph2DProps {

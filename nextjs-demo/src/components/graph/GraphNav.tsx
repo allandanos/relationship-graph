@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useTheme } from "@/hooks/useTheme";
+import { useBreakpoint } from "@/hooks/useBreakpoint";
 
 interface GraphNavProps {
   active: "graph" | "table";
@@ -9,7 +10,10 @@ interface GraphNavProps {
 
 export default function GraphNav({ active }: GraphNavProps) {
   const { theme } = useTheme();
+  const { isMobile } = useBreakpoint();
   const isDark = theme === "dark";
+
+  const padding = isMobile ? "10px 16px" : "6px 14px";
 
   return (
     <div
@@ -31,7 +35,7 @@ export default function GraphNav({ active }: GraphNavProps) {
       <Link
         href="/"
         style={{
-          padding: "6px 14px",
+          padding,
           fontSize: 12,
           fontWeight: active === "graph" ? 600 : 400,
           background:
@@ -50,7 +54,7 @@ export default function GraphNav({ active }: GraphNavProps) {
       <Link
         href="/table"
         style={{
-          padding: "6px 14px",
+          padding,
           fontSize: 12,
           fontWeight: active === "table" ? 600 : 400,
           background:
