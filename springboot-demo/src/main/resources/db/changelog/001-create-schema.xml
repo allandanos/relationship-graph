@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
+
+    <!-- Retail Customer -->
+    <changeSet id="001-1" author="system">
+        <createTable tableName="MB_CUSTOMER_MASTER">
+            <column name="CUSTOMER_NUMBER" type="VARCHAR2(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="BRANCH_CODE" type="VARCHAR2(50)"/>
+            <column name="FIRST_NAME" type="VARCHAR2(100)"/>
+            <column name="MIDDLE_NAME" type="VARCHAR2(100)"/>
+            <column name="LAST_NAME" type="VARCHAR2(100)"/>
+            <column name="EMAIL" type="VARCHAR2(50)"/>
+            <column name="MOBILE_NUMBER" type="VARCHAR2(50)"/>
+            <column name="TIN_ID" type="VARCHAR2(50)"/>
+            <column name="BIRTH_DATE" type="DATE"/>
+            <column name="NATIONALITY" type="VARCHAR2(100)"/>
+            <column name="SEX" type="VARCHAR2(10)"/>
+            <column name="CIVIL_STATUS" type="VARCHAR2(20)"/>
+            <column name="JOB_TITLE" type="VARCHAR2(50)"/>
+            <column name="NAME_OF_EMPLOYER" type="VARCHAR2(50)"/>
+            <column name="ADDRESS_LINE_1" type="VARCHAR2(100)"/>
+            <column name="ADDRESS_LINE_2" type="VARCHAR2(100)"/>
+            <column name="CITY_TEXT" type="VARCHAR2(30)"/>
+            <column name="PROVINCE_DISTRICT_TEXT" type="VARCHAR2(30)"/>
+            <column name="ZIP_CODE" type="VARCHAR2(100)"/>
+            <column name="COUNTRY" type="VARCHAR2(100)"/>
+            <column name="CUSTOMER_STATUS" type="VARCHAR2(50)"/>
+            <column name="STATUS" type="VARCHAR2(30)"/>
+            <column name="WITH_BENEFICIAL_OWNER" type="VARCHAR2(1)"/>
+            <column name="WITH_AUTHORIZED_REP" type="VARCHAR2(1)"/>
+            <column name="WITH_AUTHORIZED_ASIG" type="VARCHAR2(1)"/>
+            <column name="CREATED_DATE" type="TIMESTAMP"/>
+            <column name="MODIFIED_DATE" type="TIMESTAMP"/>
+        </createTable>
+    </changeSet>
+
+    <!-- Corporate Customer -->
+    <changeSet id="001-2" author="system">
+        <createTable tableName="MB_COMMERCIAL_MASTER">
+            <column name="CUSTOMER_NUMBER" type="VARCHAR2(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="BRANCH_CODE" type="VARCHAR2(50)"/>
+            <column name="COMMERCIAL_NAME" type="VARCHAR2(120)"/>
+            <column name="TIN" type="VARCHAR2(50)"/>
+            <column name="REGISTERED_DATE" type="DATE"/>
+            <column name="COUNTRY_REGISTERED" type="VARCHAR2(50)"/>
+            <column name="SEC_REGISTRATION" type="VARCHAR2(50)"/>
+            <column name="NATURE_BUSINESS" type="VARCHAR2(50)"/>
+            <column name="BUSINESS_SIZE" type="VARCHAR2(50)"/>
+            <column name="CUSTOMER_STATUS" type="VARCHAR2(50)"/>
+            <column name="WITH_BENEFICIAL_OWNER" type="VARCHAR2(1)"/>
+            <column name="WITH_AUTHORIZED_REP" type="VARCHAR2(1)"/>
+            <column name="WITH_AUTHORIZED_ASIG" type="VARCHAR2(1)"/>
+            <column name="CREATED_DATE" type="TIMESTAMP"/>
+            <column name="MODIFIED_DATE" type="TIMESTAMP"/>
+        </createTable>
+    </changeSet>
+
+    <!-- Non-Depositor Retail Customer (mirrors MB_CUSTOMER_MASTER personal fields) -->
+    <changeSet id="001-3" author="system">
+        <createTable tableName="MB_NON_DEPOSITOR_RETAIL">
+            <column name="CUSTOMER_NUMBER" type="VARCHAR2(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="BRANCH_CODE" type="VARCHAR2(50)"/>
+            <column name="FIRST_NAME" type="VARCHAR2(100)"/>
+            <column name="MIDDLE_NAME" type="VARCHAR2(100)"/>
+            <column name="LAST_NAME" type="VARCHAR2(100)"/>
+            <column name="EMAIL" type="VARCHAR2(50)"/>
+            <column name="MOBILE_NUMBER" type="VARCHAR2(50)"/>
+            <column name="TIN_ID" type="VARCHAR2(50)"/>
+            <column name="BIRTH_DATE" type="DATE"/>
+            <column name="NATIONALITY" type="VARCHAR2(100)"/>
+            <column name="SEX" type="VARCHAR2(10)"/>
+            <column name="CIVIL_STATUS" type="VARCHAR2(20)"/>
+            <column name="JOB_TITLE" type="VARCHAR2(50)"/>
+            <column name="ADDRESS_LINE_1" type="VARCHAR2(100)"/>
+            <column name="ADDRESS_LINE_2" type="VARCHAR2(100)"/>
+            <column name="CITY_TEXT" type="VARCHAR2(30)"/>
+            <column name="PROVINCE_DISTRICT_TEXT" type="VARCHAR2(30)"/>
+            <column name="ZIP_CODE" type="VARCHAR2(10)"/>
+            <column name="COUNTRY" type="VARCHAR2(30)"/>
+            <column name="STATUS" type="VARCHAR2(30)"/>
+            <column name="CREATED_DATE" type="TIMESTAMP"/>
+            <column name="MODIFIED_DATE" type="TIMESTAMP"/>
+        </createTable>
+    </changeSet>
+
+    <!-- Non-Depositor Corporate Customer (mirrors MB_COMMERCIAL_MASTER corporate fields) -->
+    <changeSet id="001-4" author="system">
+        <createTable tableName="MB_NON_DEPOSITOR_CORPORATE">
+            <column name="CUSTOMER_NUMBER" type="VARCHAR2(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="BRANCH_CODE" type="VARCHAR2(50)"/>
+            <column name="COMMERCIAL_NAME" type="VARCHAR2(120)"/>
+            <column name="TIN" type="VARCHAR2(50)"/>
+            <column name="REGISTERED_DATE" type="DATE"/>
+            <column name="COUNTRY_REGISTERED" type="VARCHAR2(50)"/>
+            <column name="SEC_REGISTRATION" type="VARCHAR2(50)"/>
+            <column name="NATURE_BUSINESS" type="VARCHAR2(50)"/>
+            <column name="STATUS" type="VARCHAR2(30)"/>
+            <column name="CREATED_DATE" type="TIMESTAMP"/>
+            <column name="MODIFIED_DATE" type="TIMESTAMP"/>
+        </createTable>
+    </changeSet>
+
+    <!-- Simplified RelatedParty (join table + relationship metadata) -->
+    <changeSet id="001-5" author="system">
+        <createTable tableName="MB_RELATED_PARTIES">
+            <column name="CUSTOMER_NUMBER" type="VARCHAR2(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="RELATED_PARTY_NUMBER" type="VARCHAR2(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="RELATED_PARTY_TYPE" type="VARCHAR2(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="RELATED_PARTY_CUSTOMER_TYPE" type="VARCHAR2(30)"/>
+            <column name="RELATIONSHIP_TYPE" type="VARCHAR2(40)"/>
+            <column name="BENOWNER_TYPE" type="VARCHAR2(10)"/>
+            <column name="SOURCE_INFO" type="VARCHAR2(10)"/>
+            <column name="BENOWNER_OWNERSHIP" type="NUMBER(5,2)"/>
+            <column name="BENOWNER_VOTING_RIGHTS" type="VARCHAR2(10)"/>
+            <column name="BENOWNER_CATEGORY" type="VARCHAR2(10)"/>
+            <column name="BENOWNER_ASSOCIATION" type="VARCHAR2(120)"/>
+            <column name="IS_ACCOUNT_HOLDER" type="VARCHAR2(10)"/>
+            <column name="STATUS" type="VARCHAR2(10)"/>
+            <column name="CREATED_DATE" type="TIMESTAMP"/>
+            <column name="MODIFIED_DATE" type="TIMESTAMP"/>
+        </createTable>
+        <addPrimaryKey tableName="MB_RELATED_PARTIES"
+                       columnNames="CUSTOMER_NUMBER, RELATED_PARTY_NUMBER, RELATED_PARTY_TYPE"/>
+    </changeSet>
+
+    <!-- Account Master -->
+    <changeSet id="001-6" author="system">
+        <createTable tableName="MB_ACCOUNT_MASTER">
+            <column name="ACCOUNT_NUMBER" type="VARCHAR2(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="ACCOUNT_STATUS" type="VARCHAR2(50)"/>
+            <column name="ACCOUNT_NAME" type="VARCHAR2(500)"/>
+            <column name="PRODUCT_TYPE" type="VARCHAR2(100)"/>
+            <column name="CURRENCY_CODE" type="VARCHAR2(10)"/>
+            <column name="IS_JOINT_ACCNT_HOLDER" type="VARCHAR2(1)"/>
+            <column name="JOINT_TYPE" type="VARCHAR2(100)"/>
+            <column name="WITH_BENEFICIAL_OWNER" type="VARCHAR2(1)"/>
+            <column name="BENE_OWNER1_RELATED_PARTY_NUMBER" type="VARCHAR2(20)"/>
+            <column name="BENE_OWNER2_RELATED_PARTY_NUMBER" type="VARCHAR2(20)"/>
+            <column name="BENE_OWNER3_RELATED_PARTY_NUMBER" type="VARCHAR2(20)"/>
+            <column name="BENE_OWNER4_RELATED_PARTY_NUMBER" type="VARCHAR2(20)"/>
+            <column name="BENE_OWNER5_RELATED_PARTY_NUMBER" type="VARCHAR2(20)"/>
+            <column name="WITH_AUTHORIZED_REP" type="VARCHAR2(1)"/>
+            <column name="AUTH_REP1_RELATED_PARTY_NUMBER" type="VARCHAR2(20)"/>
+            <column name="AUTH_REP2_RELATED_PARTY_NUMBER" type="VARCHAR2(20)"/>
+            <column name="AUTH_REP3_RELATED_PARTY_NUMBER" type="VARCHAR2(20)"/>
+            <column name="WITH_AUTHORIZED_SIG" type="VARCHAR2(1)"/>
+            <column name="AUTH_SIG1_RELATED_PARTY_NUMBER" type="VARCHAR2(20)"/>
+            <column name="AUTH_SIG2_RELATED_PARTY_NUMBER" type="VARCHAR2(20)"/>
+            <column name="BRANCH_CODE" type="VARCHAR2(20)"/>
+            <column name="CREATED_DATE" type="TIMESTAMP"/>
+            <column name="MODIFIED_DATE" type="TIMESTAMP"/>
+        </createTable>
+    </changeSet>
+
+    <!-- Customer Account Relationship -->
+    <changeSet id="001-7" author="system">
+        <createTable tableName="MB_CUSTOMER_ACCOUNT_RELATIONSHIP">
+            <column name="CUSTOMER_NUMBER" type="VARCHAR2(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ACCOUNT_NUMBER" type="VARCHAR2(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CUSTOMER_TYPE" type="VARCHAR2(50)"/>
+            <column name="JOIN_HOLDER_TYPE" type="VARCHAR2(30)"/>
+            <column name="STATUS" type="VARCHAR2(20)"/>
+            <column name="CREATED_DATE" type="TIMESTAMP"/>
+            <column name="MODIFIED_DATE" type="TIMESTAMP"/>
+        </createTable>
+        <addPrimaryKey tableName="MB_CUSTOMER_ACCOUNT_RELATIONSHIP"
+                       columnNames="CUSTOMER_NUMBER, ACCOUNT_NUMBER"/>
+    </changeSet>
+
+</databaseChangeLog>

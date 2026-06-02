@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
+
+    <!-- Reverse BFS: lookup by related_party_number -->
+    <changeSet id="004-1" author="system">
+        <createIndex tableName="MB_RELATED_PARTIES" indexName="idx_rp_related_party_num">
+            <column name="RELATED_PARTY_NUMBER"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- Joint holder lookup: by account_number -->
+    <changeSet id="004-2" author="system">
+        <createIndex tableName="MB_CUSTOMER_ACCOUNT_RELATIONSHIP" indexName="idx_car_account_number">
+            <column name="ACCOUNT_NUMBER"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- Customer account lookup: by customer_number -->
+    <changeSet id="004-3" author="system">
+        <createIndex tableName="MB_CUSTOMER_ACCOUNT_RELATIONSHIP" indexName="idx_car_customer_number">
+            <column name="CUSTOMER_NUMBER"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
+
+    <changeSet id="003-mb-customer-master" author="system">
+        <loadData tableName="MB_CUSTOMER_MASTER" file="data/retail_customers.csv" relativeToChangelogFile="true" usePreparedStatements="true">
+            <column name="CUSTOMER_NUMBER" type="STRING"/>
+            <column name="BRANCH_CODE" type="STRING"/>
+            <column name="FIRST_NAME" type="STRING"/>
+            <column name="MIDDLE_NAME" type="STRING"/>
+            <column name="LAST_NAME" type="STRING"/>
+            <column name="EMAIL" type="STRING"/>
+            <column name="MOBILE_NUMBER" type="STRING"/>
+            <column name="TIN_ID" type="STRING"/>
+            <column name="BIRTH_DATE" type="DATE"/>
+            <column name="NATIONALITY" type="STRING"/>
+            <column name="SEX" type="STRING"/>
+            <column name="CIVIL_STATUS" type="STRING"/>
+            <column name="JOB_TITLE" type="STRING"/>
+            <column name="NAME_OF_EMPLOYER" type="STRING"/>
+            <column name="ADDRESS_LINE_1" type="STRING"/>
+            <column name="ADDRESS_LINE_2" type="STRING"/>
+            <column name="CITY_TEXT" type="STRING"/>
+            <column name="PROVINCE_DISTRICT_TEXT" type="STRING"/>
+            <column name="ZIP_CODE" type="STRING"/>
+            <column name="COUNTRY" type="STRING"/>
+            <column name="CUSTOMER_STATUS" type="STRING"/>
+            <column name="STATUS" type="STRING"/>
+            <column name="WITH_BENEFICIAL_OWNER" type="STRING"/>
+            <column name="WITH_AUTHORIZED_REP" type="STRING"/>
+            <column name="WITH_AUTHORIZED_ASIG" type="STRING"/>
+            <column name="CREATED_DATE" type="DATE"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="003-mb-commercial-master" author="system">
+        <loadData tableName="MB_COMMERCIAL_MASTER" file="data/commercial_customers.csv" relativeToChangelogFile="true" usePreparedStatements="true">
+            <column name="CUSTOMER_NUMBER" type="STRING"/>
+            <column name="BRANCH_CODE" type="STRING"/>
+            <column name="COMMERCIAL_NAME" type="STRING"/>
+            <column name="TIN" type="STRING"/>
+            <column name="REGISTERED_DATE" type="DATE"/>
+            <column name="COUNTRY_REGISTERED" type="STRING"/>
+            <column name="SEC_REGISTRATION" type="STRING"/>
+            <column name="NATURE_BUSINESS" type="STRING"/>
+            <column name="BUSINESS_SIZE" type="STRING"/>
+            <column name="CUSTOMER_STATUS" type="STRING"/>
+            <column name="WITH_BENEFICIAL_OWNER" type="STRING"/>
+            <column name="WITH_AUTHORIZED_REP" type="STRING"/>
+            <column name="WITH_AUTHORIZED_ASIG" type="STRING"/>
+            <column name="CREATED_DATE" type="DATE"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="003-mb-non-depositor-retail" author="system">
+        <loadData tableName="MB_NON_DEPOSITOR_RETAIL" file="data/nd_retail_customers.csv" relativeToChangelogFile="true" usePreparedStatements="true">
+            <column name="CUSTOMER_NUMBER" type="STRING"/>
+            <column name="BRANCH_CODE" type="STRING"/>
+            <column name="FIRST_NAME" type="STRING"/>
+            <column name="MIDDLE_NAME" type="STRING"/>
+            <column name="LAST_NAME" type="STRING"/>
+            <column name="EMAIL" type="STRING"/>
+            <column name="MOBILE_NUMBER" type="STRING"/>
+            <column name="TIN_ID" type="STRING"/>
+            <column name="BIRTH_DATE" type="DATE"/>
+            <column name="NATIONALITY" type="STRING"/>
+            <column name="SEX" type="STRING"/>
+            <column name="CIVIL_STATUS" type="STRING"/>
+            <column name="JOB_TITLE" type="STRING"/>
+            <column name="ADDRESS_LINE_1" type="STRING"/>
+            <column name="ADDRESS_LINE_2" type="STRING"/>
+            <column name="CITY_TEXT" type="STRING"/>
+            <column name="PROVINCE_DISTRICT_TEXT" type="STRING"/>
+            <column name="ZIP_CODE" type="STRING"/>
+            <column name="COUNTRY" type="STRING"/>
+            <column name="STATUS" type="STRING"/>
+            <column name="CREATED_DATE" type="DATE"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="003-mb-non-depositor-corporate" author="system">
+        <loadData tableName="MB_NON_DEPOSITOR_CORPORATE" file="data/nd_corporate_customers.csv" relativeToChangelogFile="true" usePreparedStatements="true">
+            <column name="CUSTOMER_NUMBER" type="STRING"/>
+            <column name="BRANCH_CODE" type="STRING"/>
+            <column name="COMMERCIAL_NAME" type="STRING"/>
+            <column name="TIN" type="STRING"/>
+            <column name="REGISTERED_DATE" type="DATE"/>
+            <column name="COUNTRY_REGISTERED" type="STRING"/>
+            <column name="SEC_REGISTRATION" type="STRING"/>
+            <column name="NATURE_BUSINESS" type="STRING"/>
+            <column name="STATUS" type="STRING"/>
+            <column name="CREATED_DATE" type="DATE"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="003-mb-account-master" author="system">
+        <loadData tableName="MB_ACCOUNT_MASTER" file="data/accounts.csv" relativeToChangelogFile="true" usePreparedStatements="true">
+            <column name="ACCOUNT_NUMBER" type="STRING"/>
+            <column name="ACCOUNT_STATUS" type="STRING"/>
+            <column name="ACCOUNT_NAME" type="STRING"/>
+            <column name="PRODUCT_TYPE" type="STRING"/>
+            <column name="CURRENCY_CODE" type="STRING"/>
+            <column name="IS_JOINT_ACCNT_HOLDER" type="STRING"/>
+            <column name="JOINT_TYPE" type="STRING"/>
+            <column name="WITH_BENEFICIAL_OWNER" type="STRING"/>
+            <column name="WITH_AUTHORIZED_REP" type="STRING"/>
+            <column name="WITH_AUTHORIZED_SIG" type="STRING"/>
+            <column name="BRANCH_CODE" type="STRING"/>
+            <column name="CREATED_DATE" type="DATE"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="003-mb-customer-account-relationship" author="system">
+        <loadData tableName="MB_CUSTOMER_ACCOUNT_RELATIONSHIP" file="data/cust_account_rel.csv" relativeToChangelogFile="true" usePreparedStatements="true">
+            <column name="CUSTOMER_NUMBER" type="STRING"/>
+            <column name="ACCOUNT_NUMBER" type="STRING"/>
+            <column name="CUSTOMER_TYPE" type="STRING"/>
+            <column name="JOIN_HOLDER_TYPE" type="STRING"/>
+            <column name="STATUS" type="STRING"/>
+            <column name="CREATED_DATE" type="DATE"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="003-mb-related-parties" author="system">
+        <loadData tableName="MB_RELATED_PARTIES" file="data/related_parties.csv" relativeToChangelogFile="true" usePreparedStatements="true">
+            <column name="CUSTOMER_NUMBER" type="STRING"/>
+            <column name="RELATED_PARTY_NUMBER" type="STRING"/>
+            <column name="RELATED_PARTY_TYPE" type="STRING"/>
+            <column name="RELATED_PARTY_CUSTOMER_TYPE" type="STRING"/>
+            <column name="RELATIONSHIP_TYPE" type="STRING"/>
+            <column name="BENOWNER_OWNERSHIP" type="NUMERIC"/>
+            <column name="STATUS" type="STRING"/>
+            <column name="CREATED_DATE" type="DATE"/>
+        </loadData>
+    </changeSet>
+
+</databaseChangeLog>

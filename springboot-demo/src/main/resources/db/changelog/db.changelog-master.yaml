@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/001-create-schema.xml
+  - include:
+      file: db/changelog/002-seed-data.xml
+  - include:
+      file: db/changelog/003-bulk-seed-data.xml
+  - include:
+      file: db/changelog/004-add-indexes.xml

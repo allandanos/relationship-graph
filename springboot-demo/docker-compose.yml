@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  oracle:
+    image: 98labs/oracledb-ee:19.3.0
+    container_name: relationship-graph-oracle
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_SID: ORCLCDB
+      ORACLE_PDB: ORCLPDB1
+      ORACLE_PWD: oracle123
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+
+volumes:
+  oracle-data:
