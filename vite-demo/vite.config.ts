@@ -11,6 +11,14 @@ export default defineConfig({
   },
   server: {
     proxy: {
+      "/api/graph": {
+        target: "http://localhost:8080",
+        changeOrigin: true,
+      },
+      "/api/relationship-types": {
+        target: "http://localhost:8080",
+        changeOrigin: true,
+      },
       "/api/avatar": {
         target: "http://localhost:5173",
         configure: (proxy, _options) => {

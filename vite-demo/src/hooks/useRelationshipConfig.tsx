@@ -154,12 +154,16 @@ function parseTemplate(
   return <>{parts}</>;
 }
 
-export function useRelationshipConfig(
-  url: string = "/relationship-types.json"
-): RelationshipConfig {
+const API_URL = import.meta.env.VITE_API_URL || "";
+
+export function useRelationshipConfig(): RelationshipConfig {
   const [data, setData] = useState<RelationshipTypesConfig | null>(null);
 
   useEffect(() => {
+    const url = API_URL
+      ? `${API_URL}/relationship-types`
+      : "/relationship-types.json";
+
     fetch(url)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -167,7 +171,7 @@ export function useRelationshipConfig(
       })
       .then((json: RelationshipTypesConfig) => setData(json))
       .catch(() => setData(null));
-  }, [url]);
+  }, []);
 
   return useMemo(() => {
     if (!data) return EMPTY_CONFIG;

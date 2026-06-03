@@ -1,17 +1,33 @@
-"use client";
 
 import { useState, useEffect, useMemo, useCallback } from "react";
 import Graph from "graphology";
 import type { GraphPayload } from "@/types/graph";
 import { buildGraphologyGraph, computeDegrees } from "@/lib/degree-traversal";
 
-export function useGraphData(dataUrl: string) {
+const API_URL = import.meta.env.VITE_API_URL || "";
+const DEFAULT_ROOT = "cust_001";
+const DEFAULT_BFS_DEPTH = 5;
+
+export function useGraphData(
+  rootCustomer: string = DEFAULT_ROOT,
+  maxBfsDepth: number = DEFAULT_BFS_DEPTH
+) {
   const [payload, setPayload] = useState<GraphPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch(dataUrl)
+    setLoading(true);
+    setError(null);
+
+    let url: string;
+    if (API_URL) {
+      url = `${API_URL}/graph?rootCustomer=${encodeURIComponent(rootCustomer)}&maxDegree=${maxBfsDepth}`;
+    } else {
+      url = "/sample-data.json";
+    }
+
+    fetch(url)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -24,7 +40,7 @@ export function useGraphData(dataUrl: string) {
         setError(err.message);
         setLoading(false);
       });
-  }, [dataUrl]);
+  }, [rootCustomer, maxBfsDepth]);
 
   const graph = useMemo(() => {
     if (!payload) return null;

@@ -28,7 +28,7 @@ const Graph2D = lazy(() => import("./Graph2D"));
 const Graph3D = lazy(() => import("./Graph3D"));
 
 interface RelationshipGraphProps {
-  dataUrl?: string;
+  rootCustomer?: string;
 }
 
 interface HoveredInfo {
@@ -41,10 +41,10 @@ interface HoveredInfo {
 }
 
 export default function RelationshipGraph({
-  dataUrl = "/sample-data.json",
+  rootCustomer = "cust_001",
 }: RelationshipGraphProps) {
   const { payload, graph, degrees, getNodeDegree, loading, error } =
-    useGraphData(dataUrl);
+    useGraphData(rootCustomer);
   const { theme, toggleTheme } = useTheme();
   const [viewMode, setViewMode] = useState<ViewMode>("2d");
   const [maxDegree, setMaxDegree] = useState(2);

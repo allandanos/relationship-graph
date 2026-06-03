@@ -29,7 +29,7 @@ const Graph2D = dynamic(() => import("./Graph2D"), { ssr: false });
 const Graph3D = dynamic(() => import("./Graph3D"), { ssr: false });
 
 interface RelationshipGraphProps {
-  dataUrl?: string;
+  rootCustomer?: string;
 }
 
 interface HoveredInfo {
@@ -42,10 +42,10 @@ interface HoveredInfo {
 }
 
 export default function RelationshipGraph({
-  dataUrl = "/sample-data.json",
+  rootCustomer = "cust_001",
 }: RelationshipGraphProps) {
   const { payload, graph, degrees, getNodeDegree, loading, error } =
-    useGraphData(dataUrl);
+    useGraphData(rootCustomer);
   const { theme, toggleTheme } = useTheme();
   const [viewMode, setViewMode] = useState<ViewMode>("2d");
   const [maxDegree, setMaxDegree] = useState(2);

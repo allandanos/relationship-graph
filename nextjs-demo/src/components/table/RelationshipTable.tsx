@@ -34,9 +34,13 @@ interface TableRow {
   node: CustomerNode;
 }
 
-export default function RelationshipTable() {
+export default function RelationshipTable({
+  rootCustomer = "cust_001",
+}: {
+  rootCustomer?: string;
+}) {
   const { payload, graph, degrees, getNodeDegree, loading, error } =
-    useGraphData("/sample-data.json");
+    useGraphData(rootCustomer);
   const { theme, toggleTheme } = useTheme();
   const config = useRelationshipConfig();
   const { isMobile } = useBreakpoint();
