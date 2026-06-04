@@ -6,12 +6,30 @@ import { buildGraphologyGraph, computeDegrees } from "@/lib/degree-traversal";
 
 const API_URL = import.meta.env.VITE_API_URL || "";
 const DEFAULT_ROOT = "cust_001";
-const DEFAULT_BFS_DEPTH = 5;
 
-export function useGraphData(
-  rootCustomer: string = DEFAULT_ROOT,
-  maxBfsDepth: number = DEFAULT_BFS_DEPTH
-) {
+export interface GraphPageParams {
+  rootCustomer: string;
+  maxDegree: number;
+  focalCustomer?: string | null;
+  degree1Page?: number;
+  degree1PageSize?: number;
+  degree2PageSize?: number;
+  relationshipTypes?: string[];
+  pinnedNodes?: string[];
+}
+
+export function useGraphData(params: GraphPageParams) {
+  const {
+    rootCustomer = DEFAULT_ROOT,
+    maxDegree = 5,
+    focalCustomer,
+    degree1Page = 0,
+    degree1PageSize = 10,
+    degree2PageSize = 3,
+    relationshipTypes,
+    pinnedNodes,
+  } = params;
+
   const [payload, setPayload] = useState<GraphPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -22,7 +40,20 @@ export function useGraphData(
 
     let url: string;
     if (API_URL) {
-      url = `${API_URL}/graph?rootCustomer=${encodeURIComponent(rootCustomer)}&maxDegree=${maxBfsDepth}`;
+      const sp = new URLSearchParams();
+      sp.set("rootCustomer", rootCustomer);
+      sp.set("maxDegree", String(maxDegree));
+      if (focalCustomer) sp.set("focalCustomer", focalCustomer);
+      if (degree1Page > 0) sp.set("degree1Page", String(degree1Page));
+      if (degree1PageSize !== 10) sp.set("degree1PageSize", String(degree1PageSize));
+      if (degree2PageSize !== 3) sp.set("degree2PageSize", String(degree2PageSize));
+      if (relationshipTypes && relationshipTypes.length > 0) {
+        sp.set("relationshipTypes", relationshipTypes.join(","));
+      }
+      if (pinnedNodes && pinnedNodes.length > 0) {
+        sp.set("pinnedNodes", pinnedNodes.join(","));
+      }
+      url = `${API_URL}/graph?${sp.toString()}`;
     } else {
       url = "/sample-data.json";
     }
@@ -40,17 +71,39 @@ export function useGraphData(
         setError(err.message);
         setLoading(false);
       });
-  }, [rootCustomer, maxBfsDepth]);
+  }, [
+    rootCustomer,
+    maxDegree,
+    focalCustomer,
+    degree1Page,
+    degree1PageSize,
+    degree2PageSize,
+    relationshipTypes?.join(","),
+    pinnedNodes?.join(","),
+  ]);
 
   const graph = useMemo(() => {
     if (!payload) return null;
     return buildGraphologyGraph(payload.nodes, payload.links);
   }, [payload]);
 
+  // Derive degrees from server-provided degreeFromFocal, fallback to computeDegrees
   const degrees = useMemo(() => {
-    if (!graph || !payload) return null;
+    if (!payload) return null;
+    const hasServerDegrees = payload.nodes.some(
+      (n) => n.degree !== undefined && n.degree !== null
+    );
+    if (hasServerDegrees) {
+      const deg = new Map<string, number>();
+      for (const node of payload.nodes) {
+        deg.set(node.id, node.degree ?? -1);
+      }
+      return deg;
+    }
+    // Static fallback: compute degrees client-side
+    if (!graph) return null;
     return computeDegrees(graph, payload.rootCustomer, payload.meta.maxDepth);
-  }, [graph, payload]);
+  }, [payload, graph]);
 
   const getNodeDegree = useCallback(
     (nodeId: string): number => {

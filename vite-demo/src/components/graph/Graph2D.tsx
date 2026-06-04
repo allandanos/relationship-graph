@@ -27,6 +27,7 @@ interface Graph2DProps {
     strength: number;
   }>;
   rootId: string;
+  focalId: string;
   degrees: Map<string, number> | null;
   theme: ThemeMode;
   showLabels: boolean;
@@ -37,6 +38,7 @@ interface Graph2DProps {
   filteredLinkPairs: { linkPairs: Set<string>; nodeIds: Set<string> } | null;
   searchResults: Array<{ id: string }>;
   onNodeClick: (node: CustomerNode) => void;
+  onNodeDoubleClick?: (node: CustomerNode) => void;
   onNodeHover: (node: CustomerNode | null, x: number, y: number) => void;
   onBackgroundClick: () => void;
   getColor: (typeId: string, theme: ThemeMode) => string;
@@ -60,6 +62,7 @@ export default function Graph2D({
   nodes,
   links,
   rootId,
+  focalId,
   degrees,
   theme,
   showLabels,
@@ -70,6 +73,7 @@ export default function Graph2D({
   filteredLinkPairs,
   searchResults,
   onNodeClick,
+  onNodeDoubleClick,
   onNodeHover,
   onBackgroundClick,
   getColor,
@@ -77,6 +81,8 @@ export default function Graph2D({
   const avatarCache = useRef<Map<string, HTMLImageElement>>(new Map());
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const graphRef = useRef<any>(null);
+  const lastClickTimeRef = useRef(0);
+  const lastClickNodeRef = useRef<string | null>(null);
 
   useEffect(() => {
     const fg = graphRef.current;
@@ -92,6 +98,18 @@ export default function Graph2D({
     return a < b ? `${a}::${b}` : `${b}::${a}`;
   }
 
+  // Pre-compute connection counts (O(E) instead of O(N*E))
+  const connectionCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const l of links) {
+      const src = typeof l.source === "string" ? l.source : String(l.source);
+      const tgt = typeof l.target === "string" ? l.target : String(l.target);
+      counts.set(src, (counts.get(src) ?? 0) + 1);
+      counts.set(tgt, (counts.get(tgt) ?? 0) + 1);
+    }
+    return counts;
+  }, [links]);
+
   const graphData = useMemo(
     () => ({
       nodes: nodes.map((n) => ({
@@ -104,9 +122,8 @@ export default function Graph2D({
         metadata: n.metadata,
         __degree: degrees?.get(n.id) ?? -1,
         __isRoot: n.id === rootId,
-        __connectionCount: links.filter(
-          (l) => l.source === n.id || l.target === n.id
-        ).length,
+        __isFocal: n.id === focalId,
+        __connectionCount: connectionCounts.get(n.id) ?? 0,
       })),
       links: links.map((l) => ({
         source: l.source,
@@ -115,7 +132,7 @@ export default function Graph2D({
         strength: l.strength,
       })),
     }),
-    [nodes, links, degrees, rootId]
+    [nodes, links, degrees, rootId, focalId, connectionCounts]
   );
 
   const searchIds = new Set(searchResults.map((r) => r.id));
@@ -135,6 +152,7 @@ export default function Graph2D({
     (node: NodeObject, ctx: CanvasRenderingContext2D, globalScale: number) => {
       const degree = (node.__degree as number) ?? -1;
       const isRoot = node.__isRoot as boolean;
+      const isFocal = node.__isFocal as boolean;
       const connectionCount = (node.__connectionCount as number) ?? 0;
       const nodeId = node.id;
       const avatarUrl = node.avatar as string | undefined;
@@ -189,6 +207,12 @@ export default function Graph2D({
 
       if (isRoot) {
         ctx.strokeStyle = "#019ED8";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
+
+      if (isFocal && !isRoot) {
+        ctx.strokeStyle = theme === "dark" ? "#34d399" : "#059669";
         ctx.lineWidth = 2.5;
         ctx.stroke();
       }
@@ -277,6 +301,36 @@ export default function Graph2D({
     [theme, pathEdgePairs, neighborEdgePairs, filteredLinkPairs, getColor]
   );
 
+  const handleNodeClick = useCallback(
+    (node: NodeObject) => {
+      const customerNode: CustomerNode = {
+        id: node.id,
+        name: (node.name as string) ?? node.id,
+        email: node.email as string | undefined,
+        avatar: node.avatar as string | undefined,
+        type: (node.type as "retail" | "commercial") ?? "retail",
+        tags: node.tags as string[] | undefined,
+        metadata: node.metadata as Record<string, string> | undefined,
+      };
+
+      const now = Date.now();
+      if (
+        onNodeDoubleClick &&
+        lastClickNodeRef.current === node.id &&
+        now - lastClickTimeRef.current < 350
+      ) {
+        lastClickTimeRef.current = 0;
+        lastClickNodeRef.current = null;
+        onNodeDoubleClick(customerNode);
+      } else {
+        lastClickTimeRef.current = now;
+        lastClickNodeRef.current = node.id;
+        onNodeClick(customerNode);
+      }
+    },
+    [onNodeClick, onNodeDoubleClick]
+  );
+
   return (
     <ForceGraph2D
       graphData={graphData as never}
@@ -297,18 +351,7 @@ export default function Graph2D({
       linkWidth={getLinkWidth(0.5)}
       linkColor={() => "transparent"}
       linkDirectionalParticles={0}
-      onNodeClick={(node) => {
-        const n = node as unknown as CustomerNode & { id: string };
-        onNodeClick({
-          id: n.id,
-          name: (n.name as string) ?? n.id,
-          email: n.email,
-          avatar: n.avatar,
-          type: n.type ?? "retail",
-          tags: n.tags,
-          metadata: n.metadata,
-        });
-      }}
+      onNodeClick={handleNodeClick}
       onNodeHover={(node) => {
         if (!node) {
           onNodeHover(null, 0, 0);

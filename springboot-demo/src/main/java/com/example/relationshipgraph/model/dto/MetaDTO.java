@@ -12,4 +12,9 @@ public class MetaDTO {
     private int totalLinks;
     private int maxDepth;
     private Map<String, Integer> degreeDistribution;
+    private int totalReachable;
+    private int degree1Total;
+    private int degree1TotalPages;
+    private int degree1CurrentPage;
+    private String focalCustomer;
 }

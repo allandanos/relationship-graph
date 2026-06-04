@@ -6,7 +6,6 @@ import com.example.relationshipgraph.model.enums.CounterPartyType;
 import com.example.relationshipgraph.repository.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,7 +21,9 @@ import java.util.stream.Collectors;
 public class GraphService {
 
     private static final int ORACLE_IN_LIMIT = 999;
+    private static final int MAX_VISIBLE_NODES = 200;
 
+    private final BfsService bfsService;
     private final RelatedPartyRepository relatedPartyRepository;
     private final CustomerAccountRelationshipRepository customerAccountRelationshipRepository;
     private final RetailCustomerRepository retailCustomerRepository;
@@ -30,64 +31,249 @@ public class GraphService {
     private final NonDepositorRetailRepository nonDepositorRetailRepository;
     private final NonDepositorCorporateRepository nonDepositorCorporateRepository;
 
-    @Cacheable(value = "graph", key = "{#rootCustomer, #maxDegree}")
+    // ── Paginated graph building ──
+
     @Transactional(readOnly = true)
-    public GraphResponse buildGraph(String rootCustomer, int maxDegree) {
-        log.debug("Building graph for root={}, maxDegree={}", rootCustomer, maxDegree);
+    public GraphResponse buildGraph(GraphPageRequest request) {
+        String rootCustomer = request.getRootCustomer();
+        String focalCustomer = request.getFocalCustomer() != null
+                ? request.getFocalCustomer() : rootCustomer;
+        int maxDegree = request.getMaxDegree();
+
+        log.debug("Building paginated graph: root={}, focal={}, maxDegree={}, page={}",
+                rootCustomer, focalCustomer, maxDegree, request.getDegree1Page());
         long start = System.currentTimeMillis();
 
-        // ── Phase 1: BFS traversal with lightweight ID-only queries ──
-        Map<String, Integer> nodeDegrees = new LinkedHashMap<>();
-        Set<String> visited = new LinkedHashSet<>();
-        visited.add(rootCustomer);
-        nodeDegrees.put(rootCustomer, 0);
+        // Phase 1: BFS from root (for degree-from-root display + totalReachable)
+        BfsResult rootBfs = bfsService.computeBfs(rootCustomer, maxDegree);
 
-        Set<String> frontier = new LinkedHashSet<>();
-        frontier.add(rootCustomer);
+        // Phase 1b: BFS from focal for pagination tree (reuses cache when focal == root)
+        BfsResult focalBfs = focalCustomer.equals(rootCustomer)
+                ? rootBfs
+                : bfsService.computeBfs(focalCustomer, maxDegree);
 
-        for (int degree = 1; degree <= maxDegree && !frontier.isEmpty(); degree++) {
-            List<String> frontierList = new ArrayList<>(frontier);
-            int finalDegree = degree;
+        Map<String, Integer> focalDegrees = focalBfs.getNodeDegrees();
+        Map<String, List<String>> focalChildrenOf = focalBfs.getChildrenOf();
 
-            // Forward: customerNumber → relatedPartyNumber (uses PK index)
-            List<Object[]> fwdPairs = findInChunks(frontierList,
-                    relatedPartyRepository::findIdPairsByCustomerNumberIn);
-            // Reverse: relatedPartyNumber → customerNumber (uses new idx_rp_related_party_num)
-            List<Object[]> revPairs = findInChunks(frontierList,
-                    relatedPartyRepository::findIdPairsByRelatedPartyNumberIn);
-
-            Set<String> nextFrontier = new LinkedHashSet<>();
-            for (Object[] pair : fwdPairs) {
-                if (visited.add((String) pair[1])) {
-                    nodeDegrees.put((String) pair[1], finalDegree);
-                    nextFrontier.add((String) pair[1]);
-                }
-            }
-            for (Object[] pair : revPairs) {
-                if (visited.add((String) pair[0])) {
-                    nodeDegrees.put((String) pair[0], finalDegree);
-                    nextFrontier.add((String) pair[0]);
-                }
-            }
-            frontier = nextFrontier;
+        // If focal is not in its own BFS tree (shouldn't happen), return empty
+        if (!focalDegrees.containsKey(focalCustomer)) {
+            return buildEmptyResponse(rootCustomer, focalCustomer, maxDegree);
         }
 
-        long bfsTime = System.currentTimeMillis() - start;
-        log.debug("BFS: {} nodes discovered in {}ms", visited.size(), bfsTime);
+        Set<String> pinnedNodes = request.getPinnedNodes() != null
+                ? request.getPinnedNodes() : Collections.emptySet();
 
-        List<String> visitedList = new ArrayList<>(visited);
+        // Phase 1.5: Compute visible set with pagination from focal
+        Set<String> visibleNodeIds = computeVisibleSet(
+                focalCustomer, focalDegrees, focalChildrenOf,
+                request.getDegree1Page(), request.getDegree1PageSize(),
+                request.getDegree2PageSize(), maxDegree, pinnedNodes
+        );
 
-        // ── Phase 2: Fetch full data only for visited nodes ──
+        // Ensure path from root to focal is always visible (trace BFS tree)
+        if (!focalCustomer.equals(rootCustomer)) {
+            Map<String, String> rootParentOf = rootBfs.getParentOf();
+            String current = focalCustomer;
+            while (current != null && !current.equals(rootCustomer)) {
+                String parent = rootParentOf.get(current);
+                if (parent != null) {
+                    visibleNodeIds.add(parent);
+                    current = parent;
+                } else {
+                    break;
+                }
+            }
+        }
 
-        // Relationships between visited nodes (full entities for link building)
-        List<RelatedParty> allRelationships = findInChunks(visitedList,
+        // Pagination metadata (from focal BFS tree)
+        List<String> degree1Children = focalChildrenOf.getOrDefault(focalCustomer, Collections.emptyList());
+        int degree1Total = degree1Children.size();
+        int degree1TotalPages = Math.max(1, (int) Math.ceil((double) degree1Total / request.getDegree1PageSize()));
+        int clampedPage = Math.max(0, Math.min(request.getDegree1Page(), degree1TotalPages - 1));
+
+        // Degree from root for display (preserves true degree when navigating)
+        Map<String, Integer> rootDegrees = rootBfs.getNodeDegrees();
+        int focalDegFromRoot = rootDegrees.getOrDefault(focalCustomer, 0);
+        Map<String, Integer> degreeFromRoot = new LinkedHashMap<>();
+        for (String nodeId : visibleNodeIds) {
+            Integer rootDeg = rootDegrees.get(nodeId);
+            if (rootDeg != null) {
+                degreeFromRoot.put(nodeId, rootDeg);
+            } else {
+                // Node discovered by focal BFS but not root BFS: approximate
+                int degFromFocal = focalDegrees.getOrDefault(nodeId, 0);
+                degreeFromRoot.put(nodeId, focalDegFromRoot + degFromFocal);
+            }
+        }
+
+        // Phase 2: Resolve full data only for visible nodes
+        List<String> visibleList = new ArrayList<>(visibleNodeIds);
+        List<NodeDTO> nodes = buildNodesWithDegree(visibleList, degreeFromRoot);
+
+        // Build links between visible nodes
+        Set<String> allowedLinkTypes = request.getRelationshipTypes();
+        List<LinkDTO> links = buildLinksForVisibleNodes(visibleNodeIds, allowedLinkTypes);
+
+        // Meta: degree distribution from root BFS
+        Map<String, Integer> degreeDistribution = new LinkedHashMap<>();
+        for (int d = 1; d <= maxDegree; d++) {
+            int count = 0;
+            for (Integer deg : rootDegrees.values()) {
+                if (deg == d) count++;
+            }
+            if (count > 0) degreeDistribution.put(String.valueOf(d), count);
+        }
+
+        MetaDTO meta = MetaDTO.builder()
+                .totalNodes(nodes.size())
+                .totalLinks(links.size())
+                .maxDepth(maxDegree)
+                .degreeDistribution(degreeDistribution)
+                .totalReachable(rootBfs.getAllVisited().size())
+                .degree1Total(degree1Total)
+                .degree1TotalPages(degree1TotalPages)
+                .degree1CurrentPage(clampedPage)
+                .focalCustomer(focalCustomer)
+                .build();
+
+        long totalTime = System.currentTimeMillis() - start;
+        log.debug("Paginated graph built: {} nodes, {} links in {}ms", nodes.size(), links.size(), totalTime);
+
+        return GraphResponse.builder()
+                .version("1.0")
+                .generatedAt(LocalDateTime.now().format(DateTimeFormatter.ISO_DATE_TIME))
+                .rootCustomer(rootCustomer)
+                .nodes(nodes)
+                .links(links)
+                .meta(meta)
+                .build();
+    }
+
+    // ── Legacy non-paginated endpoint (backward compat) ──
+
+    @Transactional(readOnly = true)
+    public GraphResponse buildGraph(String rootCustomer, int maxDegree) {
+        GraphPageRequest request = GraphPageRequest.builder()
+                .rootCustomer(rootCustomer)
+                .maxDegree(maxDegree)
+                .focalCustomer(rootCustomer)
+                .degree1Page(0)
+                .degree1PageSize(Integer.MAX_VALUE)
+                .degree2PageSize(Integer.MAX_VALUE)
+                .pinnedNodes(Collections.emptySet())
+                .build();
+        return buildGraph(request);
+    }
+
+    // ── Visible set computation (mirrors frontend filterPaginated logic) ──
+
+    private Set<String> computeVisibleSet(
+            String focalId,
+            Map<String, Integer> nodeDegrees,
+            Map<String, List<String>> childrenOf,
+            int degree1Page,
+            int degree1PageSize,
+            int degree2PageSize,
+            int maxDegree,
+            Set<String> pinnedNodes) {
+
+        Set<String> visible = new LinkedHashSet<>();
+
+        // Pinned nodes always included (even if outside focal BFS tree)
+        for (String id : pinnedNodes) {
+            visible.add(id);
+        }
+
+        // Focal node
+        visible.add(focalId);
+
+        // Degree-1: paginated
+        List<String> degree1Children = childrenOf.getOrDefault(focalId, Collections.emptyList());
+        int totalD1 = degree1Children.size();
+        int totalPages = Math.max(1, (int) Math.ceil((double) totalD1 / degree1PageSize));
+        int page = Math.max(0, Math.min(degree1Page, totalPages - 1));
+        int startIdx = page * degree1PageSize;
+        int endIdx = Math.min(startIdx + degree1PageSize, totalD1);
+
+        for (int i = startIdx; i < endIdx; i++) {
+            visible.add(degree1Children.get(i));
+        }
+
+        // Degree-2+: per visible parent, include up to degree2PageSize children (capped)
+        int budgetRemaining = MAX_VISIBLE_NODES - visible.size();
+        for (int d = 2; d <= maxDegree && budgetRemaining > 0; d++) {
+            final int prevDegree = d - 1;
+            List<String> parents = nodeDegrees.entrySet().stream()
+                    .filter(e -> e.getValue() == prevDegree && visible.contains(e.getKey()))
+                    .map(Map.Entry::getKey)
+                    .collect(Collectors.toList());
+
+            for (String parentId : parents) {
+                if (budgetRemaining <= 0) break;
+                List<String> children = childrenOf.getOrDefault(parentId, Collections.emptyList());
+                for (int i = 0; i < Math.min(children.size(), degree2PageSize) && budgetRemaining > 0; i++) {
+                    String childId = children.get(i);
+                    if (visible.add(childId)) {
+                        budgetRemaining--;
+                    }
+                }
+            }
+        }
+
+        return visible;
+    }
+
+    private Map<String, Integer> computeDegreeFromFocal(String focalId, Map<String, Integer> nodeDegrees) {
+        int focalDegFromRoot = nodeDegrees.getOrDefault(focalId, 0);
+        Map<String, Integer> result = new LinkedHashMap<>();
+        for (Map.Entry<String, Integer> entry : nodeDegrees.entrySet()) {
+            result.put(entry.getKey(), Math.abs(entry.getValue() - focalDegFromRoot));
+        }
+        return result;
+    }
+
+    // ── Build nodes with degree-from-focal ──
+
+    private List<NodeDTO> buildNodesWithDegree(List<String> idList, Map<String, Integer> degreeFromFocal) {
+        Map<String, RetailCustomer> retailMap = findInChunks(idList,
+                retailCustomerRepository::findByCustomerNumberIn)
+                .stream().collect(Collectors.toMap(RetailCustomer::getCustomerNumber, r -> r));
+
+        Map<String, CorporateCustomer> corporateMap = findInChunks(idList,
+                corporateCustomerRepository::findByCustomerNumberIn)
+                .stream().collect(Collectors.toMap(CorporateCustomer::getCustomerNumber, c -> c));
+
+        Map<String, NonDepositorRetailCustomer> nonDepRetailMap = findInChunks(idList,
+                nonDepositorRetailRepository::findByCustomerNumberIn)
+                .stream().collect(Collectors.toMap(NonDepositorRetailCustomer::getCustomerNumber, r -> r));
+
+        Map<String, NonDepositorCorporateCustomer> nonDepCorpMap = findInChunks(idList,
+                nonDepositorCorporateRepository::findByCustomerNumberIn)
+                .stream().collect(Collectors.toMap(NonDepositorCorporateCustomer::getCustomerNumber, c -> c));
+
+        List<NodeDTO> nodes = new ArrayList<>(idList.size());
+        for (String id : idList) {
+            NodeDTO node = resolveNode(id, retailMap, corporateMap, nonDepRetailMap, nonDepCorpMap);
+            node.setDegree(degreeFromFocal.getOrDefault(id, -1));
+            nodes.add(node);
+        }
+        return nodes;
+    }
+
+    // ── Build links for visible nodes only (with type filtering) ──
+
+    private List<LinkDTO> buildLinksForVisibleNodes(Set<String> visibleNodeIds, Set<String> allowedLinkTypes) {
+        List<String> visibleList = new ArrayList<>(visibleNodeIds);
+
+        // Fetch relationships between visible nodes
+        List<RelatedParty> allRelationships = findInChunks(visibleList,
                 relatedPartyRepository::findByCustomerNumberIn)
                 .stream()
-                .filter(rp -> visited.contains(rp.getRelatedPartyNumber()))
+                .filter(rp -> visibleNodeIds.contains(rp.getRelatedPartyNumber()))
                 .collect(Collectors.toList());
 
-        // Joint holders (2 batched queries instead of N+1)
-        List<CustomerAccountRelationship> allCarRels = findInChunks(visitedList,
+        // Joint holders
+        List<CustomerAccountRelationship> allCarRels = findInChunks(visibleList,
                 customerAccountRelationshipRepository::findByCustomerNumberIn);
 
         Set<String> jointAccountNumbers = allCarRels.stream()
@@ -100,55 +286,76 @@ public class GraphService {
                 : findInChunks(new ArrayList<>(jointAccountNumbers),
                         customerAccountRelationshipRepository::findByAccountNumberIn);
 
-        // Node details (4 chunked queries)
-        List<NodeDTO> nodes = buildNodes(visitedList);
+        // Build links with type filtering
+        return buildLinks(allRelationships, jointHolderRels, visibleNodeIds, allowedLinkTypes);
+    }
 
-        // Build links
-        List<LinkDTO> links = buildLinks(allRelationships, jointHolderRels, visited);
+    // ── Link type filtering helpers ──
 
-        // Compute meta
-        Map<String, Integer> degreeDistribution = new LinkedHashMap<>();
-        for (int d = 1; d <= maxDegree; d++) {
-            int count = 0;
-            for (Integer deg : nodeDegrees.values()) {
-                if (deg == d) count++;
-            }
-            if (count > 0) {
-                degreeDistribution.put(String.valueOf(d), count);
-            }
+    private Set<CounterPartyType> mapLinkTypesToCounterPartyTypes(Set<String> linkTypes) {
+        if (linkTypes == null || linkTypes.isEmpty()) return null;
+        Set<CounterPartyType> result = new HashSet<>();
+        if (linkTypes.contains("personal-relationship")) result.add(CounterPartyType.CPT_PERSREL);
+        if (linkTypes.contains("authorized-representative")) result.add(CounterPartyType.CPT_AUTHREP);
+        if (linkTypes.contains("authorized-signatory")) {
+            result.add(CounterPartyType.CPT_AUTHSIG);
+            result.add(CounterPartyType.CPT_DIRECTOR);
+            result.add(CounterPartyType.CPT_OFFICER);
         }
+        if (linkTypes.contains("beneficial-owner")) result.add(CounterPartyType.CPT_BENOWNER);
+        // Any PERSREL subtype maps back to CPT_PERSREL
+        Set<String> persrelSubtypes = Set.of(
+                "RT-PER", "RT-BUSASSOC", "RT-ATTORNEY", "RT-CHILD",
+                "RT-GUARDIAN", "RT-PARENT", "RT-PARTNER", "RT-RELATIVE",
+                "RT-SPOUSE", "RT-WARD");
+        for (String subtype : persrelSubtypes) {
+            if (linkTypes.contains(subtype)) result.add(CounterPartyType.CPT_PERSREL);
+        }
+        // BIZREL and its subtypes map back to CPT_BIZREL
+        if (linkTypes.contains("business-relationship")
+                || linkTypes.contains("business-client") || linkTypes.contains("business-vendor")
+                || linkTypes.contains("business-partner") || linkTypes.contains("business-employer")
+                || linkTypes.contains("business-colleague")) {
+            result.add(CounterPartyType.CPT_BIZREL);
+        }
+        Set<String> bizrelSubtypes = Set.of("BRT_JV", "BRT_S", "BRT_C");
+        for (String subtype : bizrelSubtypes) {
+            if (linkTypes.contains(subtype)) result.add(CounterPartyType.CPT_BIZREL);
+        }
+        return result;
+    }
 
-        MetaDTO meta = MetaDTO.builder()
-                .totalNodes(nodes.size())
-                .totalLinks(links.size())
-                .maxDepth(maxDegree)
-                .degreeDistribution(degreeDistribution)
-                .build();
+    private boolean isJointHolderType(String linkType, Set<String> allowedTypes) {
+        if (allowedTypes == null) return true;
+        return allowedTypes.contains(linkType);
+    }
 
-        long totalTime = System.currentTimeMillis() - start;
-        log.debug("Graph built: {} nodes, {} links in {}ms (BFS={}ms, fetch={}ms)",
-                nodes.size(), links.size(), totalTime, bfsTime, totalTime - bfsTime);
-
+    private GraphResponse buildEmptyResponse(String rootCustomer, String focalCustomer, int maxDegree) {
         return GraphResponse.builder()
                 .version("1.0")
                 .generatedAt(LocalDateTime.now().format(DateTimeFormatter.ISO_DATE_TIME))
                 .rootCustomer(rootCustomer)
-                .nodes(nodes)
-                .links(links)
-                .meta(meta)
+                .nodes(Collections.emptyList())
+                .links(Collections.emptyList())
+                .meta(MetaDTO.builder()
+                        .totalNodes(0)
+                        .totalLinks(0)
+                        .maxDepth(maxDegree)
+                        .degreeDistribution(Collections.emptyMap())
+                        .totalReachable(0)
+                        .degree1Total(0)
+                        .degree1TotalPages(0)
+                        .degree1CurrentPage(0)
+                        .focalCustomer(focalCustomer)
+                        .build())
                 .build();
     }
 
-    /**
-     * Splits IDs into chunks of <=999 to avoid Oracle ORA-01795.
-     */
+    // ── Chunked query helper ──
+
     private <T> List<T> findInChunks(List<String> ids, Function<List<String>, List<T>> finder) {
-        if (ids.isEmpty()) {
-            return Collections.emptyList();
-        }
-        if (ids.size() <= ORACLE_IN_LIMIT) {
-            return finder.apply(ids);
-        }
+        if (ids.isEmpty()) return Collections.emptyList();
+        if (ids.size() <= ORACLE_IN_LIMIT) return finder.apply(ids);
         List<T> result = new ArrayList<>(ids.size());
         for (int i = 0; i < ids.size(); i += ORACLE_IN_LIMIT) {
             int end = Math.min(i + ORACLE_IN_LIMIT, ids.size());
@@ -156,6 +363,8 @@ public class GraphService {
         }
         return result;
     }
+
+    // ── Node resolution ──
 
     private List<NodeDTO> buildNodes(List<String> idList) {
         Map<String, RetailCustomer> retailMap = findInChunks(idList,
@@ -284,9 +493,18 @@ public class GraphService {
         return meta;
     }
 
+    // ── Link building ──
+
     private List<LinkDTO> buildLinks(List<RelatedParty> relationships,
                                      List<CustomerAccountRelationship> jointRels,
                                      Set<String> visitedNodes) {
+        return buildLinks(relationships, jointRels, visitedNodes, null);
+    }
+
+    private List<LinkDTO> buildLinks(List<RelatedParty> relationships,
+                                     List<CustomerAccountRelationship> jointRels,
+                                     Set<String> visitedNodes,
+                                     Set<String> allowedLinkTypes) {
         List<LinkDTO> links = new ArrayList<>();
         Set<String> seenLinks = new HashSet<>();
 
@@ -296,6 +514,12 @@ public class GraphService {
             if (!visitedNodes.contains(source) || !visitedNodes.contains(target)) continue;
 
             String linkType = mapCounterPartyTypeToLinkType(rp.getRelatedPartyType(), rp.getRelationshipType());
+
+            // Filter by allowed types if specified
+            if (allowedLinkTypes != null && !allowedLinkTypes.isEmpty() && !allowedLinkTypes.contains(linkType)) {
+                continue;
+            }
+
             String pairKey = source.compareTo(target) < 0 ? source + "::" + target : target + "::" + source;
             String dedupKey = pairKey + "::" + linkType;
             if (seenLinks.contains(dedupKey)) continue;
@@ -314,40 +538,50 @@ public class GraphService {
         }
 
         // Joint holder links
-        Map<String, List<CustomerAccountRelationship>> byAccount = jointRels.stream()
-                .collect(Collectors.groupingBy(CustomerAccountRelationship::getAccountNumber));
+        boolean includeJointOr = allowedLinkTypes == null || allowedLinkTypes.isEmpty()
+                || allowedLinkTypes.contains("joint-holder-or");
+        boolean includeJointAnd = allowedLinkTypes == null || allowedLinkTypes.isEmpty()
+                || allowedLinkTypes.contains("joint-holder-and");
 
-        for (Map.Entry<String, List<CustomerAccountRelationship>> entry : byAccount.entrySet()) {
-            List<CustomerAccountRelationship> holders = entry.getValue();
-            if (holders.size() < 2) continue;
+        if (includeJointOr || includeJointAnd) {
+            Map<String, List<CustomerAccountRelationship>> byAccount = jointRels.stream()
+                    .collect(Collectors.groupingBy(CustomerAccountRelationship::getAccountNumber));
 
-            String jointType = holders.get(0).getJoinHolderType();
-            String linkType = "OR".equalsIgnoreCase(jointType) ? "joint-holder-or" : "joint-holder-and";
+            for (Map.Entry<String, List<CustomerAccountRelationship>> entry : byAccount.entrySet()) {
+                List<CustomerAccountRelationship> holders = entry.getValue();
+                if (holders.size() < 2) continue;
 
-            for (int i = 0; i < holders.size(); i++) {
-                for (int j = i + 1; j < holders.size(); j++) {
-                    String a = holders.get(i).getCustomerNumber();
-                    String b = holders.get(j).getCustomerNumber();
-                    if (!visitedNodes.contains(a) || !visitedNodes.contains(b)) continue;
+                String jointType = holders.get(0).getJoinHolderType();
+                String linkType = "OR".equalsIgnoreCase(jointType) ? "joint-holder-or" : "joint-holder-and";
 
-                    String pairKey = a.compareTo(b) < 0 ? a + "::" + b : b + "::" + a;
-                    String dedupKey = pairKey + "::" + linkType;
-                    if (seenLinks.contains(dedupKey)) continue;
-                    seenLinks.add(dedupKey);
+                if ("joint-holder-or".equals(linkType) && !includeJointOr) continue;
+                if ("joint-holder-and".equals(linkType) && !includeJointAnd) continue;
 
-                    Map<String, String> meta = new LinkedHashMap<>();
-                    meta.put("accountRef", entry.getKey());
+                for (int i = 0; i < holders.size(); i++) {
+                    for (int j = i + 1; j < holders.size(); j++) {
+                        String a = holders.get(i).getCustomerNumber();
+                        String b = holders.get(j).getCustomerNumber();
+                        if (!visitedNodes.contains(a) || !visitedNodes.contains(b)) continue;
 
-                    links.add(LinkDTO.builder()
-                            .source(a)
-                            .target(b)
-                            .type(linkType)
-                            .strength(0.7)
-                            .since(holders.get(i).getCreatedDate() != null
-                                    ? holders.get(i).getCreatedDate().format(DateTimeFormatter.ISO_DATE)
-                                    : null)
-                            .metadata(meta)
-                            .build());
+                        String pairKey = a.compareTo(b) < 0 ? a + "::" + b : b + "::" + a;
+                        String dedupKey = pairKey + "::" + linkType;
+                        if (seenLinks.contains(dedupKey)) continue;
+                        seenLinks.add(dedupKey);
+
+                        Map<String, String> meta = new LinkedHashMap<>();
+                        meta.put("accountRef", entry.getKey());
+
+                        links.add(LinkDTO.builder()
+                                .source(a)
+                                .target(b)
+                                .type(linkType)
+                                .strength(0.7)
+                                .since(holders.get(i).getCreatedDate() != null
+                                        ? holders.get(i).getCreatedDate().format(DateTimeFormatter.ISO_DATE)
+                                        : null)
+                                .metadata(meta)
+                                .build());
+                    }
                 }
             }
         }
@@ -356,6 +590,10 @@ public class GraphService {
     }
 
     private String mapCounterPartyTypeToLinkType(CounterPartyType type, String relationshipType) {
+        // Prefer the specific subtype when available
+        if (relationshipType != null && !relationshipType.isEmpty()) {
+            return relationshipType;
+        }
         switch (type) {
             case CPT_PERSREL:
                 return "personal-relationship";
@@ -368,10 +606,7 @@ public class GraphService {
             case CPT_OFFICER:
                 return "authorized-signatory";
             case CPT_BIZREL:
-                if (relationshipType != null && !relationshipType.isEmpty()) {
-                    return relationshipType;
-                }
-                return "business-client";
+                return "business-relationship";
             default:
                 return "personal-relationship";
         }
@@ -381,7 +616,6 @@ public class GraphService {
         if (rp.getRelatedPartyType() == CounterPartyType.CPT_BENOWNER && rp.getBenownerOwnership() != null) {
             return rp.getBenownerOwnership().doubleValue() / 100.0;
         }
-        // Deterministic strength based on source+target hash (cache-friendly)
         int hash = (rp.getCustomerNumber() + rp.getRelatedPartyNumber()).hashCode();
         return 0.5 + (Math.abs(hash) % 40) / 100.0;
     }

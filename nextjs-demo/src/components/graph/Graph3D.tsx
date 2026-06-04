@@ -19,6 +19,7 @@ interface Graph3DProps {
     strength: number;
   }>;
   rootId: string;
+  focalId: string;
   degrees: Map<string, number> | null;
   theme: ThemeMode;
   showLabels: boolean;
@@ -29,6 +30,7 @@ interface Graph3DProps {
   filteredLinkPairs: { linkPairs: Set<string>; nodeIds: Set<string> } | null;
   searchResults: Array<{ id: string }>;
   onNodeClick: (node: CustomerNode) => void;
+  onNodeDoubleClick?: (node: CustomerNode) => void;
   onNodeHover: (node: CustomerNode | null, x: number, y: number) => void;
   onBackgroundClick: () => void;
   getColor: (typeId: string, theme: ThemeMode) => string;
@@ -79,12 +81,6 @@ if (typeof window !== "undefined") {
     lastMouseX3D = e.clientX;
     lastMouseY3D = e.clientY;
   });
-  window.addEventListener("touchstart", (e) => {
-    if (e.touches.length > 0) {
-      lastMouseX3D = e.touches[0].clientX;
-      lastMouseY3D = e.touches[0].clientY;
-    }
-  }, { passive: true });
 }
 
 const SIZE_SCALE = 1.8;
@@ -93,6 +89,7 @@ export default function Graph3D({
   nodes,
   links,
   rootId,
+  focalId,
   degrees,
   theme,
   showLabels,
@@ -103,6 +100,7 @@ export default function Graph3D({
   filteredLinkPairs,
   searchResults,
   onNodeClick,
+  onNodeDoubleClick,
   onNodeHover,
   onBackgroundClick,
   getColor,
@@ -110,10 +108,24 @@ export default function Graph3D({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const graphRef = useRef<any>(null);
   const hasZoomedRef = useRef(false);
+  const lastClickTimeRef = useRef(0);
+  const lastClickNodeRef = useRef<string | null>(null);
 
   useEffect(() => {
     hasZoomedRef.current = false;
   }, [nodes]);
+
+  // Pre-compute connection counts (O(E) instead of O(N*E))
+  const connectionCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const l of links) {
+      const src = typeof l.source === "string" ? l.source : String(l.source);
+      const tgt = typeof l.target === "string" ? l.target : String(l.target);
+      counts.set(src, (counts.get(src) ?? 0) + 1);
+      counts.set(tgt, (counts.get(tgt) ?? 0) + 1);
+    }
+    return counts;
+  }, [links]);
 
   const graphData = useMemo(
     () => ({
@@ -121,16 +133,12 @@ export default function Graph3D({
         ...n,
         __degree: degrees?.get(n.id) ?? -1,
         __isRoot: n.id === rootId,
-        __connectionCount: links.filter(
-          (l) =>
-            (typeof l.source === "string" ? l.source : String(l.source)) ===
-              n.id ||
-            (typeof l.target === "string" ? l.target : String(l.target)) === n.id
-        ).length,
+        __isFocal: n.id === focalId,
+        __connectionCount: connectionCounts.get(n.id) ?? 0,
       })),
       links: links.map((l) => ({ ...l })),
     }),
-    [nodes, links, degrees, rootId]
+    [nodes, links, degrees, rootId, focalId, connectionCounts]
   );
 
   const searchIds = new Set(searchResults.map((r) => r.id));
@@ -139,6 +147,7 @@ export default function Graph3D({
     (node: NodeObject3D) => {
       const degree = (node.__degree as number) ?? -1;
       const isRoot = node.__isRoot as boolean;
+      const isFocal = node.__isFocal as boolean;
       const connectionCount = (node.__connectionCount as number) ?? 0;
       const nodeId = node.id;
       const avatarUrl = node.avatar as string | undefined;
@@ -148,7 +157,6 @@ export default function Graph3D({
         : false;
 
       const isSelected = nodeId === selectedNodeId;
-      const isNeighbor = highlightedNeighbors.has(nodeId);
       const isSearchMatch = searchIds.has(nodeId);
 
       const size = getNodeSize(connectionCount, isRoot) * SIZE_SCALE;
@@ -166,7 +174,6 @@ export default function Graph3D({
 
       const group = new THREE.Group();
 
-      // Avatar sprite inside the crystal ball (always faces camera)
       if (avatarUrl) {
         const texture = loadTexture(avatarUrl);
         const avatarRadius = size * 0.32;
@@ -179,7 +186,6 @@ export default function Graph3D({
         group.add(sprite);
       }
 
-      // Crystal ball outer shell
       const crystalGeo = new THREE.SphereGeometry(size * 0.5, 24, 24);
       const crystalMat = new THREE.MeshPhongMaterial({
         color: new THREE.Color(color),
@@ -191,7 +197,6 @@ export default function Graph3D({
       });
       group.add(new THREE.Mesh(crystalGeo, crystalMat));
 
-      // Specular highlight dot (simulates light reflection)
       const highlightGeo = new THREE.SphereGeometry(size * 0.09, 8, 8);
       const highlightMat = new THREE.MeshBasicMaterial({
         color: 0xffffff,
@@ -208,6 +213,16 @@ export default function Graph3D({
           color: new THREE.Color(color),
           transparent: true,
           opacity: 0.25,
+        });
+        group.add(new THREE.Mesh(glowGeometry, glowMaterial));
+      }
+
+      if (isFocal && !isRoot) {
+        const glowGeometry = new THREE.SphereGeometry(size * 0.65, 16, 16);
+        const glowMaterial = new THREE.MeshBasicMaterial({
+          color: new THREE.Color(theme === "dark" ? "#34d399" : "#059669"),
+          transparent: true,
+          opacity: 0.2,
         });
         group.add(new THREE.Mesh(glowGeometry, glowMaterial));
       }
@@ -241,6 +256,36 @@ export default function Graph3D({
       return group;
     },
     [theme, selectedNodeId, highlightedNeighbors, searchIds, filteredLinkPairs]
+  );
+
+  const handleNodeClick = useCallback(
+    (node: NodeObject3D) => {
+      const customerNode: CustomerNode = {
+        id: node.id,
+        name: (node.name as string) ?? node.id,
+        email: node.email as string | undefined,
+        avatar: node.avatar as string | undefined,
+        type: (node.type as "retail" | "commercial") ?? "retail",
+        tags: node.tags as string[] | undefined,
+        metadata: node.metadata as Record<string, string> | undefined,
+      };
+
+      const now = Date.now();
+      if (
+        onNodeDoubleClick &&
+        lastClickNodeRef.current === node.id &&
+        now - lastClickTimeRef.current < 350
+      ) {
+        lastClickTimeRef.current = 0;
+        lastClickNodeRef.current = null;
+        onNodeDoubleClick(customerNode);
+      } else {
+        lastClickTimeRef.current = now;
+        lastClickNodeRef.current = node.id;
+        onNodeClick(customerNode);
+      }
+    },
+    [onNodeClick, onNodeDoubleClick]
   );
 
   return (
@@ -288,18 +333,7 @@ export default function Graph3D({
       }}
       linkOpacity={0.4}
       linkDirectionalParticles={0}
-      onNodeClick={(node) => {
-        const n = node as unknown as CustomerNode & { id: string };
-        onNodeClick({
-          id: n.id,
-          name: (n.name as string) ?? n.id,
-          email: n.email,
-          avatar: n.avatar,
-          type: n.type ?? "retail",
-          tags: n.tags,
-          metadata: n.metadata,
-        });
-      }}
+      onNodeClick={handleNodeClick}
       onNodeHover={(node) => {
         if (!node) {
           onNodeHover(null, 0, 0);

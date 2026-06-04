@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
+
+    <changeSet id="000-drop-all" author="system">
+        <preConditions onFail="MARK_RAN">
+            <or>
+                <tableExists tableName="MB_RELATED_PARTIES"/>
+                <tableExists tableName="MB_CUSTOMER_ACCOUNT_RELATIONSHIP"/>
+                <tableExists tableName="MB_ACCOUNT_MASTER"/>
+                <tableExists tableName="MB_NON_DEPOSITOR_CORPORATE"/>
+                <tableExists tableName="MB_NON_DEPOSITOR_RETAIL"/>
+                <tableExists tableName="MB_COMMERCIAL_MASTER"/>
+                <tableExists tableName="MB_CUSTOMER_MASTER"/>
+            </or>
+        </preConditions>
+        <sql>
+            DROP TABLE MB_RELATED_PARTIES CASCADE CONSTRAINTS
+        </sql>
+        <sql>
+            DROP TABLE MB_CUSTOMER_ACCOUNT_RELATIONSHIP CASCADE CONSTRAINTS
+        </sql>
+        <sql>
+            DROP TABLE MB_ACCOUNT_MASTER CASCADE CONSTRAINTS
+        </sql>
+        <sql>
+            DROP TABLE MB_NON_DEPOSITOR_CORPORATE CASCADE CONSTRAINTS
+        </sql>
+        <sql>
+            DROP TABLE MB_NON_DEPOSITOR_RETAIL CASCADE CONSTRAINTS
+        </sql>
+        <sql>
+            DROP TABLE MB_COMMERCIAL_MASTER CASCADE CONSTRAINTS
+        </sql>
+        <sql>
+            DROP TABLE MB_CUSTOMER_MASTER CASCADE CONSTRAINTS
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

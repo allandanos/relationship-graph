@@ -39,7 +39,7 @@ export default function RelationshipTable({
   rootCustomer?: string;
 }) {
   const { payload, graph, degrees, getNodeDegree, loading, error } =
-    useGraphData(rootCustomer);
+    useGraphData({ rootCustomer, maxDegree: 5 });
   const { theme, toggleTheme } = useTheme();
   const config = useRelationshipConfig();
   const { isMobile } = useBreakpoint();

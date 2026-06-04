@@ -18,4 +18,5 @@ public class NodeDTO {
     private String type;
     private List<String> tags;
     private Map<String, String> metadata;
+    private Integer degree;
 }

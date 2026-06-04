@@ -27,4 +27,11 @@ public interface RelatedPartyRepository extends JpaRepository<RelatedParty, Rela
 
     @Query("SELECT rp.customerNumber, rp.relatedPartyNumber FROM RelatedParty rp WHERE rp.relatedPartyNumber IN :ids")
     List<Object[]> findIdPairsByRelatedPartyNumberIn(@Param("ids") List<String> ids);
+
+    // Filtered variants for relationship type filtering during BFS
+    @Query("SELECT rp.customerNumber, rp.relatedPartyNumber FROM RelatedParty rp WHERE rp.customerNumber IN :ids AND rp.relatedPartyType IN :allowedTypes")
+    List<Object[]> findIdPairsByCustomerNumberInAndTypeIn(@Param("ids") List<String> ids, @Param("allowedTypes") List<CounterPartyType> allowedTypes);
+
+    @Query("SELECT rp.customerNumber, rp.relatedPartyNumber FROM RelatedParty rp WHERE rp.relatedPartyNumber IN :ids AND rp.relatedPartyType IN :allowedTypes")
+    List<Object[]> findIdPairsByRelatedPartyNumberInAndTypeIn(@Param("ids") List<String> ids, @Param("allowedTypes") List<CounterPartyType> allowedTypes);
 }

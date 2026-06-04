@@ -31,6 +31,7 @@ export interface CustomerNode {
   type: CustomerType;
   tags?: string[];
   metadata?: Record<string, string>;
+  degree?: number;
 }
 
 export interface RelationshipLink {
@@ -47,6 +48,11 @@ export interface GraphMeta {
   totalLinks: number;
   maxDepth: number;
   degreeDistribution: Record<string, number>;
+  totalReachable: number;
+  degree1Total: number;
+  degree1TotalPages: number;
+  degree1CurrentPage: number;
+  focalCustomer: string;
 }
 
 export interface GraphPayload {
