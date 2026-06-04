@@ -13,14 +13,8 @@ export interface RelationshipTypeConfig {
   };
 }
 
-export interface RelationshipCategoryConfig {
-  id: string;
-  label: string;
-  types: RelationshipTypeConfig[];
-}
-
 export interface RelationshipTypesConfig {
-  categories: RelationshipCategoryConfig[];
+  types: RelationshipTypeConfig[];
 }
 
 export interface CustomerNode {
@@ -53,6 +47,7 @@ export interface GraphMeta {
   degree1TotalPages: number;
   degree1CurrentPage: number;
   focalCustomer: string;
+  focalPath: string[];
 }
 
 export interface GraphPayload {

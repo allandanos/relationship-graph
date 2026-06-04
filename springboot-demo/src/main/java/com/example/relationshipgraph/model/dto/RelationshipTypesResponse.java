@@ -9,15 +9,7 @@ import java.util.List;
 @Data
 @Builder
 public class RelationshipTypesResponse {
-    private List<CategoryDTO> categories;
-
-    @Data
-    @Builder
-    public static class CategoryDTO {
-        private String id;
-        private String label;
-        private List<TypeDTO> types;
-    }
+    private List<TypeDTO> types;
 
     @Data
     @Builder

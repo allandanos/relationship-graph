@@ -1,5 +1,5 @@
 
-import { useState, useCallback, useMemo, useRef, lazy, Suspense } from "react";
+import { useState, useCallback, useMemo, useRef, useEffect, lazy, Suspense } from "react";
 
 import type {
   ViewMode,
@@ -86,13 +86,8 @@ export default function RelationshipGraph({
     prevPage,
     setDegree1PageSize,
     setDegree2PageSize,
+    syncBreadcrumbFromServer,
   } = useFocusNavigation(rootCustomer);
-
-  const focalName = useMemo(() => {
-    if (isFocusedOnRoot) return "";
-    // Get name from breadcrumb end or focal
-    return breadcrumb.length > 0 ? breadcrumb[breadcrumb.length - 1].name : "";
-  }, [isFocusedOnRoot, breadcrumb]);
 
   // Build API params from navigation state
   const apiParams = useMemo(
@@ -124,6 +119,24 @@ export default function RelationshipGraph({
   // Fetch paginated graph data from backend
   const { payload, graph, degrees, getNodeDegree, loading, error } =
     useGraphData(apiParams);
+
+  // Sync breadcrumb from server-provided focalPath
+  useEffect(() => {
+    if (!payload?.meta?.focalPath || isFocusedOnRoot) return;
+    const nodeNames = new Map<string, string>();
+    for (const n of payload.nodes) {
+      nodeNames.set(n.id, n.name);
+    }
+    syncBreadcrumbFromServer(payload.meta.focalPath, nodeNames);
+  }, [payload?.meta?.focalPath, isFocusedOnRoot, syncBreadcrumbFromServer]);
+
+  const focalName = useMemo(() => {
+    if (isFocusedOnRoot) return "";
+    if (graph && focalId) {
+      return graph.getNodeAttributes(focalId)?.name ?? focalId;
+    }
+    return "";
+  }, [isFocusedOnRoot, graph, focalId]);
 
   const { query, results, search, clear } = useGraphSearch(graph);
   const [hoveredInfo, setHoveredInfo] = useState<HoveredInfo | null>(null);

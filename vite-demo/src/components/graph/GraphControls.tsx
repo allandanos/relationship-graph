@@ -83,7 +83,7 @@ export default function GraphControls({
   setDegree2PageSize,
 }: GraphControlsProps) {
   const isDark = theme === "dark";
-  const { allTypes, categories, getColor, getLabel } = config;
+  const { allTypes, types, getColor, getLabel } = config;
   const { isMobile } = useBreakpoint();
   const [mobileExpanded, setMobileExpanded] = useState(false);
 
@@ -697,168 +697,103 @@ export default function GraphControls({
           </button>
         </div>
 
-        {categories.map((group, gi) => {
-          const groupTypeIds = group.types.map((t) => t.id);
-          const allGroupActive = groupTypeIds.every((t) =>
-            activeTypes.has(t)
-          );
-          const someGroupActive = groupTypeIds.some((t) =>
-            activeTypes.has(t)
-          );
-
-          return (
-            <div key={group.id} style={gi > 0 ? { marginTop: 8 } : {}}>
-              <div
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: 4,
+          }}
+        >
+          {types.map((typeConfig) => {
+            const type = typeConfig.id;
+            const isActive = activeTypes.has(type);
+            return (
+              <button
+                key={type}
+                onClick={() => {
+                  const next = new Set(activeTypes);
+                  if (next.has(type)) {
+                    next.delete(type);
+                  } else {
+                    next.add(type);
+                  }
+                  onActiveTypesChange(next);
+                }}
                 style={{
                   display: "flex",
-                  justifyContent: "space-between",
                   alignItems: "center",
-                  marginBottom: 4,
-                  paddingTop: gi > 0 ? 6 : 0,
-                  borderTop:
-                    gi > 0
-                      ? `1px solid ${isDark ? "rgba(148,163,184,0.1)" : "rgba(0,0,0,0.06)"}`
-                      : "none",
+                  gap: 5,
+                  padding: isMobile ? "6px 10px" : "4px 8px",
+                  borderRadius: 6,
+                  border: `1px solid ${
+                    isActive
+                      ? getColor(type, theme)
+                      : isDark
+                        ? "rgba(148,163,184,0.15)"
+                        : "rgba(0,0,0,0.08)"
+                  }`,
+                  background: isActive
+                    ? isDark
+                      ? `${getColor(type, theme)}22`
+                      : `${getColor(type, theme)}18`
+                    : "transparent",
+                  cursor: "pointer",
+                  transition: "all 0.15s ease",
                 }}
               >
+                <div
+                  style={{
+                    width: 12,
+                    height: 12,
+                    borderRadius: 3,
+                    border: isActive
+                      ? "none"
+                      : `1.5px solid ${isDark ? "rgba(148,163,184,0.3)" : "rgba(0,0,0,0.15)"}`,
+                    background: isActive
+                      ? getColor(type, theme)
+                      : "transparent",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  {isActive && (
+                    <svg
+                      width="8"
+                      height="8"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                    >
+                      <path
+                        d="M2 6L5 9L10 3"
+                        stroke="white"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
+                </div>
                 <span
                   style={{
-                    fontSize: 10,
-                    fontWeight: 600,
-                    color: isDark ? "#64748b" : "#94a3b8",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.8px",
+                    fontSize: isMobile ? 12 : 11,
+                    color: isActive
+                      ? isDark
+                        ? "#e2e8f0"
+                        : "#1e293b"
+                      : isDark
+                        ? "#64748b"
+                        : "#94a3b8",
+                    fontWeight: isActive ? 500 : 400,
                   }}
                 >
-                  {group.label}
+                  {getLabel(type)}
                 </span>
-                <button
-                  onClick={() => {
-                    const next = new Set(activeTypes);
-                    if (allGroupActive) {
-                      groupTypeIds.forEach((t) => next.delete(t));
-                    } else {
-                      groupTypeIds.forEach((t) => next.add(t));
-                    }
-                    onActiveTypesChange(next);
-                  }}
-                  style={{
-                    fontSize: 10,
-                    fontWeight: 500,
-                    color: isDark ? "#60a5fa" : "#3b82f6",
-                    background: "none",
-                    border: "none",
-                    cursor: "pointer",
-                    padding: 0,
-                  }}
-                >
-                  {allGroupActive
-                    ? "Clear"
-                    : someGroupActive
-                      ? "Clear"
-                      : "Select"}
-                </button>
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: 4,
-                }}
-              >
-                {group.types.map((typeConfig) => {
-                  const type = typeConfig.id;
-                  const isActive = activeTypes.has(type);
-                  return (
-                    <button
-                      key={type}
-                      onClick={() => {
-                        const next = new Set(activeTypes);
-                        if (next.has(type)) {
-                          next.delete(type);
-                        } else {
-                          next.add(type);
-                        }
-                        onActiveTypesChange(next);
-                      }}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 5,
-                        padding: isMobile ? "6px 10px" : "4px 8px",
-                        borderRadius: 6,
-                        border: `1px solid ${
-                          isActive
-                            ? getColor(type, theme)
-                            : isDark
-                              ? "rgba(148,163,184,0.15)"
-                              : "rgba(0,0,0,0.08)"
-                        }`,
-                        background: isActive
-                          ? isDark
-                            ? `${getColor(type, theme)}22`
-                            : `${getColor(type, theme)}18`
-                          : "transparent",
-                        cursor: "pointer",
-                        transition: "all 0.15s ease",
-                      }}
-                    >
-                      <div
-                        style={{
-                          width: 12,
-                          height: 12,
-                          borderRadius: 3,
-                          border: isActive
-                            ? "none"
-                            : `1.5px solid ${isDark ? "rgba(148,163,184,0.3)" : "rgba(0,0,0,0.15)"}`,
-                          background: isActive
-                            ? getColor(type, theme)
-                            : "transparent",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          flexShrink: 0,
-                        }}
-                      >
-                        {isActive && (
-                          <svg
-                            width="8"
-                            height="8"
-                            viewBox="0 0 12 12"
-                            fill="none"
-                          >
-                            <path
-                              d="M2 6L5 9L10 3"
-                              stroke="white"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        )}
-                      </div>
-                      <span
-                        style={{
-                          fontSize: isMobile ? 12 : 11,
-                          color: isActive
-                            ? isDark
-                              ? "#e2e8f0"
-                              : "#1e293b"
-                            : isDark
-                              ? "#64748b"
-                              : "#94a3b8",
-                          fontWeight: isActive ? 500 : 400,
-                        }}
-                      >
-                        {getLabel(type)}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
+              </button>
+            );
+          })}
+        </div>
       </div>
     </>
   );

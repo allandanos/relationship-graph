@@ -3,6 +3,7 @@ package com.example.relationshipgraph.model.dto;
 import lombok.Builder;
 import lombok.Data;
 
+import java.util.List;
 import java.util.Map;
 
 @Data
@@ -17,4 +18,5 @@ public class MetaDTO {
     private int degree1TotalPages;
     private int degree1CurrentPage;
     private String focalCustomer;
+    private List<String> focalPath;
 }

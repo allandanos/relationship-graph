@@ -71,10 +71,14 @@ public class GraphService {
         );
 
         // Ensure path from root to focal is always visible (trace BFS tree)
+        List<String> focalPath = new ArrayList<>();
+        focalPath.add(rootCustomer);
         if (!focalCustomer.equals(rootCustomer)) {
             Map<String, String> rootParentOf = rootBfs.getParentOf();
+            LinkedList<String> pathFromFocal = new LinkedList<>();
             String current = focalCustomer;
             while (current != null && !current.equals(rootCustomer)) {
+                pathFromFocal.addFirst(current);
                 String parent = rootParentOf.get(current);
                 if (parent != null) {
                     visibleNodeIds.add(parent);
@@ -83,6 +87,7 @@ public class GraphService {
                     break;
                 }
             }
+            focalPath.addAll(pathFromFocal);
         }
 
         // Pagination metadata (from focal BFS tree)
@@ -134,6 +139,7 @@ public class GraphService {
                 .degree1TotalPages(degree1TotalPages)
                 .degree1CurrentPage(clampedPage)
                 .focalCustomer(focalCustomer)
+                .focalPath(focalPath)
                 .build();
 
         long totalTime = System.currentTimeMillis() - start;
@@ -515,8 +521,9 @@ public class GraphService {
 
             String linkType = mapCounterPartyTypeToLinkType(rp.getRelatedPartyType(), rp.getRelationshipType());
 
-            // Filter by allowed types if specified
-            if (allowedLinkTypes != null && !allowedLinkTypes.isEmpty() && !allowedLinkTypes.contains(linkType)) {
+            // Filter by allowed types if specified (map link type to high-level filter type)
+            if (allowedLinkTypes != null && !allowedLinkTypes.isEmpty()
+                    && !allowedLinkTypes.contains(mapToFilterType(linkType))) {
                 continue;
             }
 
@@ -609,6 +616,28 @@ public class GraphService {
                 return "business-relationship";
             default:
                 return "personal-relationship";
+        }
+    }
+
+    private String mapToFilterType(String linkType) {
+        switch (linkType) {
+            case "beneficial-owner":
+                return "CPT_BENOWNER";
+            case "authorized-representative":
+                return "CPT_AUTHREP";
+            case "authorized-signatory":
+                return "CPT_AUTHSIG";
+            case "personal-relationship":
+                return "CPT_PERSREL";
+            case "business-relationship":
+                return "CPT_BIZREL";
+            case "joint-holder-or":
+            case "joint-holder-and":
+                return "JOINT_HOLDER";
+            default:
+                if (linkType.startsWith("RT-")) return "CPT_PERSREL";
+                if (linkType.startsWith("BRT_")) return "CPT_BIZREL";
+                return linkType;
         }
     }
 

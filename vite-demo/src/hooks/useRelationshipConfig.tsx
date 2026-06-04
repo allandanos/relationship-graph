@@ -4,16 +4,14 @@ import type {
   CustomerType,
   ThemeMode,
   RelationshipTypeConfig,
-  RelationshipCategoryConfig,
   RelationshipTypesConfig,
 } from "@/types/graph";
 
 export interface RelationshipConfig {
-  categories: RelationshipCategoryConfig[];
+  types: RelationshipTypeConfig[];
   allTypes: string[];
   getColor: (typeId: string, theme: ThemeMode) => string;
   getLabel: (typeId: string) => string;
-  getCategoryForType: (typeId: string) => RelationshipCategoryConfig | undefined;
   formatTooltip: (
     typeId: string,
     hoveredType: CustomerType,
@@ -26,43 +24,78 @@ export interface RelationshipConfig {
 
 const DEFAULT_COLOR = "#94a3b8";
 
+const SUBTYPE_TO_PARENT: Record<string, string> = {
+  "beneficial-owner": "CPT_BENOWNER",
+  "authorized-representative": "CPT_AUTHREP",
+  "authorized-signatory": "CPT_AUTHSIG",
+  "personal-relationship": "CPT_PERSREL",
+  "business-relationship": "CPT_BIZREL",
+  "joint-holder-or": "JOINT_HOLDER",
+  "joint-holder-and": "JOINT_HOLDER",
+};
+
+const SUBTYPE_LABELS: Record<string, string> = {
+  "beneficial-owner": "Beneficial Owner",
+  "authorized-representative": "Authorized Representative",
+  "authorized-signatory": "Authorized Signatory",
+  "personal-relationship": "Personal Relationship",
+  "business-relationship": "Business Relationship",
+  "joint-holder-or": "Joint Holder (OR)",
+  "joint-holder-and": "Joint Holder (AND)",
+  "RT-SPOUSE": "Spouse",
+  "RT-RELATIVE": "Relative",
+  "RT-CHILD": "Child",
+  "RT-PARENT": "Parent",
+  "RT-GUARDIAN": "Guardian",
+  "RT-WARD": "Ward",
+  "RT-PARTNER": "Common Law Partner",
+  "RT-BUSASSOC": "Business Associate",
+  "RT-ATTORNEY": "Attorney in-Fact",
+  "RT-PER": "PERA",
+  "BRT_C": "Customer",
+  "BRT_S": "Supplier",
+  "BRT_JV": "Joint Venture",
+};
+
+function resolveParentType(typeId: string): string | undefined {
+  if (SUBTYPE_TO_PARENT[typeId]) return SUBTYPE_TO_PARENT[typeId];
+  if (typeId.startsWith("RT-")) return "CPT_PERSREL";
+  if (typeId.startsWith("BRT_")) return "CPT_BIZREL";
+  return undefined;
+}
+
 const EMPTY_CONFIG: RelationshipConfig = {
-  categories: [],
+  types: [],
   allTypes: [],
   getColor: () => DEFAULT_COLOR,
   getLabel: (typeId: string) => typeId,
-  getCategoryForType: () => undefined,
   formatTooltip: (_typeId, _hType, neighborName) => neighborName,
 };
 
 function buildConfig(data: RelationshipTypesConfig): RelationshipConfig {
   const typeMap = new Map<string, RelationshipTypeConfig>();
-  const categoryForType = new Map<string, RelationshipCategoryConfig>();
   const allTypes: string[] = [];
 
-  for (const cat of data.categories) {
-    for (const t of cat.types) {
-      typeMap.set(t.id, t);
-      categoryForType.set(t.id, cat);
-      allTypes.push(t.id);
-    }
+  for (const t of data.types) {
+    typeMap.set(t.id, t);
+    allTypes.push(t.id);
   }
 
   const getColor = (typeId: string, theme: ThemeMode): string => {
     const tc = typeMap.get(typeId);
-    if (!tc) return DEFAULT_COLOR;
-    return theme === "dark" ? tc.colors.dark : tc.colors.light;
+    if (tc) return theme === "dark" ? tc.colors.dark : tc.colors.light;
+    const parent = resolveParentType(typeId);
+    if (parent) {
+      const pc = typeMap.get(parent);
+      if (pc) return theme === "dark" ? pc.colors.dark : pc.colors.light;
+    }
+    return DEFAULT_COLOR;
   };
 
   const getLabel = (typeId: string): string => {
     const tc = typeMap.get(typeId);
-    return tc?.label ?? typeId;
-  };
-
-  const getCategoryForType = (
-    typeId: string
-  ): RelationshipCategoryConfig | undefined => {
-    return categoryForType.get(typeId);
+    if (tc) return tc.label;
+    return SUBTYPE_LABELS[typeId] ?? typeId;
   };
 
   const formatTooltip = (
@@ -73,9 +106,14 @@ function buildConfig(data: RelationshipTypesConfig): RelationshipConfig {
     hoveredName: string,
     isDark: boolean
   ): ReactNode => {
-    const tc = typeMap.get(typeId);
+    let tc = typeMap.get(typeId);
+    if (!tc) {
+      const parent = resolveParentType(typeId);
+      if (parent) tc = typeMap.get(parent);
+    }
     if (!tc) return neighborName;
 
+    const label = SUBTYPE_LABELS[typeId] ?? tc.label;
     let template = tc.tooltip.default;
 
     if (
@@ -96,17 +134,16 @@ function buildConfig(data: RelationshipTypesConfig): RelationshipConfig {
 
     return parseTemplate(
       template,
-      { label: tc.label, neighbor: neighborName, hoveredName },
+      { label, neighbor: neighborName, hoveredName },
       emphColor
     );
   };
 
   return {
-    categories: data.categories,
+    types: data.types,
     allTypes,
     getColor,
     getLabel,
-    getCategoryForType,
     formatTooltip,
   };
 }

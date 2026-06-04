@@ -13,7 +13,7 @@ spring:
 
   jpa:
     database-platform: org.hibernate.dialect.Oracle12cDialect
-    show-sql: false
+    show-sql: true
     hibernate:
       ddl-auto: none
     properties:
@@ -27,4 +27,8 @@ spring:
 logging:
   level:
     com.example.relationshipgraph: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.springframework.jdbc.core.JdbcTemplate: DEBUG
+    org.springframework.jdbc.core.StatementCreatorUtils: TRACE
     liquibase: INFO

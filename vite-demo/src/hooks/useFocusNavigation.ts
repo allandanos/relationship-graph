@@ -24,6 +24,7 @@ interface FocusNavigationResult {
   prevPage: () => void;
   setDegree1PageSize: (size: number) => void;
   setDegree2PageSize: (size: number) => void;
+  syncBreadcrumbFromServer: (focalPath: string[], nodeNames: Map<string, string>) => void;
 }
 
 export function useFocusNavigation(
@@ -53,17 +54,28 @@ export function useFocusNavigation(
   }, [rootId, breadcrumb]);
 
   const navigateTo = useCallback(
-    (nodeId: string, nodeName: string, currentFocalName: string) => {
-      setBreadcrumb((prev) => {
-        const currentFocal = focalId ?? rootId;
-        if (currentFocal && currentFocal !== rootId) {
-          return [...prev, { id: currentFocal, name: currentFocalName }];
-        }
-        return prev;
-      });
+    (nodeId: string, _nodeName: string, _currentFocalName: string) => {
       setFocalId(nodeId);
     },
-    [focalId, rootId]
+    []
+  );
+
+  const syncBreadcrumbFromServer = useCallback(
+    (focalPath: string[], nodeNames: Map<string, string>) => {
+      if (!rootId || focalPath.length <= 1) {
+        setBreadcrumb([]);
+        return;
+      }
+      // focalPath = [root, step1, step2, ..., focal]
+      // breadcrumb = [step1, step2, ...] (excludes root and focal)
+      const items: BreadcrumbItem[] = [];
+      for (let i = 1; i < focalPath.length - 1; i++) {
+        const id = focalPath[i];
+        items.push({ id, name: nodeNames.get(id) ?? id });
+      }
+      setBreadcrumb(items);
+    },
+    [rootId]
   );
 
   const navigateBack = useCallback(
@@ -115,5 +127,6 @@ export function useFocusNavigation(
     prevPage,
     setDegree1PageSize: handleSetDegree1PageSize,
     setDegree2PageSize: setLocalD2Size,
+    syncBreadcrumbFromServer,
   };
 }
