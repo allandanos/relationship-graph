@@ -11,6 +11,87 @@ interface NodeDetailProps {
   onClose: () => void;
 }
 
+const RETAIL_FIELDS: Record<string, string> = {
+  mobileNumber: "Mobile",
+  tinId: "TIN",
+  birthDate: "Birth Date",
+  nationality: "Nationality",
+  sex: "Sex",
+  civilStatus: "Civil Status",
+  jobTitle: "Job Title",
+  employer: "Employer",
+  address: "Address",
+  customerStatus: "Status",
+  joinedAt: "Member Since",
+};
+
+const COMMERCIAL_FIELDS: Record<string, string> = {
+  tin: "TIN",
+  registeredDate: "Registered",
+  countryRegistered: "Country",
+  secRegistration: "SEC Registration",
+  natureBusiness: "Nature of Business",
+  businessSize: "Business Size",
+  customerStatus: "Status",
+  joinedAt: "Member Since",
+};
+
+const FIELD_ORDER: Record<string, string[]> = {
+  retail: [
+    "mobileNumber", "tinId", "birthDate", "nationality", "sex",
+    "civilStatus", "jobTitle", "employer", "address",
+    "customerStatus", "joinedAt",
+  ],
+  commercial: [
+    "tin", "registeredDate", "countryRegistered", "secRegistration",
+    "natureBusiness", "businessSize", "customerStatus", "joinedAt",
+  ],
+};
+
+function DetailField({
+  label,
+  value,
+  isDark,
+}: {
+  label: string;
+  value: string;
+  isDark: boolean;
+}) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "flex-start",
+        padding: "5px 0",
+        gap: 8,
+      }}
+    >
+      <span
+        style={{
+          fontSize: 11,
+          color: isDark ? "#64748b" : "#94a3b8",
+          minWidth: 80,
+          flexShrink: 0,
+        }}
+      >
+        {label}
+      </span>
+      <span
+        style={{
+          fontSize: 12,
+          color: isDark ? "#e2e8f0" : "#1e293b",
+          fontWeight: 500,
+          textAlign: "right",
+          wordBreak: "break-word",
+        }}
+      >
+        {value}
+      </span>
+    </div>
+  );
+}
+
 export default function NodeDetail({
   node,
   neighborCount,
@@ -30,6 +111,14 @@ export default function NodeDetail({
     .join("")
     .toUpperCase()
     .slice(0, 2);
+
+  const fields =
+    node.type === "commercial" ? COMMERCIAL_FIELDS : RETAIL_FIELDS;
+  const orderedKeys = FIELD_ORDER[node.type] || FIELD_ORDER.retail;
+
+  const details = orderedKeys.filter(
+    (key) => node.metadata?.[key] && node.metadata[key] !== ""
+  );
 
   const mobilePanelStyle: React.CSSProperties = {
     position: "fixed",
@@ -67,7 +156,6 @@ export default function NodeDetail({
 
   return (
     <div style={panelStyle}>
-      {/* Drag handle on mobile */}
       {isMobile && (
         <div
           style={{
@@ -136,7 +224,7 @@ export default function NodeDetail({
         </button>
       </div>
 
-      {/* Avatar + Name */}
+      {/* Avatar + Name + ID */}
       <div
         style={{
           padding: "16px",
@@ -176,12 +264,15 @@ export default function NodeDetail({
             {initials}
           </div>
         )}
-        <div>
+        <div style={{ flex: 1, minWidth: 0 }}>
           <div
             style={{
               fontWeight: 600,
               fontSize: 15,
               color: isDark ? "#f1f5f9" : "#0f172a",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
             }}
           >
             {node.name}
@@ -192,11 +283,24 @@ export default function NodeDetail({
                 fontSize: 12,
                 color: isDark ? "#94a3b8" : "#64748b",
                 marginTop: 2,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
               }}
             >
               {node.email}
             </div>
           )}
+          <div
+            style={{
+              fontSize: 11,
+              color: isDark ? "#475569" : "#94a3b8",
+              marginTop: 2,
+              fontFamily: "monospace",
+            }}
+          >
+            {node.id}
+          </div>
         </div>
       </div>
 
@@ -272,36 +376,28 @@ export default function NodeDetail({
         </div>
       </div>
 
-      {/* Metadata */}
-      {node.metadata && Object.keys(node.metadata).length > 0 && (
+      {/* Type-specific details */}
+      {details.length > 0 && (
         <div style={{ padding: "12px 16px" }}>
-          {Object.entries(node.metadata).map(([key, value]) => (
-            <div
+          <div
+            style={{
+              fontSize: 10,
+              fontWeight: 600,
+              color: isDark ? "#475569" : "#94a3b8",
+              textTransform: "uppercase",
+              letterSpacing: "0.5px",
+              marginBottom: 6,
+            }}
+          >
+            {node.type === "commercial" ? "Business Info" : "Personal Info"}
+          </div>
+          {details.map((key) => (
+            <DetailField
               key={key}
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                padding: "4px 0",
-                fontSize: 12,
-              }}
-            >
-              <span
-                style={{
-                  color: isDark ? "#94a3b8" : "#64748b",
-                  textTransform: "capitalize",
-                }}
-              >
-                {key}
-              </span>
-              <span
-                style={{
-                  color: isDark ? "#e2e8f0" : "#1e293b",
-                  fontWeight: 500,
-                }}
-              >
-                {value}
-              </span>
-            </div>
+              label={fields[key]}
+              value={node.metadata![key]}
+              isDark={isDark}
+            />
           ))}
         </div>
       )}

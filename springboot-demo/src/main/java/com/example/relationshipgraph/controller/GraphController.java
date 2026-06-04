@@ -3,6 +3,7 @@ package com.example.relationshipgraph.controller;
 import com.example.relationshipgraph.model.dto.GraphPageRequest;
 import com.example.relationshipgraph.model.dto.GraphResponse;
 import com.example.relationshipgraph.model.dto.RelationshipTypesResponse;
+import com.example.relationshipgraph.service.BfsService;
 import com.example.relationshipgraph.service.GraphService;
 import com.example.relationshipgraph.service.RelationshipTypeService;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +22,7 @@ import java.util.stream.Collectors;
 public class GraphController {
 
     private final GraphService graphService;
+    private final BfsService bfsService;
     private final RelationshipTypeService relationshipTypeService;
 
     @GetMapping("/graph")
@@ -58,6 +60,12 @@ public class GraphController {
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.maxAge(1, TimeUnit.HOURS).cachePublic())
                 .body(relationshipTypeService.getRelationshipTypes());
+    }
+
+    @PostMapping("/graph/cache/refresh")
+    public ResponseEntity<String> refreshCache() {
+        bfsService.refresh();
+        return ResponseEntity.ok("Cache invalidated, will reload on next request");
     }
 
     private Set<String> parseCommaSet(String value) {

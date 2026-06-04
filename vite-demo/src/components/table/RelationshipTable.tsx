@@ -45,7 +45,7 @@ export default function RelationshipTable({
   const { isMobile } = useBreakpoint();
   const isTouch = useIsTouchDevice();
 
-  const { allTypes, getColor, getLabel } = config;
+  const { allTypes, getColor, getLabel, resolveFilterType } = config;
 
   const [maxDegree, setMaxDegree] = useState(5);
   const [activeTypes, setActiveTypes] = useState<Set<string>>(() => new Set());
@@ -82,7 +82,7 @@ export default function RelationshipTable({
 
       const path = reconstructPath(nodeId, allPaths, graph, rootId);
       const lastEdgeType = path.edgeTypes[path.edgeTypes.length - 1];
-      if (lastEdgeType && !initialized.has(lastEdgeType)) continue;
+      if (lastEdgeType && !initialized.has(resolveFilterType(lastEdgeType))) continue;
 
       const attrs = graph.getNodeAttributes(nodeId);
       const node: CustomerNode = {

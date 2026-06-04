@@ -22,6 +22,7 @@ public class GraphService {
 
     private static final int ORACLE_IN_LIMIT = 999;
     private static final int MAX_VISIBLE_NODES = 200;
+    private static final int MAX_SUPPORTED_DEPTH = 5;
 
     private final BfsService bfsService;
     private final RelatedPartyRepository relatedPartyRepository;
@@ -44,31 +45,27 @@ public class GraphService {
                 rootCustomer, focalCustomer, maxDegree, request.getDegree1Page());
         long start = System.currentTimeMillis();
 
-        // Phase 1: BFS from root (for degree-from-root display + totalReachable)
-        BfsResult rootBfs = bfsService.computeBfs(rootCustomer, maxDegree);
+        // Phase 1: BFS from root — always explore full depth so every navigable node
+        // has a correct degree-from-root, even when display maxDegree is small.
+        int rootBfsDepth = Math.max(maxDegree, MAX_SUPPORTED_DEPTH);
+        BfsResult rootBfs = bfsService.computeBfs(rootCustomer, rootBfsDepth);
 
-        // Phase 1b: BFS from focal for pagination tree (reuses cache when focal == root)
-        BfsResult focalBfs = focalCustomer.equals(rootCustomer)
-                ? rootBfs
-                : bfsService.computeBfs(focalCustomer, maxDegree);
+        Set<String> pinnedNodes = request.getPinnedNodes() != null
+                ? request.getPinnedNodes() : Collections.emptySet();
+
+        // Phase 1b: Bounded BFS from focal — only discovers visible nodes (O(visible_nodes))
+        BfsResult focalBfs = bfsService.computeBoundedBfs(
+                focalCustomer, maxDegree,
+                request.getDegree1Page(), request.getDegree1PageSize(),
+                request.getDegree2PageSize(), pinnedNodes);
 
         Map<String, Integer> focalDegrees = focalBfs.getNodeDegrees();
-        Map<String, List<String>> focalChildrenOf = focalBfs.getChildrenOf();
+        Set<String> visibleNodeIds = focalBfs.getAllVisited();
 
         // If focal is not in its own BFS tree (shouldn't happen), return empty
         if (!focalDegrees.containsKey(focalCustomer)) {
             return buildEmptyResponse(rootCustomer, focalCustomer, maxDegree);
         }
-
-        Set<String> pinnedNodes = request.getPinnedNodes() != null
-                ? request.getPinnedNodes() : Collections.emptySet();
-
-        // Phase 1.5: Compute visible set with pagination from focal
-        Set<String> visibleNodeIds = computeVisibleSet(
-                focalCustomer, focalDegrees, focalChildrenOf,
-                request.getDegree1Page(), request.getDegree1PageSize(),
-                request.getDegree2PageSize(), maxDegree, pinnedNodes
-        );
 
         // Ensure path from root to focal is always visible (trace BFS tree)
         List<String> focalPath = new ArrayList<>();
@@ -90,10 +87,9 @@ public class GraphService {
             focalPath.addAll(pathFromFocal);
         }
 
-        // Pagination metadata (from focal BFS tree)
-        List<String> degree1Children = focalChildrenOf.getOrDefault(focalCustomer, Collections.emptyList());
-        int degree1Total = degree1Children.size();
-        int degree1TotalPages = Math.max(1, (int) Math.ceil((double) degree1Total / request.getDegree1PageSize()));
+        // Pagination metadata (from bounded BFS)
+        int degree1Total = focalBfs.getDegree1Total();
+        int degree1TotalPages = focalBfs.getDegree1TotalPages();
         int clampedPage = Math.max(0, Math.min(request.getDegree1Page(), degree1TotalPages - 1));
 
         // Degree from root for display (preserves true degree when navigating)
@@ -171,73 +167,6 @@ public class GraphService {
         return buildGraph(request);
     }
 
-    // ── Visible set computation (mirrors frontend filterPaginated logic) ──
-
-    private Set<String> computeVisibleSet(
-            String focalId,
-            Map<String, Integer> nodeDegrees,
-            Map<String, List<String>> childrenOf,
-            int degree1Page,
-            int degree1PageSize,
-            int degree2PageSize,
-            int maxDegree,
-            Set<String> pinnedNodes) {
-
-        Set<String> visible = new LinkedHashSet<>();
-
-        // Pinned nodes always included (even if outside focal BFS tree)
-        for (String id : pinnedNodes) {
-            visible.add(id);
-        }
-
-        // Focal node
-        visible.add(focalId);
-
-        // Degree-1: paginated
-        List<String> degree1Children = childrenOf.getOrDefault(focalId, Collections.emptyList());
-        int totalD1 = degree1Children.size();
-        int totalPages = Math.max(1, (int) Math.ceil((double) totalD1 / degree1PageSize));
-        int page = Math.max(0, Math.min(degree1Page, totalPages - 1));
-        int startIdx = page * degree1PageSize;
-        int endIdx = Math.min(startIdx + degree1PageSize, totalD1);
-
-        for (int i = startIdx; i < endIdx; i++) {
-            visible.add(degree1Children.get(i));
-        }
-
-        // Degree-2+: per visible parent, include up to degree2PageSize children (capped)
-        int budgetRemaining = MAX_VISIBLE_NODES - visible.size();
-        for (int d = 2; d <= maxDegree && budgetRemaining > 0; d++) {
-            final int prevDegree = d - 1;
-            List<String> parents = nodeDegrees.entrySet().stream()
-                    .filter(e -> e.getValue() == prevDegree && visible.contains(e.getKey()))
-                    .map(Map.Entry::getKey)
-                    .collect(Collectors.toList());
-
-            for (String parentId : parents) {
-                if (budgetRemaining <= 0) break;
-                List<String> children = childrenOf.getOrDefault(parentId, Collections.emptyList());
-                for (int i = 0; i < Math.min(children.size(), degree2PageSize) && budgetRemaining > 0; i++) {
-                    String childId = children.get(i);
-                    if (visible.add(childId)) {
-                        budgetRemaining--;
-                    }
-                }
-            }
-        }
-
-        return visible;
-    }
-
-    private Map<String, Integer> computeDegreeFromFocal(String focalId, Map<String, Integer> nodeDegrees) {
-        int focalDegFromRoot = nodeDegrees.getOrDefault(focalId, 0);
-        Map<String, Integer> result = new LinkedHashMap<>();
-        for (Map.Entry<String, Integer> entry : nodeDegrees.entrySet()) {
-            result.put(entry.getKey(), Math.abs(entry.getValue() - focalDegFromRoot));
-        }
-        return result;
-    }
-
     // ── Build nodes with degree-from-focal ──
 
     private List<NodeDTO> buildNodesWithDegree(List<String> idList, Map<String, Integer> degreeFromFocal) {
@@ -257,9 +186,28 @@ public class GraphService {
                 nonDepositorCorporateRepository::findByCustomerNumberIn)
                 .stream().collect(Collectors.toMap(NonDepositorCorporateCustomer::getCustomerNumber, c -> c));
 
+        // Collect IDs unresolved by the 4 customer tables
+        Set<String> resolvedIds = new HashSet<>();
+        resolvedIds.addAll(retailMap.keySet());
+        resolvedIds.addAll(corporateMap.keySet());
+        resolvedIds.addAll(nonDepRetailMap.keySet());
+        resolvedIds.addAll(nonDepCorpMap.keySet());
+
+        Map<String, RelatedParty> unstructuredMap = Collections.emptyMap();
+        List<String> unresolvedIds = idList.stream()
+                .filter(id -> !resolvedIds.contains(id))
+                .collect(Collectors.toList());
+        if (!unresolvedIds.isEmpty()) {
+            unstructuredMap = findInChunks(unresolvedIds,
+                    relatedPartyRepository::findByRelatedPartyNumberIn)
+                    .stream()
+                    .filter(rp -> rp.getFirstName() != null || rp.getCommercialName() != null)
+                    .collect(Collectors.toMap(RelatedParty::getRelatedPartyNumber, rp -> rp, (a, b) -> a));
+        }
+
         List<NodeDTO> nodes = new ArrayList<>(idList.size());
         for (String id : idList) {
-            NodeDTO node = resolveNode(id, retailMap, corporateMap, nonDepRetailMap, nonDepCorpMap);
+            NodeDTO node = resolveNode(id, retailMap, corporateMap, nonDepRetailMap, nonDepCorpMap, unstructuredMap);
             node.setDegree(degreeFromFocal.getOrDefault(id, -1));
             nodes.add(node);
         }
@@ -389,9 +337,27 @@ public class GraphService {
                 nonDepositorCorporateRepository::findByCustomerNumberIn)
                 .stream().collect(Collectors.toMap(NonDepositorCorporateCustomer::getCustomerNumber, c -> c));
 
+        Set<String> resolvedIds = new HashSet<>();
+        resolvedIds.addAll(retailMap.keySet());
+        resolvedIds.addAll(corporateMap.keySet());
+        resolvedIds.addAll(nonDepRetailMap.keySet());
+        resolvedIds.addAll(nonDepCorpMap.keySet());
+
+        Map<String, RelatedParty> unstructuredMap = Collections.emptyMap();
+        List<String> unresolvedIds = idList.stream()
+                .filter(id -> !resolvedIds.contains(id))
+                .collect(Collectors.toList());
+        if (!unresolvedIds.isEmpty()) {
+            unstructuredMap = findInChunks(unresolvedIds,
+                    relatedPartyRepository::findByRelatedPartyNumberIn)
+                    .stream()
+                    .filter(rp -> rp.getFirstName() != null || rp.getCommercialName() != null)
+                    .collect(Collectors.toMap(RelatedParty::getRelatedPartyNumber, rp -> rp, (a, b) -> a));
+        }
+
         List<NodeDTO> nodes = new ArrayList<>(idList.size());
         for (String id : idList) {
-            nodes.add(resolveNode(id, retailMap, corporateMap, nonDepRetailMap, nonDepCorpMap));
+            nodes.add(resolveNode(id, retailMap, corporateMap, nonDepRetailMap, nonDepCorpMap, unstructuredMap));
         }
         return nodes;
     }
@@ -400,10 +366,10 @@ public class GraphService {
                                 Map<String, RetailCustomer> retailMap,
                                 Map<String, CorporateCustomer> corporateMap,
                                 Map<String, NonDepositorRetailCustomer> nonDepRetailMap,
-                                Map<String, NonDepositorCorporateCustomer> nonDepCorpMap) {
+                                Map<String, NonDepositorCorporateCustomer> nonDepCorpMap,
+                                Map<String, RelatedParty> unstructuredMap) {
         RetailCustomer retail = retailMap.get(id);
         if (retail != null) {
-            String location = joinNonEmpty(retail.getCityText(), retail.getCountry());
             return NodeDTO.builder()
                     .id(id)
                     .name(joinNonEmpty(retail.getFirstName(), retail.getLastName()))
@@ -411,11 +377,15 @@ public class GraphService {
                     .avatar(null)
                     .type("retail")
                     .tags(buildTags(retail))
-                    .metadata(buildMetadata(
-                            retail.getNameOfEmployer(),
-                            retail.getJobTitle(),
-                            location,
-                            retail.getCreatedDate()))
+                    .metadata(buildRetailMetadata(
+                            retail.getMobileNumber(), retail.getTinId(),
+                            retail.getBirthDate(), retail.getNationality(),
+                            retail.getSex(), retail.getCivilStatus(),
+                            retail.getJobTitle(), retail.getNameOfEmployer(),
+                            retail.getAddressLine1(), retail.getAddressLine2(),
+                            retail.getCityText(), retail.getProvinceDistrictText(),
+                            retail.getZipCode(), retail.getCountry(),
+                            retail.getCustomerStatus(), retail.getCreatedDate()))
                     .build();
         }
 
@@ -427,18 +397,17 @@ public class GraphService {
                     .email(null)
                     .avatar(null)
                     .type("commercial")
-                    .tags(Collections.singletonList("enterprise"))
-                    .metadata(buildMetadata(
-                            corp.getCommercialName(),
-                            null,
-                            corp.getCountryRegistered(),
-                            corp.getCreatedDate()))
+                    .tags(buildCommercialTags(corp.getCustomerStatus()))
+                    .metadata(buildCommercialMetadata(
+                            corp.getTin(), corp.getRegisteredDate(),
+                            corp.getCountryRegistered(), corp.getSecRegistration(),
+                            corp.getNatureBusiness(), corp.getBusinessSize(),
+                            corp.getCustomerStatus(), corp.getCreatedDate()))
                     .build();
         }
 
         NonDepositorRetailCustomer ndRetail = nonDepRetailMap.get(id);
         if (ndRetail != null) {
-            String location = joinNonEmpty(ndRetail.getCityText(), ndRetail.getCountry());
             return NodeDTO.builder()
                     .id(id)
                     .name(joinNonEmpty(ndRetail.getFirstName(), ndRetail.getLastName()))
@@ -446,11 +415,15 @@ public class GraphService {
                     .avatar(null)
                     .type("retail")
                     .tags(Collections.<String>emptyList())
-                    .metadata(buildMetadata(
-                            null,
-                            ndRetail.getJobTitle(),
-                            location,
-                            ndRetail.getCreatedDate()))
+                    .metadata(buildRetailMetadata(
+                            ndRetail.getMobileNumber(), ndRetail.getTinId(),
+                            ndRetail.getBirthDate(), ndRetail.getNationality(),
+                            ndRetail.getSex(), ndRetail.getCivilStatus(),
+                            ndRetail.getJobTitle(), null,
+                            ndRetail.getAddressLine1(), ndRetail.getAddressLine2(),
+                            ndRetail.getCityText(), ndRetail.getProvinceDistrictText(),
+                            ndRetail.getZipCode(), ndRetail.getCountry(),
+                            null, ndRetail.getCreatedDate()))
                     .build();
         }
 
@@ -463,11 +436,48 @@ public class GraphService {
                     .avatar(null)
                     .type("commercial")
                     .tags(Collections.<String>emptyList())
-                    .metadata(buildMetadata(
-                            ndCorp.getCommercialName(),
-                            null,
-                            ndCorp.getCountryRegistered(),
-                            ndCorp.getCreatedDate()))
+                    .metadata(buildCommercialMetadata(
+                            ndCorp.getTin(), ndCorp.getRegisteredDate(),
+                            ndCorp.getCountryRegistered(), ndCorp.getSecRegistration(),
+                            ndCorp.getNatureBusiness(), null,
+                            null, ndCorp.getCreatedDate()))
+                    .build();
+        }
+
+        // Fallback: unstructured party data stored in MB_RELATED_PARTIES
+        RelatedParty unstructured = unstructuredMap.get(id);
+        if (unstructured != null) {
+            if (unstructured.getCommercialName() != null && !unstructured.getCommercialName().isEmpty()) {
+                return NodeDTO.builder()
+                        .id(id)
+                        .name(unstructured.getCommercialName())
+                        .email(null)
+                        .avatar(null)
+                        .type("commercial")
+                        .tags(Collections.<String>emptyList())
+                        .metadata(buildCommercialMetadata(
+                                unstructured.getRpTin(), unstructured.getRegisteredDate(),
+                                unstructured.getCountryRegistered(), unstructured.getSecRegistration(),
+                                unstructured.getNatureBusiness(), null,
+                                null, unstructured.getCreatedDate()))
+                        .build();
+            }
+            return NodeDTO.builder()
+                    .id(id)
+                    .name(joinNonEmpty(unstructured.getFirstName(), unstructured.getLastName()))
+                    .email(unstructured.getEmail())
+                    .avatar(null)
+                    .type("retail")
+                    .tags(Collections.<String>emptyList())
+                    .metadata(buildRetailMetadata(
+                            unstructured.getMobileNumber(), unstructured.getTinId(),
+                            unstructured.getBirthDate(), unstructured.getNationality(),
+                            unstructured.getSex(), unstructured.getCivilStatus(),
+                            unstructured.getJobTitle(), null,
+                            unstructured.getAddressLine1(), unstructured.getAddressLine2(),
+                            unstructured.getCityText(), unstructured.getProvinceDistrictText(),
+                            unstructured.getZipCode(), unstructured.getCountry(),
+                            null, unstructured.getCreatedDate()))
                     .build();
         }
 
@@ -476,7 +486,7 @@ public class GraphService {
                 .name(id)
                 .type("retail")
                 .tags(Collections.<String>emptyList())
-                .metadata(buildMetadata(null, null, null, null))
+                .metadata(Collections.<String, String>emptyMap())
                 .build();
     }
 
@@ -484,19 +494,90 @@ public class GraphService {
         List<String> tags = new ArrayList<>();
         if ("Y".equals(retail.getWithBeneficialOwner())) tags.add("has-bo");
         if ("Y".equals(retail.getWithAuthorizedRep())) tags.add("has-auth-rep");
+        if ("Y".equals(retail.getWithAuthorizedAsig())) tags.add("has-auth-sig");
         if (retail.getCustomerStatus() != null && !retail.getCustomerStatus().isEmpty()) {
             tags.add(retail.getCustomerStatus().toLowerCase());
         }
         return tags;
     }
 
-    private Map<String, String> buildMetadata(String company, String title, String location, LocalDateTime joinedAt) {
+    private List<String> buildCommercialTags(String customerStatus) {
+        List<String> tags = new ArrayList<>();
+        tags.add("enterprise");
+        if (customerStatus != null && !customerStatus.isEmpty()) {
+            tags.add(customerStatus.toLowerCase());
+        }
+        return tags;
+    }
+
+    private Map<String, String> buildRetailMetadata(
+            String mobileNumber, String tinId,
+            java.time.LocalDate birthDate, String nationality,
+            String sex, String civilStatus,
+            String jobTitle, String employer,
+            String address1, String address2,
+            String city, String province, String zip, String country,
+            String customerStatus, LocalDateTime joinedAt) {
         Map<String, String> meta = new LinkedHashMap<>();
-        meta.put("company", company != null ? company : "");
-        meta.put("title", title != null ? title : "");
-        meta.put("location", location != null ? location : "");
-        meta.put("joinedAt", joinedAt != null ? joinedAt.format(DateTimeFormatter.ISO_DATE_TIME) : "");
+        putIfPresent(meta, "mobileNumber", mobileNumber);
+        putIfPresent(meta, "tinId", tinId);
+        if (birthDate != null) meta.put("birthDate", birthDate.format(DateTimeFormatter.ISO_DATE));
+        putIfPresent(meta, "nationality", nationality);
+        putIfPresent(meta, "sex", sex);
+        putIfPresent(meta, "civilStatus", civilStatus);
+        putIfPresent(meta, "jobTitle", jobTitle);
+        putIfPresent(meta, "employer", employer);
+        String address = buildAddress(address1, address2, city, province, zip, country);
+        putIfPresent(meta, "address", address);
+        putIfPresent(meta, "customerStatus", customerStatus);
+        if (joinedAt != null) meta.put("joinedAt", joinedAt.format(DateTimeFormatter.ISO_DATE));
         return meta;
+    }
+
+    private Map<String, String> buildCommercialMetadata(
+            String tin, java.time.LocalDate registeredDate,
+            String countryRegistered, String secRegistration,
+            String natureBusiness, String businessSize,
+            String customerStatus, LocalDateTime joinedAt) {
+        Map<String, String> meta = new LinkedHashMap<>();
+        putIfPresent(meta, "tin", tin);
+        if (registeredDate != null) meta.put("registeredDate", registeredDate.format(DateTimeFormatter.ISO_DATE));
+        putIfPresent(meta, "countryRegistered", countryRegistered);
+        putIfPresent(meta, "secRegistration", secRegistration);
+        putIfPresent(meta, "natureBusiness", natureBusiness);
+        putIfPresent(meta, "businessSize", businessSize);
+        putIfPresent(meta, "customerStatus", customerStatus);
+        if (joinedAt != null) meta.put("joinedAt", joinedAt.format(DateTimeFormatter.ISO_DATE));
+        return meta;
+    }
+
+    private void putIfPresent(Map<String, String> map, String key, String value) {
+        if (value != null && !value.isEmpty()) {
+            map.put(key, value);
+        }
+    }
+
+    private String buildAddress(String line1, String line2, String city, String province, String zip, String country) {
+        StringBuilder sb = new StringBuilder();
+        if (line1 != null && !line1.isEmpty()) sb.append(line1);
+        if (line2 != null && !line2.isEmpty()) {
+            if (sb.length() > 0) sb.append(", ");
+            sb.append(line2);
+        }
+        String cityProvince = joinNonEmpty(city, province);
+        if (!cityProvince.isEmpty()) {
+            if (sb.length() > 0) sb.append(", ");
+            sb.append(cityProvince);
+        }
+        if (zip != null && !zip.isEmpty()) {
+            if (sb.length() > 0) sb.append(" ");
+            sb.append(zip);
+        }
+        if (country != null && !country.isEmpty()) {
+            if (sb.length() > 0) sb.append(", ");
+            sb.append(country);
+        }
+        return sb.toString();
     }
 
     // ── Link building ──

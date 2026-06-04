@@ -20,6 +20,7 @@ import {
   getNeighbors,
   shortestPathEdgeKeys,
   getNeighborEdgeKeys,
+  filterPaginated,
 } from "@/lib/degree-traversal";
 import GraphControls from "./GraphControls";
 import NodeDetail from "./NodeDetail";
@@ -144,13 +145,29 @@ export default function RelationshipGraph({
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
   const tooltipRef = useRef<HTMLDivElement>(null);
 
-  // Extract pagination metadata from API response
-  const degree1Total = payload?.meta?.degree1Total ?? 0;
-  const degree1TotalPages = payload?.meta?.degree1TotalPages ?? 0;
+  // Apply client-side pagination so degree2PageSize is enforced even with sample data.
+  // When the backend already paginated, this is a near-no-op on the smaller payload.
+  const filtered = useMemo(() => {
+    if (!graph) return { nodes: [] as CustomerNode[], links: [] as any[], degree1Total: 0, degree1TotalPages: 0, degree1Page: 0, totalReachable: 0 };
+    const effectiveFocal = focalId ?? rootCustomer;
+    return filterPaginated(
+      graph,
+      effectiveFocal,
+      maxDegree,
+      degree1Page,
+      degree1PageSize,
+      degree2PageSize,
+      new Set(pinnedNodeIds)
+    );
+  }, [graph, focalId, rootCustomer, maxDegree, degree1Page, degree1PageSize, degree2PageSize, pinnedNodeIds]);
+
+  // Extract pagination metadata: prefer server values, fall back to client-computed
+  const degree1Total = payload?.meta?.degree1Total ?? filtered.degree1Total;
+  const degree1TotalPages = payload?.meta?.degree1TotalPages ?? filtered.degree1TotalPages;
   const totalReachable =
-    payload?.meta?.totalReachable ?? payload?.meta?.totalNodes ?? 0;
-  const nodes = payload?.nodes ?? [];
-  const links = payload?.links ?? [];
+    payload?.meta?.totalReachable ?? filtered.totalReachable ?? payload?.meta?.totalNodes ?? 0;
+  const nodes = filtered.nodes;
+  const links = filtered.links;
 
   const handleNodeClick = useCallback(
     (node: CustomerNode) => {

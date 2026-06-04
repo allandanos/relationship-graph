@@ -11,6 +11,253 @@ interface CustomerCardProps {
   onClose: () => void;
 }
 
+const RETAIL_FIELDS: Record<string, string> = {
+  mobileNumber: "Mobile",
+  tinId: "TIN",
+  birthDate: "Birth Date",
+  nationality: "Nationality",
+  sex: "Sex",
+  civilStatus: "Civil Status",
+  jobTitle: "Job Title",
+  employer: "Employer",
+  address: "Address",
+  customerStatus: "Status",
+  joinedAt: "Member Since",
+};
+
+const COMMERCIAL_FIELDS: Record<string, string> = {
+  tin: "TIN",
+  registeredDate: "Registered",
+  countryRegistered: "Country",
+  secRegistration: "SEC Registration",
+  natureBusiness: "Nature of Business",
+  businessSize: "Business Size",
+  customerStatus: "Status",
+  joinedAt: "Member Since",
+};
+
+const FIELD_ORDER: Record<string, string[]> = {
+  retail: [
+    "mobileNumber", "tinId", "birthDate", "nationality", "sex",
+    "civilStatus", "jobTitle", "employer", "address",
+    "customerStatus", "joinedAt",
+  ],
+  commercial: [
+    "tin", "registeredDate", "countryRegistered", "secRegistration",
+    "natureBusiness", "businessSize", "customerStatus", "joinedAt",
+  ],
+};
+
+function DetailRow({
+  label,
+  value,
+  isDark,
+}: {
+  label: string;
+  value: string;
+  isDark: boolean;
+}) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "flex-start",
+        padding: "6px 0",
+        borderBottom: `1px solid ${isDark ? "rgba(148,163,184,0.08)" : "rgba(0,0,0,0.04)"}`,
+        gap: 12,
+      }}
+    >
+      <span
+        style={{
+          fontSize: 12,
+          color: isDark ? "#64748b" : "#94a3b8",
+          flexShrink: 0,
+        }}
+      >
+        {label}
+      </span>
+      <span
+        style={{
+          fontSize: 12,
+          color: isDark ? "#cbd5e1" : "#334155",
+          fontWeight: 500,
+          textAlign: "right",
+          wordBreak: "break-word",
+        }}
+      >
+        {value}
+      </span>
+    </div>
+  );
+}
+
+function DetailContent({
+  node,
+  neighborCount,
+  degree,
+  isDark,
+}: {
+  node: CustomerNode;
+  neighborCount: number;
+  degree: number;
+  isDark: boolean;
+}) {
+  const fields =
+    node.type === "commercial" ? COMMERCIAL_FIELDS : RETAIL_FIELDS;
+  const orderedKeys = FIELD_ORDER[node.type] || FIELD_ORDER.retail;
+
+  const details = orderedKeys.filter(
+    (key) => node.metadata?.[key] && node.metadata[key] !== ""
+  );
+
+  return (
+    <>
+      {/* Customer Number */}
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          padding: "6px 0",
+          borderBottom: `1px solid ${isDark ? "rgba(148,163,184,0.08)" : "rgba(0,0,0,0.04)"}`,
+        }}
+      >
+        <span
+          style={{
+            fontSize: 12,
+            color: isDark ? "#64748b" : "#94a3b8",
+          }}
+        >
+          Customer No.
+        </span>
+        <span
+          style={{
+            fontSize: 12,
+            color: isDark ? "#cbd5e1" : "#334155",
+            fontWeight: 600,
+            fontFamily: "monospace",
+          }}
+        >
+          {node.id}
+        </span>
+      </div>
+
+      {/* Stats */}
+      <div style={{ display: "flex", gap: 12, margin: "16px 0" }}>
+        <div
+          style={{
+            flex: 1,
+            padding: "10px 12px",
+            borderRadius: 8,
+            background: isDark
+              ? "rgba(148,163,184,0.08)"
+              : "rgba(0,0,0,0.03)",
+            textAlign: "center",
+          }}
+        >
+          <div
+            style={{
+              fontSize: 20,
+              fontWeight: 700,
+              color: isDark ? "#f1f5f9" : "#0f172a",
+            }}
+          >
+            {neighborCount}
+          </div>
+          <div
+            style={{
+              fontSize: 11,
+              color: isDark ? "#64748b" : "#94a3b8",
+              marginTop: 2,
+            }}
+          >
+            Connections
+          </div>
+        </div>
+        <div
+          style={{
+            flex: 1,
+            padding: "10px 12px",
+            borderRadius: 8,
+            background: isDark
+              ? "rgba(148,163,184,0.08)"
+              : "rgba(0,0,0,0.03)",
+            textAlign: "center",
+          }}
+        >
+          <div
+            style={{
+              fontSize: 20,
+              fontWeight: 700,
+              color: "#019ED8",
+            }}
+          >
+            {degree}
+          </div>
+          <div
+            style={{
+              fontSize: 11,
+              color: isDark ? "#64748b" : "#94a3b8",
+              marginTop: 2,
+            }}
+          >
+            Degree
+          </div>
+        </div>
+      </div>
+
+      {/* Section header + type-specific fields */}
+      {details.length > 0 && (
+        <div style={{ marginBottom: 16 }}>
+          <div
+            style={{
+              fontSize: 10,
+              fontWeight: 600,
+              color: isDark ? "#475569" : "#94a3b8",
+              textTransform: "uppercase",
+              letterSpacing: "0.5px",
+              marginBottom: 6,
+            }}
+          >
+            {node.type === "commercial" ? "Business Info" : "Personal Info"}
+          </div>
+          {details.map((key) => (
+            <DetailRow
+              key={key}
+              label={fields[key]}
+              value={node.metadata![key]}
+              isDark={isDark}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* Tags */}
+      {node.tags && node.tags.length > 0 && (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
+          {node.tags.map((tag) => (
+            <span
+              key={tag}
+              style={{
+                fontSize: 11,
+                padding: "3px 8px",
+                borderRadius: 4,
+                background: isDark
+                  ? "rgba(148,163,184,0.1)"
+                  : "rgba(0,0,0,0.04)",
+                color: isDark ? "#94a3b8" : "#64748b",
+                fontWeight: 500,
+              }}
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
 export default function CustomerCard({
   node,
   neighborCount,
@@ -53,7 +300,6 @@ export default function CustomerCard({
             fontFamily: "Inter, system-ui, sans-serif",
           }}
         >
-          {/* Drag handle */}
           <div
             style={{
               display: "flex",
@@ -73,7 +319,6 @@ export default function CustomerCard({
             />
           </div>
 
-          {/* Header */}
           <div
             style={{
               display: "flex",
@@ -118,7 +363,6 @@ export default function CustomerCard({
           </div>
 
           <div style={{ padding: "16px" }}>
-            {/* Avatar */}
             <div
               style={{
                 display: "flex",
@@ -158,7 +402,6 @@ export default function CustomerCard({
               )}
             </div>
 
-            {/* Name and email */}
             <div style={{ textAlign: "center", marginBottom: 16 }}>
               <div
                 style={{
@@ -212,128 +455,12 @@ export default function CustomerCard({
               </div>
             </div>
 
-            {/* Stats */}
-            <div style={{ display: "flex", gap: 12, marginBottom: 16 }}>
-              <div
-                style={{
-                  flex: 1,
-                  padding: "10px 12px",
-                  borderRadius: 8,
-                  background: isDark
-                    ? "rgba(148,163,184,0.08)"
-                    : "rgba(0,0,0,0.03)",
-                  textAlign: "center",
-                }}
-              >
-                <div
-                  style={{
-                    fontSize: 20,
-                    fontWeight: 700,
-                    color: isDark ? "#f1f5f9" : "#0f172a",
-                  }}
-                >
-                  {neighborCount}
-                </div>
-                <div
-                  style={{
-                    fontSize: 11,
-                    color: isDark ? "#64748b" : "#94a3b8",
-                    marginTop: 2,
-                  }}
-                >
-                  Connections
-                </div>
-              </div>
-              <div
-                style={{
-                  flex: 1,
-                  padding: "10px 12px",
-                  borderRadius: 8,
-                  background: isDark
-                    ? "rgba(148,163,184,0.08)"
-                    : "rgba(0,0,0,0.03)",
-                  textAlign: "center",
-                }}
-              >
-                <div
-                  style={{
-                    fontSize: 20,
-                    fontWeight: 700,
-                    color: "#019ED8",
-                  }}
-                >
-                  {degree}
-                </div>
-                <div
-                  style={{
-                    fontSize: 11,
-                    color: isDark ? "#64748b" : "#94a3b8",
-                    marginTop: 2,
-                  }}
-                >
-                  Degree
-                </div>
-              </div>
-            </div>
-
-            {/* Metadata */}
-            {node.metadata && Object.keys(node.metadata).length > 0 && (
-              <div style={{ marginBottom: 16 }}>
-                {Object.entries(node.metadata).map(([key, value]) => (
-                  <div
-                    key={key}
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      padding: "6px 0",
-                      borderBottom: `1px solid ${isDark ? "rgba(148,163,184,0.08)" : "rgba(0,0,0,0.04)"}`,
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontSize: 12,
-                        color: isDark ? "#64748b" : "#94a3b8",
-                        textTransform: "capitalize",
-                      }}
-                    >
-                      {key.replace(/([A-Z])/g, " $1").trim()}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: 12,
-                        color: isDark ? "#cbd5e1" : "#334155",
-                        fontWeight: 500,
-                      }}
-                    >
-                      {value}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {/* Tags */}
-            {node.tags && node.tags.length > 0 && (
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
-                {node.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    style={{
-                      fontSize: 11,
-                      padding: "3px 8px",
-                      borderRadius: 4,
-                      background: isDark
-                        ? "rgba(148,163,184,0.1)"
-                        : "rgba(0,0,0,0.04)",
-                      color: isDark ? "#94a3b8" : "#64748b",
-                      fontWeight: 500,
-                    }}
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            )}
+            <DetailContent
+              node={node}
+              neighborCount={neighborCount}
+              degree={degree}
+              isDark={isDark}
+            />
           </div>
         </div>
       </>
@@ -488,125 +615,12 @@ export default function CustomerCard({
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: 12, marginBottom: 16 }}>
-          <div
-            style={{
-              flex: 1,
-              padding: "10px 12px",
-              borderRadius: 8,
-              background: isDark
-                ? "rgba(148,163,184,0.08)"
-                : "rgba(0,0,0,0.03)",
-              textAlign: "center",
-            }}
-          >
-            <div
-              style={{
-                fontSize: 20,
-                fontWeight: 700,
-                color: isDark ? "#f1f5f9" : "#0f172a",
-              }}
-            >
-              {neighborCount}
-            </div>
-            <div
-              style={{
-                fontSize: 11,
-                color: isDark ? "#64748b" : "#94a3b8",
-                marginTop: 2,
-              }}
-            >
-              Connections
-            </div>
-          </div>
-          <div
-            style={{
-              flex: 1,
-              padding: "10px 12px",
-              borderRadius: 8,
-              background: isDark
-                ? "rgba(148,163,184,0.08)"
-                : "rgba(0,0,0,0.03)",
-              textAlign: "center",
-            }}
-          >
-            <div
-              style={{
-                fontSize: 20,
-                fontWeight: 700,
-                color: "#019ED8",
-              }}
-            >
-              {degree}
-            </div>
-            <div
-              style={{
-                fontSize: 11,
-                color: isDark ? "#64748b" : "#94a3b8",
-                marginTop: 2,
-              }}
-            >
-              Degree
-            </div>
-          </div>
-        </div>
-
-        {node.metadata && Object.keys(node.metadata).length > 0 && (
-          <div style={{ marginBottom: 16 }}>
-            {Object.entries(node.metadata).map(([key, value]) => (
-              <div
-                key={key}
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  padding: "6px 0",
-                  borderBottom: `1px solid ${isDark ? "rgba(148,163,184,0.08)" : "rgba(0,0,0,0.04)"}`,
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: 12,
-                    color: isDark ? "#64748b" : "#94a3b8",
-                    textTransform: "capitalize",
-                  }}
-                >
-                  {key.replace(/([A-Z])/g, " $1").trim()}
-                </span>
-                <span
-                  style={{
-                    fontSize: 12,
-                    color: isDark ? "#cbd5e1" : "#334155",
-                    fontWeight: 500,
-                  }}
-                >
-                  {value}
-                </span>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {node.tags && node.tags.length > 0 && (
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
-            {node.tags.map((tag) => (
-              <span
-                key={tag}
-                style={{
-                  fontSize: 11,
-                  padding: "3px 8px",
-                  borderRadius: 4,
-                  background: isDark
-                    ? "rgba(148,163,184,0.1)"
-                    : "rgba(0,0,0,0.04)",
-                  color: isDark ? "#94a3b8" : "#64748b",
-                  fontWeight: 500,
-                }}
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
+        <DetailContent
+          node={node}
+          neighborCount={neighborCount}
+          degree={degree}
+          isDark={isDark}
+        />
       </div>
     </div>
   );

@@ -13,6 +13,7 @@ export interface RelationshipConfig {
   allTypes: string[];
   getColor: (typeId: string, theme: ThemeMode) => string;
   getLabel: (typeId: string) => string;
+  resolveFilterType: (typeId: string) => string;
   formatTooltip: (
     typeId: string,
     hoveredType: CustomerType,
@@ -31,6 +32,11 @@ const SUBTYPE_TO_PARENT: Record<string, string> = {
   "authorized-signatory": "CPT_AUTHSIG",
   "personal-relationship": "CPT_PERSREL",
   "business-relationship": "CPT_BIZREL",
+  "business-client": "CPT_BIZREL",
+  "business-vendor": "CPT_BIZREL",
+  "business-partner": "CPT_BIZREL",
+  "business-employer": "CPT_BIZREL",
+  "business-colleague": "CPT_BIZREL",
   "joint-holder-or": "JOINT_HOLDER",
   "joint-holder-and": "JOINT_HOLDER",
 };
@@ -62,7 +68,12 @@ function resolveParentType(typeId: string): string | undefined {
   if (SUBTYPE_TO_PARENT[typeId]) return SUBTYPE_TO_PARENT[typeId];
   if (typeId.startsWith("RT-")) return "CPT_PERSREL";
   if (typeId.startsWith("BRT_")) return "CPT_BIZREL";
+  if (typeId.startsWith("business-")) return "CPT_BIZREL";
   return undefined;
+}
+
+function resolveFilterType(typeId: string): string {
+  return resolveParentType(typeId) ?? typeId;
 }
 
 const EMPTY_CONFIG: RelationshipConfig = {
@@ -70,6 +81,7 @@ const EMPTY_CONFIG: RelationshipConfig = {
   allTypes: [],
   getColor: () => DEFAULT_COLOR,
   getLabel: (typeId: string) => typeId,
+  resolveFilterType,
   formatTooltip: (_typeId, _hType, neighborName) => neighborName,
 };
 
@@ -145,6 +157,7 @@ function buildConfig(data: RelationshipTypesConfig): RelationshipConfig {
     allTypes,
     getColor,
     getLabel,
+    resolveFilterType,
     formatTooltip,
   };
 }
