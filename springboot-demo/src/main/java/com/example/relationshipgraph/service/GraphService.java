@@ -6,6 +6,9 @@ import com.example.relationshipgraph.model.enums.CounterPartyType;
 import com.example.relationshipgraph.repository.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.CacheManager;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,9 +32,17 @@ public class GraphService {
     private final CorporateCustomerRepository corporateCustomerRepository;
     private final NonDepositorRetailRepository nonDepositorRetailRepository;
     private final NonDepositorCorporateRepository nonDepositorCorporateRepository;
+    private final CacheManager cacheManager;
+
+    @CacheEvict(value = "graph", allEntries = true)
+    public void evictGraphCache() {
+        bfsService.refresh();
+        log.info("Graph cache evicted (Spring + BFS adjacency)");
+    }
 
     // ── Eager-load graph building ──
 
+    @Cacheable(value = "graph", key = "#request.rootCustomer + '|' + #request.maxDegree")
     @Transactional(readOnly = true)
     public GraphResponse buildGraph(GraphPageRequest request) {
         String rootCustomer = request.getRootCustomer();
@@ -165,14 +176,14 @@ public class GraphService {
     private Set<CounterPartyType> mapLinkTypesToCounterPartyTypes(Set<String> linkTypes) {
         if (linkTypes == null || linkTypes.isEmpty()) return null;
         Set<CounterPartyType> result = new HashSet<>();
-        if (linkTypes.contains("personal-relationship")) result.add(CounterPartyType.CPT_PERSREL);
-        if (linkTypes.contains("authorized-representative")) result.add(CounterPartyType.CPT_AUTHREP);
-        if (linkTypes.contains("authorized-signatory")) {
+        if (linkTypes.contains("CPT_PERSREL")) result.add(CounterPartyType.CPT_PERSREL);
+        if (linkTypes.contains("CPT_AUTHREP")) result.add(CounterPartyType.CPT_AUTHREP);
+        if (linkTypes.contains("CPT_AUTHSIG")) {
             result.add(CounterPartyType.CPT_AUTHSIG);
             result.add(CounterPartyType.CPT_DIRECTOR);
             result.add(CounterPartyType.CPT_OFFICER);
         }
-        if (linkTypes.contains("beneficial-owner")) result.add(CounterPartyType.CPT_BENOWNER);
+        if (linkTypes.contains("CPT_BENOWNER")) result.add(CounterPartyType.CPT_BENOWNER);
         // Any PERSREL subtype maps back to CPT_PERSREL
         Set<String> persrelSubtypes = Set.of(
                 "RT-PER", "RT-BUSASSOC", "RT-ATTORNEY", "RT-CHILD",
@@ -182,10 +193,10 @@ public class GraphService {
             if (linkTypes.contains(subtype)) result.add(CounterPartyType.CPT_PERSREL);
         }
         // BIZREL and its subtypes map back to CPT_BIZREL
-        if (linkTypes.contains("business-relationship")
-                || linkTypes.contains("business-client") || linkTypes.contains("business-vendor")
-                || linkTypes.contains("business-partner") || linkTypes.contains("business-employer")
-                || linkTypes.contains("business-colleague")) {
+        if (linkTypes.contains("CPT_BIZREL")
+                || linkTypes.contains("BRT_C") || linkTypes.contains("BRT_S")
+                || linkTypes.contains("BRT_JV") || linkTypes.contains("CPT_BIZREL")
+                || linkTypes.contains("CPT_BIZREL")) {
             result.add(CounterPartyType.CPT_BIZREL);
         }
         Set<String> bizrelSubtypes = Set.of("BRT_JV", "BRT_S", "BRT_C");
@@ -517,9 +528,9 @@ public class GraphService {
 
         // Joint holder links
         boolean includeJointOr = allowedLinkTypes == null || allowedLinkTypes.isEmpty()
-                || allowedLinkTypes.contains("joint-holder-or");
+                || allowedLinkTypes.contains("JOINT_HOLDER_OR");
         boolean includeJointAnd = allowedLinkTypes == null || allowedLinkTypes.isEmpty()
-                || allowedLinkTypes.contains("joint-holder-and");
+                || allowedLinkTypes.contains("JOINT_HOLDER_AND");
 
         if (includeJointOr || includeJointAnd) {
             Map<String, List<CustomerAccountRelationship>> byAccount = jointRels.stream()
@@ -530,10 +541,10 @@ public class GraphService {
                 if (holders.size() < 2) continue;
 
                 String jointType = holders.get(0).getJoinHolderType();
-                String linkType = "OR".equalsIgnoreCase(jointType) ? "joint-holder-or" : "joint-holder-and";
+                String linkType = "OR".equalsIgnoreCase(jointType) ? "JOINT_HOLDER_OR" : "JOINT_HOLDER_AND";
 
-                if ("joint-holder-or".equals(linkType) && !includeJointOr) continue;
-                if ("joint-holder-and".equals(linkType) && !includeJointAnd) continue;
+                if ("JOINT_HOLDER_OR".equals(linkType) && !includeJointOr) continue;
+                if ("JOINT_HOLDER_AND".equals(linkType) && !includeJointAnd) continue;
 
                 for (int i = 0; i < holders.size(); i++) {
                     for (int j = i + 1; j < holders.size(); j++) {
@@ -574,36 +585,36 @@ public class GraphService {
         }
         switch (type) {
             case CPT_PERSREL:
-                return "personal-relationship";
+                return "CPT_PERSREL";
             case CPT_BENOWNER:
-                return "beneficial-owner";
+                return "CPT_BENOWNER";
             case CPT_AUTHREP:
-                return "authorized-representative";
+                return "CPT_AUTHREP";
             case CPT_AUTHSIG:
             case CPT_DIRECTOR:
             case CPT_OFFICER:
-                return "authorized-signatory";
+                return "CPT_AUTHSIG";
             case CPT_BIZREL:
-                return "business-relationship";
+                return "CPT_BIZREL";
             default:
-                return "personal-relationship";
+                return "CPT_PERSREL";
         }
     }
 
     private String mapToFilterType(String linkType) {
         switch (linkType) {
-            case "beneficial-owner":
+            case "CPT_BENOWNER":
                 return "CPT_BENOWNER";
-            case "authorized-representative":
+            case "CPT_AUTHREP":
                 return "CPT_AUTHREP";
-            case "authorized-signatory":
+            case "CPT_AUTHSIG":
                 return "CPT_AUTHSIG";
-            case "personal-relationship":
+            case "CPT_PERSREL":
                 return "CPT_PERSREL";
-            case "business-relationship":
+            case "CPT_BIZREL":
                 return "CPT_BIZREL";
-            case "joint-holder-or":
-            case "joint-holder-and":
+            case "JOINT_HOLDER_OR":
+            case "JOINT_HOLDER_AND":
                 return "JOINT_HOLDER";
             default:
                 if (linkType.startsWith("RT-")) return "CPT_PERSREL";

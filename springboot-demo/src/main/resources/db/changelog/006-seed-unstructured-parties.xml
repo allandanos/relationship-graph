@@ -185,7 +185,7 @@
             <column name="CUSTOMER_NUMBER" value="COR_D_00002"/>
             <column name="RELATED_PARTY_NUMBER" value="UNSTR_BO_001"/>
             <column name="RELATED_PARTY_TYPE" value="CPT_BENOWNER"/>
-            <column name="RELATIONSHIP_TYPE" value="beneficial-owner"/>
+            <column name="RELATIONSHIP_TYPE" value="CPT_BENOWNER"/>
             <column name="BENOWNER_OWNERSHIP" valueNumeric="35.50"/>
             <column name="BENOWNER_VOTING_RIGHTS" value="DIRECT"/>
             <column name="BENOWNER_CATEGORY" value="INDIVIDUAL"/>
@@ -209,7 +209,7 @@
             <column name="CUSTOMER_NUMBER" value="COR_D_00003"/>
             <column name="RELATED_PARTY_NUMBER" value="UNSTR_BO_002"/>
             <column name="RELATED_PARTY_TYPE" value="CPT_BENOWNER"/>
-            <column name="RELATIONSHIP_TYPE" value="beneficial-owner"/>
+            <column name="RELATIONSHIP_TYPE" value="CPT_BENOWNER"/>
             <column name="BENOWNER_OWNERSHIP" valueNumeric="22.00"/>
             <column name="BENOWNER_VOTING_RIGHTS" value="INDIRECT"/>
             <column name="BENOWNER_CATEGORY" value="INDIVIDUAL"/>
@@ -234,7 +234,7 @@
             <column name="CUSTOMER_NUMBER" value="COR_D_00008"/>
             <column name="RELATED_PARTY_NUMBER" value="UNSTR_BO_003"/>
             <column name="RELATED_PARTY_TYPE" value="CPT_BENOWNER"/>
-            <column name="RELATIONSHIP_TYPE" value="beneficial-owner"/>
+            <column name="RELATIONSHIP_TYPE" value="CPT_BENOWNER"/>
             <column name="BENOWNER_OWNERSHIP" valueNumeric="51.00"/>
             <column name="BENOWNER_VOTING_RIGHTS" value="DIRECT"/>
             <column name="BENOWNER_CATEGORY" value="CORPORATE"/>
@@ -260,7 +260,7 @@
             <column name="CUSTOMER_NUMBER" value="COR_D_00004"/>
             <column name="RELATED_PARTY_NUMBER" value="UNSTR_AR_001"/>
             <column name="RELATED_PARTY_TYPE" value="CPT_AUTHREP"/>
-            <column name="RELATIONSHIP_TYPE" value="authorized-representative"/>
+            <column name="RELATIONSHIP_TYPE" value="CPT_AUTHREP"/>
             <column name="STATUS" value="A"/>
             <column name="FIRST_NAME" value="Kenji"/>
             <column name="LAST_NAME" value="Watanabe"/>
@@ -282,7 +282,7 @@
             <column name="CUSTOMER_NUMBER" value="COR_D_00006"/>
             <column name="RELATED_PARTY_NUMBER" value="UNSTR_AS_001"/>
             <column name="RELATED_PARTY_TYPE" value="CPT_AUTHSIG"/>
-            <column name="RELATIONSHIP_TYPE" value="authorized-signatory"/>
+            <column name="RELATIONSHIP_TYPE" value="CPT_AUTHSIG"/>
             <column name="STATUS" value="A"/>
             <column name="FIRST_NAME" value="Amara"/>
             <column name="MIDDLE_NAME" value="B"/>
@@ -305,7 +305,7 @@
             <column name="CUSTOMER_NUMBER" value="COR_D_00009"/>
             <column name="RELATED_PARTY_NUMBER" value="UNSTR_AR_002"/>
             <column name="RELATED_PARTY_TYPE" value="CPT_AUTHREP"/>
-            <column name="RELATIONSHIP_TYPE" value="authorized-representative"/>
+            <column name="RELATIONSHIP_TYPE" value="CPT_AUTHREP"/>
             <column name="STATUS" value="A"/>
             <column name="COMMERCIAL_NAME" value="Clifford &amp; Associates LLP"/>
             <column name="RP_TIN" value="UK-TIN-881-223-445"/>

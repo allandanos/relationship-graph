@@ -192,10 +192,11 @@ export default function RelationshipGraph({
     [graph, rootCustomer, selectNode, setNeighbors, setEdges]
   );
 
-  // Click +/- badge = toggle expand only
+  // Click +/- badge = toggle expand + select node + center canvas
   const handleBadgeClick = useCallback(
     (node: CustomerNode) => {
       if (node.id === rootCustomer) return;
+      // Toggle expand/collapse
       setExpandedNodeIds((prev) => {
         const next = new Set(prev);
         if (next.has(node.id)) {
@@ -211,8 +212,17 @@ export default function RelationshipGraph({
         }
         return next;
       });
+      // Select node (show details panel)
+      selectNode(node);
+      if (graph) {
+        const neighbors = getNeighbors(graph, node.id);
+        setNeighbors(neighbors);
+        const pathKeys = shortestPathEdgeKeys(graph, rootCustomer, node.id);
+        const neighborKeys = getNeighborEdgeKeys(graph, node.id);
+        setEdges(pathKeys, neighborKeys);
+      }
     },
-    [rootCustomer, childrenOf]
+    [rootCustomer, childrenOf, graph, selectNode, setNeighbors, setEdges]
   );
 
   const handleBackgroundClick = useCallback(() => {

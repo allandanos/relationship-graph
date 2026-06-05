@@ -52,16 +52,16 @@ Both demos share the same core — graphology for graph algorithms, react-force-
 {
   "source": "cust_001",
   "target": "cust_002",
-  "type": "authorized-representative",
+  "type": "CPT_AUTHREP",
   "strength": 0.85
 }
 ```
 
 **Relationship types:**
-- `personal-relationship` — Between retail individuals
-- `authorized-representative` — Commercial → retail
-- `authorized-signatory` — Commercial → retail
-- `beneficial-owner` — Commercial → retail
+- `CPT_PERSREL` — Between retail individuals
+- `CPT_AUTHREP` — Commercial → retail
+- `CPT_AUTHSIG` — Commercial → retail
+- `CPT_BENOWNER` — Commercial → retail
 
 ### Top-level Envelope
 

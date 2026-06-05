@@ -80,4 +80,4 @@ filtered { nodes, links }
 
 `public/sample-data.json` — 212 nodes, 239 links, 5 degrees of separation. Retail nodes use `randomuser.me` portraits via `/api/avatar?url=` proxy. Commercial nodes use `ui-avatars.com` for logo-style initials, also proxied.
 
-Relationship types are directional: `personal-relationship` connects retail↔retail; `authorized-representative`, `authorized-signatory`, `beneficial-owner` connect commercial↔retail.
+Relationship types are directional: `CPT_PERSREL` connects retail↔retail; `CPT_AUTHREP`, `CPT_AUTHSIG`, `CPT_BENOWNER` connect commercial↔retail.

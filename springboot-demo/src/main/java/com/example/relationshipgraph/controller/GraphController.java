@@ -3,7 +3,6 @@ package com.example.relationshipgraph.controller;
 import com.example.relationshipgraph.model.dto.GraphPageRequest;
 import com.example.relationshipgraph.model.dto.GraphResponse;
 import com.example.relationshipgraph.model.dto.RelationshipTypesResponse;
-import com.example.relationshipgraph.service.BfsService;
 import com.example.relationshipgraph.service.GraphService;
 import com.example.relationshipgraph.service.RelationshipTypeService;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +18,6 @@ import java.util.concurrent.TimeUnit;
 public class GraphController {
 
     private final GraphService graphService;
-    private final BfsService bfsService;
     private final RelationshipTypeService relationshipTypeService;
 
     @GetMapping("/graph")
@@ -46,7 +44,7 @@ public class GraphController {
 
     @PostMapping("/graph/cache/refresh")
     public ResponseEntity<String> refreshCache() {
-        bfsService.refresh();
+        graphService.evictGraphCache();
         return ResponseEntity.ok("Cache invalidated, will reload on next request");
     }
 }

@@ -161,6 +161,25 @@ export default function Graph2D({
     return img;
   }, []);
 
+  const drawInitials = useCallback(
+    (ctx: CanvasRenderingContext2D, cx: number, cy: number, nodeSize: number, name: string) => {
+      const parts = name.trim().split(/\s+/);
+      let initials: string;
+      if (parts.length >= 2) {
+        initials = (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      } else {
+        initials = name.slice(0, 2).toUpperCase();
+      }
+      const fontSize = Math.max(4, nodeSize * 0.75);
+      ctx.font = `600 ${fontSize}px Inter, system-ui, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = theme === "dark" ? "rgba(241,245,249,0.9)" : "rgba(255,255,255,0.9)";
+      ctx.fillText(initials, cx, cy);
+    },
+    [theme]
+  );
+
   const paintNode = useCallback(
     (node: NodeObject, ctx: CanvasRenderingContext2D, globalScale: number) => {
       const degree = (node.__degree as number) ?? -1;
@@ -207,12 +226,14 @@ export default function Graph2D({
           ctx.arc(x, y, size, 0, 2 * Math.PI);
           ctx.fillStyle = color;
           ctx.fill();
+          drawInitials(ctx, x, y, size, (node.name as string) ?? node.id);
         }
       } else {
         ctx.beginPath();
         ctx.arc(x, y, size, 0, 2 * Math.PI);
         ctx.fillStyle = color;
         ctx.fill();
+        drawInitials(ctx, x, y, size, (node.name as string) ?? node.id);
       }
 
       ctx.beginPath();
@@ -372,6 +393,7 @@ export default function Graph2D({
           const dx = graphCoords.x - bx;
           const dy = graphCoords.y - by;
           if (dx * dx + dy * dy <= badgeR * badgeR) {
+            fg.centerAt(node.x ?? 0, node.y ?? 0, 400);
             onBadgeClick(customerNode);
             return;
           }

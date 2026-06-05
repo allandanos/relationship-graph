@@ -167,7 +167,7 @@ export default function GraphControls({
       </div>
 
       {/* Search */}
-      <div style={{ position: "relative" }}>
+      <div style={{ position: "relative", zIndex: 20 }}>
         <input
           type="text"
           placeholder="Search customers..."

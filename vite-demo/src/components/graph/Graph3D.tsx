@@ -118,7 +118,7 @@ export default function Graph3D({
 
   useEffect(() => {
     hasZoomedRef.current = false;
-  }, [nodes]);
+  }, [rootId]);
 
   // Pre-compute connection counts (O(E) instead of O(N*E))
   const connectionCounts = useMemo(() => {
@@ -201,6 +201,31 @@ export default function Graph3D({
         depthWrite: false,
       });
       group.add(new THREE.Mesh(crystalGeo, crystalMat));
+
+      // Initials label when no avatar
+      if (!avatarUrl) {
+        const name = (node.name as string) ?? node.id;
+        const parts = name.trim().split(/\s+/);
+        const initials = parts.length >= 2
+          ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+          : name.slice(0, 2).toUpperCase();
+
+        const canvas = document.createElement("canvas");
+        canvas.width = 64;
+        canvas.height = 64;
+        const ctx = canvas.getContext("2d")!;
+        ctx.font = "bold 30px Inter, system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = theme === "dark" ? "rgba(241,245,249,0.9)" : "rgba(255,255,255,0.9)";
+        ctx.fillText(initials, 32, 32);
+
+        const tex = new THREE.CanvasTexture(canvas);
+        const spriteMat = new THREE.SpriteMaterial({ map: tex, transparent: true });
+        const sprite = new THREE.Sprite(spriteMat);
+        sprite.scale.set(size * 0.55, size * 0.55, 1);
+        group.add(sprite);
+      }
 
       const highlightGeo = new THREE.SphereGeometry(size * 0.09, 8, 8);
       const highlightMat = new THREE.MeshBasicMaterial({
@@ -311,22 +336,42 @@ export default function Graph3D({
         metadata: node.metadata as Record<string, string> | undefined,
       };
 
-      const now = Date.now();
-      if (
-        onNodeDoubleClick &&
-        lastClickNodeRef.current === node.id &&
-        now - lastClickTimeRef.current < 350
-      ) {
-        lastClickTimeRef.current = 0;
-        lastClickNodeRef.current = null;
-        onNodeDoubleClick(customerNode);
-      } else {
-        lastClickTimeRef.current = now;
-        lastClickNodeRef.current = node.id;
-        onNodeClick(customerNode);
+      // Detect click on expand/collapse badge by projecting badge 3D position to screen
+      const isExpanded = expandedNodeIds?.has(node.id) ?? false;
+      const isExpandable = expandableNodeIds?.has(node.id) ?? false;
+      if ((isExpanded || isExpandable) && onBadgeClick) {
+        const fg = graphRef.current;
+        if (fg) {
+          const connectionCount = (node.__connectionCount as number) ?? 0;
+          const isRoot = node.__isRoot as boolean;
+          const size = getNodeSize(connectionCount, isRoot) * SIZE_SCALE;
+
+          const badgePos = new THREE.Vector3(
+            (node.x ?? 0) + size * 0.4,
+            (node.y ?? 0) - size * 0.4,
+            (node.z ?? 0) + size * 0.3
+          );
+          const camera = fg.camera();
+          const canvas = fg.renderer().domElement;
+          const rect = canvas.getBoundingClientRect();
+          badgePos.project(camera);
+          const screenX = (badgePos.x * 0.5 + 0.5) * rect.width + rect.left;
+          const screenY = (badgePos.y * -0.5 + 0.5) * rect.height + rect.top;
+
+          const dx = lastMouseX3D - screenX;
+          const dy = lastMouseY3D - screenY;
+          const hitRadius = 22;
+          if (dx * dx + dy * dy <= hitRadius * hitRadius) {
+            fg.cameraPosition({ x: node.x ?? 0, y: node.y ?? 0, z: node.z ?? 0 }, undefined, 400);
+            onBadgeClick(customerNode);
+            return;
+          }
+        }
       }
+
+      onNodeClick(customerNode);
     },
-    [onNodeClick, onNodeDoubleClick]
+    [onNodeClick, onBadgeClick, expandedNodeIds, expandableNodeIds]
   );
 
   return (
