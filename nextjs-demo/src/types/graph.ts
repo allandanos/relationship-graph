@@ -43,11 +43,6 @@ export interface GraphMeta {
   maxDepth: number;
   degreeDistribution: Record<string, number>;
   totalReachable: number;
-  degree1Total: number;
-  degree1TotalPages: number;
-  degree1CurrentPage: number;
-  focalCustomer: string;
-  focalPath: string[];
 }
 
 export interface GraphPayload {

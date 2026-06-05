@@ -5,11 +5,6 @@ import type { ThemeMode, ViewMode } from "@/types/graph";
 import type { RelationshipConfig } from "@/hooks/useRelationshipConfig";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 
-interface BreadcrumbItem {
-  id: string;
-  name: string;
-}
-
 interface GraphControlsProps {
   viewMode: ViewMode;
   onViewModeChange: (mode: ViewMode) => void;
@@ -30,21 +25,6 @@ interface GraphControlsProps {
   onSearchClear: () => void;
   onSearchResultClick: (id: string) => void;
   config: RelationshipConfig;
-  focalId: string;
-  focalName: string;
-  isFocusedOnRoot: boolean;
-  breadcrumb: BreadcrumbItem[];
-  onNavigateBack: (ancestorId: string) => void;
-  onResetFocus: () => void;
-  degree1Page: number;
-  degree1Total: number;
-  degree1TotalPages: number;
-  degree1PageSize: number;
-  degree2PageSize: number;
-  nextPage: () => void;
-  prevPage: () => void;
-  setDegree1PageSize: (size: number) => void;
-  setDegree2PageSize: (size: number) => void;
 }
 
 export default function GraphControls({
@@ -67,21 +47,6 @@ export default function GraphControls({
   onSearchClear,
   onSearchResultClick,
   config,
-  focalId,
-  focalName,
-  isFocusedOnRoot,
-  breadcrumb,
-  onNavigateBack,
-  onResetFocus,
-  degree1Page,
-  degree1Total,
-  degree1TotalPages,
-  degree1PageSize,
-  degree2PageSize,
-  nextPage,
-  prevPage,
-  setDegree1PageSize,
-  setDegree2PageSize,
 }: GraphControlsProps) {
   const isDark = theme === "dark";
   const { allTypes, types, getColor, getLabel } = config;
@@ -200,83 +165,6 @@ export default function GraphControls({
           </>
         )}
       </div>
-
-      {/* Focus breadcrumb */}
-      {!isFocusedOnRoot && (
-        <div
-          style={{
-            padding: isMobile ? "10px 12px" : "7px 12px",
-            borderRadius: 8,
-            border: `1px solid ${isDark ? "rgba(52,211,153,0.25)" : "rgba(5,150,105,0.15)"}`,
-            background: isDark
-              ? "rgba(52,211,153,0.08)"
-              : "rgba(5,150,105,0.05)",
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 4,
-              flexWrap: "wrap",
-              fontSize: 11,
-            }}
-          >
-            <button
-              onClick={onResetFocus}
-              style={{
-                background: "none",
-                border: "none",
-                color: isDark ? "#34d399" : "#059669",
-                cursor: "pointer",
-                padding: "2px 4px",
-                fontSize: 11,
-                fontWeight: 600,
-                borderRadius: 4,
-              }}
-              title="Back to root"
-            >
-              Root
-            </button>
-            {breadcrumb.map((item) => (
-              <span
-                key={item.id}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 4,
-                }}
-              >
-                <span style={{ color: isDark ? "#475569" : "#cbd5e1" }}>/</span>
-                <button
-                  onClick={() => onNavigateBack(item.id)}
-                  style={{
-                    background: "none",
-                    border: "none",
-                    color: isDark ? "#94a3b8" : "#64748b",
-                    cursor: "pointer",
-                    padding: "2px 4px",
-                    fontSize: 11,
-                    borderRadius: 4,
-                  }}
-                >
-                  {item.name}
-                </button>
-              </span>
-            ))}
-            <span style={{ color: isDark ? "#475569" : "#cbd5e1" }}>/</span>
-            <span
-              style={{
-                color: isDark ? "#e2e8f0" : "#1e293b",
-                fontWeight: 600,
-                fontSize: 11,
-              }}
-            >
-              {focalName}
-            </span>
-          </div>
-        </div>
-      )}
 
       {/* Search */}
       <div style={{ position: "relative" }}>
@@ -427,206 +315,6 @@ export default function GraphControls({
           <span>5th</span>
         </div>
       </div>
-
-      {/* Degree-1 pagination */}
-      {degree1TotalPages > 1 && (
-        <div
-          style={{
-            padding: isMobile ? "12px 16px" : "8px 12px",
-            borderRadius: 8,
-            border: `1px solid ${isDark ? "rgba(96,165,250,0.25)" : "rgba(59,130,246,0.15)"}`,
-            background: isDark
-              ? "rgba(96,165,250,0.06)"
-              : "rgba(59,130,246,0.04)",
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              marginBottom: 6,
-            }}
-          >
-            <span
-              style={{
-                fontSize: 11,
-                fontWeight: 600,
-                color: isDark ? "#60a5fa" : "#3b82f6",
-                textTransform: "uppercase",
-                letterSpacing: "0.5px",
-              }}
-            >
-              1st Degree
-            </span>
-            <span
-              style={{
-                fontSize: 11,
-                color: isDark ? "#94a3b8" : "#64748b",
-              }}
-            >
-              {degree1Total} connections
-            </span>
-          </div>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 8,
-            }}
-          >
-            <button
-              onClick={prevPage}
-              disabled={degree1Page === 0}
-              style={{
-                width: 28,
-                height: 28,
-                borderRadius: 6,
-                border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
-                background: degree1Page === 0
-                  ? "transparent"
-                  : isDark ? "rgba(30,41,59,0.9)" : "rgba(255,255,255,0.9)",
-                color: degree1Page === 0
-                  ? isDark ? "#334155" : "#cbd5e1"
-                  : isDark ? "#e2e8f0" : "#1e293b",
-                cursor: degree1Page === 0 ? "default" : "pointer",
-                fontSize: 14,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontWeight: 700,
-              }}
-            >
-              ‹
-            </button>
-            <span
-              style={{
-                fontSize: 12,
-                color: isDark ? "#e2e8f0" : "#1e293b",
-                fontWeight: 500,
-                minWidth: 80,
-                textAlign: "center",
-              }}
-            >
-              {degree1Page + 1} of {degree1TotalPages}
-            </span>
-            <button
-              onClick={nextPage}
-              disabled={degree1Page >= degree1TotalPages - 1}
-              style={{
-                width: 28,
-                height: 28,
-                borderRadius: 6,
-                border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
-                background: degree1Page >= degree1TotalPages - 1
-                  ? "transparent"
-                  : isDark ? "rgba(30,41,59,0.9)" : "rgba(255,255,255,0.9)",
-                color: degree1Page >= degree1TotalPages - 1
-                  ? isDark ? "#334155" : "#cbd5e1"
-                  : isDark ? "#e2e8f0" : "#1e293b",
-                cursor: degree1Page >= degree1TotalPages - 1 ? "default" : "pointer",
-                fontSize: 14,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontWeight: 700,
-              }}
-            >
-              ›
-            </button>
-          </div>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              gap: 6,
-              marginTop: 6,
-            }}
-          >
-            {[5, 10, 20].map((size) => (
-              <button
-                key={size}
-                onClick={() => setDegree1PageSize(size)}
-                style={{
-                  padding: "2px 8px",
-                  borderRadius: 4,
-                  fontSize: 10,
-                  fontWeight: degree1PageSize === size ? 600 : 400,
-                  border: `1px solid ${
-                    degree1PageSize === size
-                      ? isDark ? "rgba(96,165,250,0.4)" : "rgba(59,130,246,0.3)"
-                      : isDark ? "rgba(148,163,184,0.15)" : "rgba(0,0,0,0.08)"
-                  }`,
-                  background: degree1PageSize === size
-                    ? isDark ? "rgba(96,165,250,0.15)" : "rgba(59,130,246,0.1)"
-                    : "transparent",
-                  color: degree1PageSize === size
-                    ? isDark ? "#60a5fa" : "#3b82f6"
-                    : isDark ? "#94a3b8" : "#64748b",
-                  cursor: "pointer",
-                }}
-              >
-                {size}/page
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Degree-2+ per-parent size (when degree >= 2) */}
-      {maxDegree >= 2 && (
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            padding: isMobile ? "8px 12px" : "6px 10px",
-            borderRadius: 6,
-            border: `1px solid ${isDark ? "rgba(148,163,184,0.12)" : "rgba(0,0,0,0.06)"}`,
-            background: isDark
-              ? "rgba(30,41,59,0.5)"
-              : "rgba(255,255,255,0.5)",
-          }}
-        >
-          <span
-            style={{
-              fontSize: 11,
-              color: isDark ? "#94a3b8" : "#64748b",
-            }}
-          >
-            {maxDegree > 2 ? "Per neighbor" : "2nd degree"}
-          </span>
-          <div style={{ display: "flex", gap: 4 }}>
-            {[1, 3, 5, 10].map((size) => (
-              <button
-                key={size}
-                onClick={() => setDegree2PageSize(size)}
-                style={{
-                  padding: "2px 6px",
-                  borderRadius: 4,
-                  fontSize: 10,
-                  fontWeight: degree2PageSize === size ? 600 : 400,
-                  border: `1px solid ${
-                    degree2PageSize === size
-                      ? isDark ? "rgba(148,163,184,0.3)" : "rgba(0,0,0,0.12)"
-                      : "transparent"
-                  }`,
-                  background: degree2PageSize === size
-                    ? isDark ? "rgba(148,163,184,0.1)" : "rgba(0,0,0,0.04)"
-                    : "transparent",
-                  color: degree2PageSize === size
-                    ? isDark ? "#e2e8f0" : "#1e293b"
-                    : isDark ? "#64748b" : "#94a3b8",
-                  cursor: "pointer",
-                }}
-              >
-                {size}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
 
       {/* Stats */}
       <div

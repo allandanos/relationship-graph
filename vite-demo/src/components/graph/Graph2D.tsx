@@ -42,6 +42,8 @@ interface Graph2DProps {
   onNodeHover: (node: CustomerNode | null, x: number, y: number) => void;
   onBackgroundClick: () => void;
   getColor: (typeId: string, theme: ThemeMode) => string;
+  expandedNodeIds?: Set<string>;
+  expandableNodeIds?: Set<string>;
 }
 
 interface NodeObject {
@@ -77,16 +79,24 @@ export default function Graph2D({
   onNodeHover,
   onBackgroundClick,
   getColor,
+  expandedNodeIds,
+  expandableNodeIds,
 }: Graph2DProps) {
   const avatarCache = useRef<Map<string, HTMLImageElement>>(new Map());
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const graphRef = useRef<any>(null);
   const lastClickTimeRef = useRef(0);
   const lastClickNodeRef = useRef<string | null>(null);
+  const hasZoomedRef = useRef(false);
+
+  useEffect(() => {
+    hasZoomedRef.current = false;
+  }, [nodes]);
 
   useEffect(() => {
     const fg = graphRef.current;
-    if (fg) {
+    if (fg && !hasZoomedRef.current) {
+      hasZoomedRef.current = true;
       fg.zoom(3, 500);
     }
   }, [nodes]);
@@ -242,8 +252,35 @@ export default function Graph2D({
         ctx.fillStyle = theme === "dark" ? "#cbd5e1" : "#334155";
         ctx.fillText(label, x, y + size + 2);
       }
+
+      // Expand/collapse indicator badge
+      const isExpanded = expandedNodeIds?.has(nodeId) ?? false;
+      const isExpandable = expandableNodeIds?.has(nodeId) ?? false;
+      if (isExpanded || isExpandable) {
+        const badgeR = Math.max(2.5, size * 0.22);
+        const bx = x + size * 0.7;
+        const by = y + size * 0.7;
+
+        ctx.beginPath();
+        ctx.arc(bx, by, badgeR, 0, 2 * Math.PI);
+        ctx.fillStyle = isExpanded
+          ? (theme === "dark" ? "rgba(96,165,250,0.9)" : "rgba(59,130,246,0.85)")
+          : (theme === "dark" ? "rgba(52,211,153,0.9)" : "rgba(5,150,105,0.85)");
+        ctx.fill();
+
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(bx - badgeR * 0.45, by);
+        ctx.lineTo(bx + badgeR * 0.45, by);
+        if (!isExpanded) {
+          ctx.moveTo(bx, by - badgeR * 0.45);
+          ctx.lineTo(bx, by + badgeR * 0.45);
+        }
+        ctx.stroke();
+      }
     },
-    [theme, showLabels, selectedNodeId, highlightedNeighbors, searchIds, getAvatar, filteredLinkPairs]
+    [theme, showLabels, selectedNodeId, highlightedNeighbors, searchIds, getAvatar, filteredLinkPairs, expandedNodeIds, expandableNodeIds]
   );
 
   const paintLink = useCallback(
@@ -373,7 +410,9 @@ export default function Graph2D({
         );
       }}
       onBackgroundClick={onBackgroundClick}
-      cooldownTicks={200}
+      cooldownTicks={100}
+      d3AlphaDecay={0.06}
+      d3VelocityDecay={0.5}
       enableNodeDrag={true}
       enableZoomInteraction={true}
       enablePanInteraction={true}

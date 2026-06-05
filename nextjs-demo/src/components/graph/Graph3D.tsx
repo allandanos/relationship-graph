@@ -34,6 +34,8 @@ interface Graph3DProps {
   onNodeHover: (node: CustomerNode | null, x: number, y: number) => void;
   onBackgroundClick: () => void;
   getColor: (typeId: string, theme: ThemeMode) => string;
+  expandedNodeIds?: Set<string>;
+  expandableNodeIds?: Set<string>;
 }
 
 interface NodeObject3D {
@@ -104,6 +106,8 @@ export default function Graph3D({
   onNodeHover,
   onBackgroundClick,
   getColor,
+  expandedNodeIds,
+  expandableNodeIds,
 }: Graph3DProps) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const graphRef = useRef<any>(null);
@@ -253,9 +257,45 @@ export default function Graph3D({
         group.add(ring);
       }
 
+      // Expand/collapse indicator badge
+      const isNodeExpanded = expandedNodeIds?.has(nodeId) ?? false;
+      const isNodeExpandable = expandableNodeIds?.has(nodeId) ?? false;
+      if (isNodeExpanded || isNodeExpandable) {
+        const badgeGeo = new THREE.SphereGeometry(size * 0.12, 12, 12);
+        const badgeMat = new THREE.MeshBasicMaterial({
+          color: new THREE.Color(
+            isNodeExpanded
+              ? (theme === "dark" ? "#60a5fa" : "#3b82f6")
+              : (theme === "dark" ? "#34d399" : "#059669")
+          ),
+          transparent: true,
+          opacity: 0.9,
+        });
+        const badge = new THREE.Mesh(badgeGeo, badgeMat);
+        badge.position.set(size * 0.4, -size * 0.4, size * 0.3);
+        group.add(badge);
+
+        // + or - line indicator
+        const lineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        const hLine = new THREE.Mesh(
+          new THREE.BoxGeometry(size * 0.1, size * 0.02, size * 0.02),
+          lineMat
+        );
+        hLine.position.set(size * 0.4, -size * 0.4, size * 0.31);
+        group.add(hLine);
+        if (!isNodeExpanded) {
+          const vLine = new THREE.Mesh(
+            new THREE.BoxGeometry(size * 0.02, size * 0.1, size * 0.02),
+            lineMat
+          );
+          vLine.position.set(size * 0.4, -size * 0.4, size * 0.31);
+          group.add(vLine);
+        }
+      }
+
       return group;
     },
-    [theme, selectedNodeId, highlightedNeighbors, searchIds, filteredLinkPairs]
+    [theme, selectedNodeId, highlightedNeighbors, searchIds, filteredLinkPairs, expandedNodeIds, expandableNodeIds]
   );
 
   const handleNodeClick = useCallback(

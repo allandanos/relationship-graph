@@ -11,10 +11,7 @@ import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Collections;
-import java.util.Set;
 import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api")
@@ -28,26 +25,11 @@ public class GraphController {
     @GetMapping("/graph")
     public ResponseEntity<GraphResponse> getGraph(
             @RequestParam String rootCustomer,
-            @RequestParam(defaultValue = "5") int maxDegree,
-            @RequestParam(required = false) String focalCustomer,
-            @RequestParam(defaultValue = "0") int degree1Page,
-            @RequestParam(defaultValue = "10") int degree1PageSize,
-            @RequestParam(defaultValue = "3") int degree2PageSize,
-            @RequestParam(required = false) String relationshipTypes,
-            @RequestParam(required = false) String pinnedNodes) {
-
-        Set<String> relTypes = parseCommaSet(relationshipTypes);
-        Set<String> pinned = parseCommaSet(pinnedNodes);
+            @RequestParam(defaultValue = "5") int maxDegree) {
 
         GraphPageRequest request = GraphPageRequest.builder()
                 .rootCustomer(rootCustomer)
                 .maxDegree(maxDegree)
-                .focalCustomer(focalCustomer != null ? focalCustomer : rootCustomer)
-                .degree1Page(degree1Page)
-                .degree1PageSize(degree1PageSize)
-                .degree2PageSize(degree2PageSize)
-                .relationshipTypes(relTypes.isEmpty() ? null : relTypes)
-                .pinnedNodes(pinned)
                 .build();
 
         return ResponseEntity.ok()
@@ -66,13 +48,5 @@ public class GraphController {
     public ResponseEntity<String> refreshCache() {
         bfsService.refresh();
         return ResponseEntity.ok("Cache invalidated, will reload on next request");
-    }
-
-    private Set<String> parseCommaSet(String value) {
-        if (value == null || value.isBlank()) return Collections.emptySet();
-        return Set.of(value.split(",")).stream()
-                .map(String::trim)
-                .filter(s -> !s.isEmpty())
-                .collect(Collectors.toSet());
     }
 }

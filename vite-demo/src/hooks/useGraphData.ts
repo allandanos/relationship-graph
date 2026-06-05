@@ -10,25 +10,10 @@ const DEFAULT_ROOT = "cust_001";
 export interface GraphPageParams {
   rootCustomer: string;
   maxDegree: number;
-  focalCustomer?: string | null;
-  degree1Page?: number;
-  degree1PageSize?: number;
-  degree2PageSize?: number;
-  relationshipTypes?: string[];
-  pinnedNodes?: string[];
 }
 
 export function useGraphData(params: GraphPageParams) {
-  const {
-    rootCustomer = DEFAULT_ROOT,
-    maxDegree = 5,
-    focalCustomer,
-    degree1Page = 0,
-    degree1PageSize = 10,
-    degree2PageSize = 3,
-    relationshipTypes,
-    pinnedNodes,
-  } = params;
+  const { rootCustomer = DEFAULT_ROOT, maxDegree = 5 } = params;
 
   const [payload, setPayload] = useState<GraphPayload | null>(null);
   const [loading, setLoading] = useState(true);
@@ -43,16 +28,6 @@ export function useGraphData(params: GraphPageParams) {
       const sp = new URLSearchParams();
       sp.set("rootCustomer", rootCustomer);
       sp.set("maxDegree", String(maxDegree));
-      if (focalCustomer) sp.set("focalCustomer", focalCustomer);
-      if (degree1Page > 0) sp.set("degree1Page", String(degree1Page));
-      if (degree1PageSize !== 10) sp.set("degree1PageSize", String(degree1PageSize));
-      if (degree2PageSize !== 3) sp.set("degree2PageSize", String(degree2PageSize));
-      if (relationshipTypes && relationshipTypes.length > 0) {
-        sp.set("relationshipTypes", relationshipTypes.join(","));
-      }
-      if (pinnedNodes && pinnedNodes.length > 0) {
-        sp.set("pinnedNodes", pinnedNodes.join(","));
-      }
       url = `${API_URL}/graph?${sp.toString()}`;
     } else {
       url = "/sample-data.json";
@@ -71,23 +46,13 @@ export function useGraphData(params: GraphPageParams) {
         setError(err.message);
         setLoading(false);
       });
-  }, [
-    rootCustomer,
-    maxDegree,
-    focalCustomer,
-    degree1Page,
-    degree1PageSize,
-    degree2PageSize,
-    relationshipTypes?.join(","),
-    pinnedNodes?.join(","),
-  ]);
+  }, [rootCustomer, maxDegree]);
 
   const graph = useMemo(() => {
     if (!payload) return null;
     return buildGraphologyGraph(payload.nodes, payload.links);
   }, [payload]);
 
-  // Derive degrees from server-provided degreeFromFocal, fallback to computeDegrees
   const degrees = useMemo(() => {
     if (!payload) return null;
     const hasServerDegrees = payload.nodes.some(
@@ -100,7 +65,6 @@ export function useGraphData(params: GraphPageParams) {
       }
       return deg;
     }
-    // Static fallback: compute degrees client-side
     if (!graph) return null;
     return computeDegrees(graph, payload.rootCustomer, payload.meta.maxDepth);
   }, [payload, graph]);

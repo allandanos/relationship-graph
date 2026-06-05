@@ -14,8 +14,4 @@ public class BfsResult {
     private Map<String, List<String>> childrenOf;
     private Map<String, String> parentOf;
     private Set<String> allVisited;
-    @Builder.Default
-    private int degree1Total = 0;
-    @Builder.Default
-    private int degree1TotalPages = 0;
 }

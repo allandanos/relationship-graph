@@ -21,8 +21,6 @@ import java.util.stream.Collectors;
 public class GraphService {
 
     private static final int ORACLE_IN_LIMIT = 999;
-    private static final int MAX_VISIBLE_NODES = 200;
-    private static final int MAX_SUPPORTED_DEPTH = 5;
 
     private final BfsService bfsService;
     private final RelatedPartyRepository relatedPartyRepository;
@@ -32,94 +30,33 @@ public class GraphService {
     private final NonDepositorRetailRepository nonDepositorRetailRepository;
     private final NonDepositorCorporateRepository nonDepositorCorporateRepository;
 
-    // ── Paginated graph building ──
+    // ── Eager-load graph building ──
 
     @Transactional(readOnly = true)
     public GraphResponse buildGraph(GraphPageRequest request) {
         String rootCustomer = request.getRootCustomer();
-        String focalCustomer = request.getFocalCustomer() != null
-                ? request.getFocalCustomer() : rootCustomer;
         int maxDegree = request.getMaxDegree();
 
-        log.debug("Building paginated graph: root={}, focal={}, maxDegree={}, page={}",
-                rootCustomer, focalCustomer, maxDegree, request.getDegree1Page());
+        log.debug("Building graph: root={}, maxDegree={}", rootCustomer, maxDegree);
         long start = System.currentTimeMillis();
 
-        // Phase 1: BFS from root — always explore full depth so every navigable node
-        // has a correct degree-from-root, even when display maxDegree is small.
-        int rootBfsDepth = Math.max(maxDegree, MAX_SUPPORTED_DEPTH);
-        BfsResult rootBfs = bfsService.computeBfs(rootCustomer, rootBfsDepth);
+        // Full BFS from root up to maxDegree
+        BfsResult bfs = bfsService.computeBfs(rootCustomer, maxDegree);
+        Map<String, Integer> degrees = bfs.getNodeDegrees();
+        Set<String> visibleNodeIds = bfs.getAllVisited();
 
-        Set<String> pinnedNodes = request.getPinnedNodes() != null
-                ? request.getPinnedNodes() : Collections.emptySet();
-
-        // Phase 1b: Bounded BFS from focal — only discovers visible nodes (O(visible_nodes))
-        BfsResult focalBfs = bfsService.computeBoundedBfs(
-                focalCustomer, maxDegree,
-                request.getDegree1Page(), request.getDegree1PageSize(),
-                request.getDegree2PageSize(), pinnedNodes);
-
-        Map<String, Integer> focalDegrees = focalBfs.getNodeDegrees();
-        Set<String> visibleNodeIds = focalBfs.getAllVisited();
-
-        // If focal is not in its own BFS tree (shouldn't happen), return empty
-        if (!focalDegrees.containsKey(focalCustomer)) {
-            return buildEmptyResponse(rootCustomer, focalCustomer, maxDegree);
-        }
-
-        // Ensure path from root to focal is always visible (trace BFS tree)
-        List<String> focalPath = new ArrayList<>();
-        focalPath.add(rootCustomer);
-        if (!focalCustomer.equals(rootCustomer)) {
-            Map<String, String> rootParentOf = rootBfs.getParentOf();
-            LinkedList<String> pathFromFocal = new LinkedList<>();
-            String current = focalCustomer;
-            while (current != null && !current.equals(rootCustomer)) {
-                pathFromFocal.addFirst(current);
-                String parent = rootParentOf.get(current);
-                if (parent != null) {
-                    visibleNodeIds.add(parent);
-                    current = parent;
-                } else {
-                    break;
-                }
-            }
-            focalPath.addAll(pathFromFocal);
-        }
-
-        // Pagination metadata (from bounded BFS)
-        int degree1Total = focalBfs.getDegree1Total();
-        int degree1TotalPages = focalBfs.getDegree1TotalPages();
-        int clampedPage = Math.max(0, Math.min(request.getDegree1Page(), degree1TotalPages - 1));
-
-        // Degree from root for display (preserves true degree when navigating)
-        Map<String, Integer> rootDegrees = rootBfs.getNodeDegrees();
-        int focalDegFromRoot = rootDegrees.getOrDefault(focalCustomer, 0);
-        Map<String, Integer> degreeFromRoot = new LinkedHashMap<>();
-        for (String nodeId : visibleNodeIds) {
-            Integer rootDeg = rootDegrees.get(nodeId);
-            if (rootDeg != null) {
-                degreeFromRoot.put(nodeId, rootDeg);
-            } else {
-                // Node discovered by focal BFS but not root BFS: approximate
-                int degFromFocal = focalDegrees.getOrDefault(nodeId, 0);
-                degreeFromRoot.put(nodeId, focalDegFromRoot + degFromFocal);
-            }
-        }
-
-        // Phase 2: Resolve full data only for visible nodes
+        // Resolve node data with degree-from-root
         List<String> visibleList = new ArrayList<>(visibleNodeIds);
-        List<NodeDTO> nodes = buildNodesWithDegree(visibleList, degreeFromRoot);
+        List<NodeDTO> nodes = buildNodesWithDegree(visibleList, degrees);
 
-        // Build links between visible nodes
-        Set<String> allowedLinkTypes = request.getRelationshipTypes();
-        List<LinkDTO> links = buildLinksForVisibleNodes(visibleNodeIds, allowedLinkTypes);
+        // Build all links between visible nodes
+        List<LinkDTO> links = buildLinksForVisibleNodes(visibleNodeIds, null);
 
-        // Meta: degree distribution from root BFS
+        // Degree distribution
         Map<String, Integer> degreeDistribution = new LinkedHashMap<>();
         for (int d = 1; d <= maxDegree; d++) {
             int count = 0;
-            for (Integer deg : rootDegrees.values()) {
+            for (Integer deg : degrees.values()) {
                 if (deg == d) count++;
             }
             if (count > 0) degreeDistribution.put(String.valueOf(d), count);
@@ -130,16 +67,11 @@ public class GraphService {
                 .totalLinks(links.size())
                 .maxDepth(maxDegree)
                 .degreeDistribution(degreeDistribution)
-                .totalReachable(rootBfs.getAllVisited().size())
-                .degree1Total(degree1Total)
-                .degree1TotalPages(degree1TotalPages)
-                .degree1CurrentPage(clampedPage)
-                .focalCustomer(focalCustomer)
-                .focalPath(focalPath)
+                .totalReachable(visibleNodeIds.size())
                 .build();
 
         long totalTime = System.currentTimeMillis() - start;
-        log.debug("Paginated graph built: {} nodes, {} links in {}ms", nodes.size(), links.size(), totalTime);
+        log.debug("Graph built: {} nodes, {} links in {}ms", nodes.size(), links.size(), totalTime);
 
         return GraphResponse.builder()
                 .version("1.0")
@@ -149,22 +81,6 @@ public class GraphService {
                 .links(links)
                 .meta(meta)
                 .build();
-    }
-
-    // ── Legacy non-paginated endpoint (backward compat) ──
-
-    @Transactional(readOnly = true)
-    public GraphResponse buildGraph(String rootCustomer, int maxDegree) {
-        GraphPageRequest request = GraphPageRequest.builder()
-                .rootCustomer(rootCustomer)
-                .maxDegree(maxDegree)
-                .focalCustomer(rootCustomer)
-                .degree1Page(0)
-                .degree1PageSize(Integer.MAX_VALUE)
-                .degree2PageSize(Integer.MAX_VALUE)
-                .pinnedNodes(Collections.emptySet())
-                .build();
-        return buildGraph(request);
     }
 
     // ── Build nodes with degree-from-focal ──
@@ -277,32 +193,6 @@ public class GraphService {
             if (linkTypes.contains(subtype)) result.add(CounterPartyType.CPT_BIZREL);
         }
         return result;
-    }
-
-    private boolean isJointHolderType(String linkType, Set<String> allowedTypes) {
-        if (allowedTypes == null) return true;
-        return allowedTypes.contains(linkType);
-    }
-
-    private GraphResponse buildEmptyResponse(String rootCustomer, String focalCustomer, int maxDegree) {
-        return GraphResponse.builder()
-                .version("1.0")
-                .generatedAt(LocalDateTime.now().format(DateTimeFormatter.ISO_DATE_TIME))
-                .rootCustomer(rootCustomer)
-                .nodes(Collections.emptyList())
-                .links(Collections.emptyList())
-                .meta(MetaDTO.builder()
-                        .totalNodes(0)
-                        .totalLinks(0)
-                        .maxDepth(maxDegree)
-                        .degreeDistribution(Collections.emptyMap())
-                        .totalReachable(0)
-                        .degree1Total(0)
-                        .degree1TotalPages(0)
-                        .degree1CurrentPage(0)
-                        .focalCustomer(focalCustomer)
-                        .build())
-                .build();
     }
 
     // ── Chunked query helper ──

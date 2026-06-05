@@ -10,7 +10,6 @@ import type {
   ThemeMode,
 } from "@/types/graph";
 import { useGraphData } from "@/hooks/useGraphData";
-import { useFocusNavigation } from "@/hooks/useFocusNavigation";
 import { useGraphSearch } from "@/hooks/useGraphSearch";
 import { useNodeSelection } from "@/hooks/useNodeSelection";
 import { useTheme } from "@/hooks/useTheme";
@@ -20,7 +19,7 @@ import {
   getNeighbors,
   shortestPathEdgeKeys,
   getNeighborEdgeKeys,
-  filterPaginated,
+  computeAllPaths,
 } from "@/lib/degree-traversal";
 import GraphControls from "./GraphControls";
 import NodeDetail from "./NodeDetail";
@@ -49,7 +48,11 @@ export default function RelationshipGraph({
   const [viewMode, setViewMode] = useState<ViewMode>("2d");
   const [maxDegree, setMaxDegree] = useState(2);
   const [showLabels, setShowLabels] = useState(false);
-  const [activeTypes, setActiveTypes] = useState<Set<string>>(() => new Set());
+  // null = not yet initialized (auto-select all on first load); explicit Set = user choice
+  const [activeTypes, setActiveTypes] = useState<Set<string> | null>(null);
+  const [expandedNodeIds, setExpandedNodeIds] = useState<Set<string>>(
+    () => new Set()
+  );
   const {
     selectedNode,
     highlightedNeighbors,
@@ -65,137 +68,146 @@ export default function RelationshipGraph({
   const isTouch = useIsTouchDevice();
   const allTypes = config.allTypes;
 
+  // Initialize: null → all types; explicit empty Set stays empty (user cleared)
   const initialized = useMemo(() => {
-    if (allTypes.length > 0 && activeTypes.size === 0) {
-      return new Set(allTypes);
-    }
-    return activeTypes;
-  }, [allTypes, activeTypes]);
+    if (activeTypes !== null) return activeTypes;
+    if (allTypes.length > 0) return new Set(allTypes);
+    return new Set<string>();
+  }, [activeTypes, allTypes]);
 
-  // Focus navigation state (pure state, no BFS)
-  const {
-    focalId,
-    isFocusedOnRoot,
-    breadcrumb,
-    degree1Page,
-    degree1PageSize,
-    degree2PageSize,
-    pinnedNodeIds,
-    navigateTo,
-    navigateBack,
-    resetFocus,
-    nextPage,
-    prevPage,
-    setDegree1PageSize,
-    setDegree2PageSize,
-    syncBreadcrumbFromServer,
-  } = useFocusNavigation(rootCustomer);
-
-  // Build API params from navigation state
   const apiParams = useMemo(
-    () => ({
-      rootCustomer,
-      maxDegree,
-      focalCustomer: isFocusedOnRoot ? rootCustomer : focalId,
-      degree1Page,
-      degree1PageSize,
-      degree2PageSize,
-      relationshipTypes:
-        initialized.size < allTypes.length ? Array.from(initialized) : undefined,
-      pinnedNodes: pinnedNodeIds.length > 0 ? pinnedNodeIds : undefined,
-    }),
-    [
-      rootCustomer,
-      maxDegree,
-      focalId,
-      isFocusedOnRoot,
-      degree1Page,
-      degree1PageSize,
-      degree2PageSize,
-      initialized,
-      allTypes.length,
-      pinnedNodeIds,
-    ]
+    () => ({ rootCustomer, maxDegree }),
+    [rootCustomer, maxDegree]
   );
 
-  // Fetch paginated graph data from backend
   const { payload, graph, degrees, getNodeDegree, loading, error } =
     useGraphData(apiParams);
 
-  // Sync breadcrumb from server-provided focalPath
+  // Reset expand state when root or degree changes
   useEffect(() => {
-    if (!payload?.meta?.focalPath || isFocusedOnRoot) return;
-    const nodeNames = new Map<string, string>();
-    for (const n of payload.nodes) {
-      nodeNames.set(n.id, n.name);
-    }
-    syncBreadcrumbFromServer(payload.meta.focalPath, nodeNames);
-  }, [payload?.meta?.focalPath, isFocusedOnRoot, syncBreadcrumbFromServer]);
+    setExpandedNodeIds(new Set());
+  }, [rootCustomer, maxDegree]);
 
-  const focalName = useMemo(() => {
-    if (isFocusedOnRoot) return "";
-    if (graph && focalId) {
-      return graph.getNodeAttributes(focalId)?.name ?? focalId;
+  // BFS tree from root — used for expand/collapse
+  const bfsTree = useMemo(() => {
+    if (!graph || !graph.hasNode(rootCustomer)) return null;
+    return computeAllPaths(graph, rootCustomer, maxDegree);
+  }, [graph, rootCustomer, maxDegree]);
+
+  // Children map derived from BFS parent map
+  const childrenOf = useMemo(() => {
+    if (!bfsTree) return new Map<string, string[]>();
+    const children = new Map<string, string[]>();
+    for (const [child, parent] of bfsTree.parent) {
+      if (!children.has(parent)) children.set(parent, []);
+      children.get(parent)!.push(child);
     }
-    return "";
-  }, [isFocusedOnRoot, graph, focalId]);
+    return children;
+  }, [bfsTree]);
+
+  // Visible nodes: root + root's children (degree 1) always shown,
+  // plus children of each expanded node
+  const visibleNodeIds = useMemo(() => {
+    const visible = new Set<string>();
+    visible.add(rootCustomer);
+    for (const child of childrenOf.get(rootCustomer) ?? []) {
+      visible.add(child);
+    }
+    for (const expandedId of expandedNodeIds) {
+      for (const child of childrenOf.get(expandedId) ?? []) {
+        visible.add(child);
+      }
+    }
+    return visible;
+  }, [rootCustomer, childrenOf, expandedNodeIds]);
+
+  // Visible non-root nodes that have hidden children (show "+" indicator)
+  const expandableNodeIds = useMemo(() => {
+    const expandable = new Set<string>();
+    for (const [parentId, children] of childrenOf) {
+      if (parentId === rootCustomer) continue;
+      if (visibleNodeIds.has(parentId)) {
+        if (children.some((c) => !visibleNodeIds.has(c))) {
+          expandable.add(parentId);
+        }
+      }
+    }
+    return expandable;
+  }, [childrenOf, visibleNodeIds, rootCustomer]);
+
+  const allNodes = payload?.nodes ?? [];
+  const allLinks = payload?.links ?? [];
+
+  // Filter nodes/links by expand/collapse visibility
+  const visibleNodes = useMemo(
+    () => allNodes.filter((n) => visibleNodeIds.has(n.id)),
+    [allNodes, visibleNodeIds]
+  );
+  const visibleLinks = useMemo(
+    () =>
+      allLinks.filter((l) => {
+        const src = typeof l.source === "string" ? l.source : l.source;
+        const tgt = typeof l.target === "string" ? l.target : l.target;
+        return visibleNodeIds.has(src) && visibleNodeIds.has(tgt);
+      }),
+    [allLinks, visibleNodeIds]
+  );
+
+  // Relationship type filter — visual hiding via filteredLinkPairs
+  const filteredLinkPairs = useMemo(() => {
+    if (initialized.size === allTypes.length) return null;
+    const linkPairs = new Set<string>();
+    const nodeIds = new Set<string>([rootCustomer]);
+    for (const link of visibleLinks) {
+      const src = typeof link.source === "string" ? link.source : link.source;
+      const tgt = typeof link.target === "string" ? link.target : link.target;
+      if (initialized.has(link.type)) {
+        const pair = src < tgt ? `${src}::${tgt}` : `${tgt}::${src}`;
+        linkPairs.add(pair);
+        nodeIds.add(src);
+        nodeIds.add(tgt);
+      }
+    }
+    return { linkPairs, nodeIds };
+  }, [initialized, allTypes.length, visibleLinks, rootCustomer]);
 
   const { query, results, search, clear } = useGraphSearch(graph);
   const [hoveredInfo, setHoveredInfo] = useState<HoveredInfo | null>(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
   const tooltipRef = useRef<HTMLDivElement>(null);
 
-  // Apply client-side pagination so degree2PageSize is enforced even with sample data.
-  // When the backend already paginated, this is a near-no-op on the smaller payload.
-  const filtered = useMemo(() => {
-    if (!graph) return { nodes: [] as CustomerNode[], links: [] as any[], degree1Total: 0, degree1TotalPages: 0, degree1Page: 0, totalReachable: 0 };
-    const effectiveFocal = focalId ?? rootCustomer;
-    return filterPaginated(
-      graph,
-      effectiveFocal,
-      maxDegree,
-      degree1Page,
-      degree1PageSize,
-      degree2PageSize,
-      new Set(pinnedNodeIds)
-    );
-  }, [graph, focalId, rootCustomer, maxDegree, degree1Page, degree1PageSize, degree2PageSize, pinnedNodeIds]);
-
-  // Extract pagination metadata: prefer server values, fall back to client-computed
-  const degree1Total = payload?.meta?.degree1Total ?? filtered.degree1Total;
-  const degree1TotalPages = payload?.meta?.degree1TotalPages ?? filtered.degree1TotalPages;
-  const totalReachable =
-    payload?.meta?.totalReachable ?? filtered.totalReachable ?? payload?.meta?.totalNodes ?? 0;
-  const nodes = filtered.nodes;
-  const links = filtered.links;
-
+  // Click = select + toggle expand
   const handleNodeClick = useCallback(
     (node: CustomerNode) => {
       selectNode(node);
       if (graph) {
         const neighbors = getNeighbors(graph, node.id);
         setNeighbors(neighbors);
-        const effectiveFocal = focalId ?? rootCustomer;
-        const pathKeys = shortestPathEdgeKeys(graph, effectiveFocal, node.id);
+        const pathKeys = shortestPathEdgeKeys(graph, rootCustomer, node.id);
         const neighborKeys = getNeighborEdgeKeys(graph, node.id);
         setEdges(pathKeys, neighborKeys);
       }
+      // Toggle expand/collapse
+      if (node.id !== rootCustomer) {
+        setExpandedNodeIds((prev) => {
+          const next = new Set(prev);
+          if (next.has(node.id)) {
+            next.delete(node.id);
+            // Collapse all descendants
+            const stack = [...(childrenOf.get(node.id) ?? [])];
+            while (stack.length > 0) {
+              const child = stack.pop()!;
+              next.delete(child);
+              stack.push(...(childrenOf.get(child) ?? []));
+            }
+          } else {
+            next.add(node.id);
+          }
+          return next;
+        });
+      }
     },
-    [graph, focalId, rootCustomer, selectNode, setNeighbors, setEdges]
-  );
-
-  const handleNodeDoubleClick = useCallback(
-    (node: CustomerNode) => {
-      if (node.id === (focalId ?? rootCustomer)) return;
-      // Get current focal name for breadcrumb
-      const currentFocalName = (() => {
-        if (isFocusedOnRoot || !graph || !focalId) return "";
-        return graph.getNodeAttributes(focalId).name ?? focalId;
-      })();
-      navigateTo(node.id, node.name, currentFocalName);
-      clearSelection();
-    },
-    [focalId, rootCustomer, isFocusedOnRoot, graph, navigateTo, clearSelection]
+    [graph, rootCustomer, selectNode, setNeighbors, setEdges, childrenOf]
   );
 
   const handleBackgroundClick = useCallback(() => {
@@ -217,13 +229,12 @@ export default function RelationshipGraph({
       };
       selectNode(node);
       setNeighbors(getNeighbors(graph, nodeId));
-      const effectiveFocal = focalId ?? rootCustomer;
-      const pathKeys = shortestPathEdgeKeys(graph, effectiveFocal, nodeId);
+      const pathKeys = shortestPathEdgeKeys(graph, rootCustomer, nodeId);
       const neighborKeys = getNeighborEdgeKeys(graph, nodeId);
       setEdges(pathKeys, neighborKeys);
       clear();
     },
-    [graph, focalId, rootCustomer, selectNode, setNeighbors, setEdges, clear]
+    [graph, rootCustomer, selectNode, setNeighbors, setEdges, clear]
   );
 
   const handleNodeHover = useCallback(
@@ -233,10 +244,7 @@ export default function RelationshipGraph({
         return;
       }
 
-      const visibleNodeIds = new Set(nodes.map((n) => n.id));
-      const edgePairStr = (a: string, b: string) =>
-        a < b ? `${a}::${b}` : `${b}::${a}`;
-
+      const currentVisibleIds = visibleNodeIds;
       const relationships: Array<{
         type: string;
         neighborName: string;
@@ -244,7 +252,7 @@ export default function RelationshipGraph({
       }> = [];
       graph.forEachEdge(node.id, (_edge, attrs, source, target) => {
         const neighborId = source === node.id ? target : source;
-        if (!visibleNodeIds.has(neighborId)) return;
+        if (!currentVisibleIds.has(neighborId)) return;
 
         const neighborAttrs = graph.getNodeAttributes(neighborId);
         relationships.push({
@@ -257,7 +265,7 @@ export default function RelationshipGraph({
       setHoveredInfo({ node, relationships });
       setTooltipPos({ x, y });
     },
-    [graph, nodes]
+    [graph, visibleNodeIds]
   );
 
   const isDark = theme === "dark";
@@ -336,10 +344,10 @@ export default function RelationshipGraph({
       <Suspense fallback={null}>
         {viewMode === "2d" ? (
           <Graph2D
-            nodes={nodes}
-            links={links}
+            nodes={visibleNodes}
+            links={visibleLinks}
             rootId={rootCustomer}
-            focalId={focalId ?? rootCustomer}
+            focalId={rootCustomer}
             degrees={degrees}
             theme={theme}
             showLabels={showLabels}
@@ -347,20 +355,22 @@ export default function RelationshipGraph({
             highlightedNeighbors={highlightedNeighbors}
             pathEdgeKeys={pathEdgeKeys}
             neighborEdgeKeys={neighborEdgeKeys}
-            filteredLinkPairs={null}
+            filteredLinkPairs={filteredLinkPairs}
             searchResults={results}
             onNodeClick={handleNodeClick}
-            onNodeDoubleClick={handleNodeDoubleClick}
+            onNodeDoubleClick={undefined}
             onNodeHover={handleNodeHover}
             onBackgroundClick={handleBackgroundClick}
             getColor={config.getColor}
+            expandedNodeIds={expandedNodeIds}
+            expandableNodeIds={expandableNodeIds}
           />
         ) : (
           <Graph3D
-            nodes={nodes}
-            links={links}
+            nodes={visibleNodes}
+            links={visibleLinks}
             rootId={rootCustomer}
-            focalId={focalId ?? rootCustomer}
+            focalId={rootCustomer}
             degrees={degrees}
             theme={theme}
             showLabels={showLabels}
@@ -368,13 +378,15 @@ export default function RelationshipGraph({
             highlightedNeighbors={highlightedNeighbors}
             pathEdgeKeys={pathEdgeKeys}
             neighborEdgeKeys={neighborEdgeKeys}
-            filteredLinkPairs={null}
+            filteredLinkPairs={filteredLinkPairs}
             searchResults={results}
             onNodeClick={handleNodeClick}
-            onNodeDoubleClick={handleNodeDoubleClick}
+            onNodeDoubleClick={undefined}
             onNodeHover={handleNodeHover}
             onBackgroundClick={handleBackgroundClick}
             getColor={config.getColor}
+            expandedNodeIds={expandedNodeIds}
+            expandableNodeIds={expandableNodeIds}
           />
         )}
       </Suspense>
@@ -390,36 +402,15 @@ export default function RelationshipGraph({
         onShowLabelsChange={setShowLabels}
         activeTypes={initialized}
         onActiveTypesChange={setActiveTypes}
-        totalNodes={totalReachable}
-        visibleNodes={nodes.length}
-        visibleLinks={links.length}
+        totalNodes={payload?.meta?.totalNodes ?? 0}
+        visibleNodes={visibleNodes.length}
+        visibleLinks={visibleLinks.length}
         searchQuery={query}
         searchResults={results}
         onSearch={search}
         onSearchClear={clear}
         onSearchResultClick={handleSearchResultClick}
         config={config}
-        focalId={focalId ?? rootCustomer}
-        focalName={(() => {
-          if (isFocusedOnRoot) return "";
-          if (graph && focalId) {
-            return graph.getNodeAttributes(focalId).name ?? focalId;
-          }
-          return focalId ?? "";
-        })()}
-        isFocusedOnRoot={isFocusedOnRoot}
-        breadcrumb={breadcrumb}
-        onNavigateBack={navigateBack}
-        onResetFocus={resetFocus}
-        degree1Page={degree1Page}
-        degree1Total={degree1Total}
-        degree1TotalPages={degree1TotalPages}
-        degree1PageSize={degree1PageSize}
-        degree2PageSize={degree2PageSize}
-        nextPage={nextPage}
-        prevPage={prevPage}
-        setDegree1PageSize={setDegree1PageSize}
-        setDegree2PageSize={setDegree2PageSize}
       />
 
       <NodeDetail
