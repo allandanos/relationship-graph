@@ -36,6 +36,7 @@ interface Graph3DProps {
   getColor: (typeId: string, theme: ThemeMode) => string;
   expandedNodeIds?: Set<string>;
   expandableNodeIds?: Set<string>;
+  onBadgeClick?: (node: CustomerNode) => void;
 }
 
 interface NodeObject3D {
@@ -108,6 +109,7 @@ export default function Graph3D({
   getColor,
   expandedNodeIds,
   expandableNodeIds,
+  onBadgeClick,
 }: Graph3DProps) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const graphRef = useRef<any>(null);

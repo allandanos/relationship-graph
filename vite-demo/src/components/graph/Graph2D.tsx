@@ -44,6 +44,7 @@ interface Graph2DProps {
   getColor: (typeId: string, theme: ThemeMode) => string;
   expandedNodeIds?: Set<string>;
   expandableNodeIds?: Set<string>;
+  onBadgeClick?: (node: CustomerNode) => void;
 }
 
 interface NodeObject {
@@ -81,6 +82,7 @@ export default function Graph2D({
   getColor,
   expandedNodeIds,
   expandableNodeIds,
+  onBadgeClick,
 }: Graph2DProps) {
   const avatarCache = useRef<Map<string, HTMLImageElement>>(new Map());
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -338,34 +340,46 @@ export default function Graph2D({
     [theme, pathEdgePairs, neighborEdgePairs, filteredLinkPairs, getColor]
   );
 
+  const buildCustomerNode = (node: NodeObject): CustomerNode => ({
+    id: node.id,
+    name: (node.name as string) ?? node.id,
+    email: node.email as string | undefined,
+    avatar: node.avatar as string | undefined,
+    type: (node.type as "retail" | "commercial") ?? "retail",
+    tags: node.tags as string[] | undefined,
+    metadata: node.metadata as Record<string, string> | undefined,
+  });
+
   const handleNodeClick = useCallback(
     (node: NodeObject) => {
-      const customerNode: CustomerNode = {
-        id: node.id,
-        name: (node.name as string) ?? node.id,
-        email: node.email as string | undefined,
-        avatar: node.avatar as string | undefined,
-        type: (node.type as "retail" | "commercial") ?? "retail",
-        tags: node.tags as string[] | undefined,
-        metadata: node.metadata as Record<string, string> | undefined,
-      };
+      const customerNode = buildCustomerNode(node);
 
-      const now = Date.now();
-      if (
-        onNodeDoubleClick &&
-        lastClickNodeRef.current === node.id &&
-        now - lastClickTimeRef.current < 350
-      ) {
-        lastClickTimeRef.current = 0;
-        lastClickNodeRef.current = null;
-        onNodeDoubleClick(customerNode);
-      } else {
-        lastClickTimeRef.current = now;
-        lastClickNodeRef.current = node.id;
-        onNodeClick(customerNode);
+      // Detect click on expand/collapse badge
+      const isExpanded = expandedNodeIds?.has(node.id) ?? false;
+      const isExpandable = expandableNodeIds?.has(node.id) ?? false;
+      if ((isExpanded || isExpandable) && onBadgeClick) {
+        const fg = graphRef.current as ForceGraphMethods | null;
+        if (fg) {
+          const graphCoords = fg.screen2GraphCoords(lastMouseX, lastMouseY);
+          const size = getNodeSize(
+            (node.__connectionCount as number) ?? 0,
+            node.__isRoot as boolean
+          );
+          const bx = (node.x ?? 0) + size * 0.7;
+          const by = (node.y ?? 0) + size * 0.7;
+          const badgeR = Math.max(2.5, size * 0.22) + 3;
+          const dx = graphCoords.x - bx;
+          const dy = graphCoords.y - by;
+          if (dx * dx + dy * dy <= badgeR * badgeR) {
+            onBadgeClick(customerNode);
+            return;
+          }
+        }
       }
+
+      onNodeClick(customerNode);
     },
-    [onNodeClick, onNodeDoubleClick]
+    [onNodeClick, onBadgeClick, expandedNodeIds, expandableNodeIds]
   );
 
   return (

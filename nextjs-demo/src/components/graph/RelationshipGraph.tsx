@@ -161,7 +161,8 @@ export default function RelationshipGraph({
     for (const link of visibleLinks) {
       const src = typeof link.source === "string" ? link.source : link.source;
       const tgt = typeof link.target === "string" ? link.target : link.target;
-      if (initialized.has(link.type)) {
+      const filterType = config.resolveFilterType(link.type);
+      if (initialized.has(filterType)) {
         const pair = src < tgt ? `${src}::${tgt}` : `${tgt}::${src}`;
         linkPairs.add(pair);
         nodeIds.add(src);
@@ -169,14 +170,14 @@ export default function RelationshipGraph({
       }
     }
     return { linkPairs, nodeIds };
-  }, [initialized, allTypes.length, visibleLinks, rootCustomer]);
+  }, [initialized, allTypes.length, visibleLinks, rootCustomer, config]);
 
   const { query, results, search, clear } = useGraphSearch(graph);
   const [hoveredInfo, setHoveredInfo] = useState<HoveredInfo | null>(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
   const tooltipRef = useRef<HTMLDivElement>(null);
 
-  // Click = select + toggle expand
+  // Click node body = select only (show details)
   const handleNodeClick = useCallback(
     (node: CustomerNode) => {
       selectNode(node);
@@ -187,27 +188,31 @@ export default function RelationshipGraph({
         const neighborKeys = getNeighborEdgeKeys(graph, node.id);
         setEdges(pathKeys, neighborKeys);
       }
-      // Toggle expand/collapse
-      if (node.id !== rootCustomer) {
-        setExpandedNodeIds((prev) => {
-          const next = new Set(prev);
-          if (next.has(node.id)) {
-            next.delete(node.id);
-            // Collapse all descendants
-            const stack = [...(childrenOf.get(node.id) ?? [])];
-            while (stack.length > 0) {
-              const child = stack.pop()!;
-              next.delete(child);
-              stack.push(...(childrenOf.get(child) ?? []));
-            }
-          } else {
-            next.add(node.id);
-          }
-          return next;
-        });
-      }
     },
-    [graph, rootCustomer, selectNode, setNeighbors, setEdges, childrenOf]
+    [graph, rootCustomer, selectNode, setNeighbors, setEdges]
+  );
+
+  // Click +/- badge = toggle expand only
+  const handleBadgeClick = useCallback(
+    (node: CustomerNode) => {
+      if (node.id === rootCustomer) return;
+      setExpandedNodeIds((prev) => {
+        const next = new Set(prev);
+        if (next.has(node.id)) {
+          next.delete(node.id);
+          const stack = [...(childrenOf.get(node.id) ?? [])];
+          while (stack.length > 0) {
+            const child = stack.pop()!;
+            next.delete(child);
+            stack.push(...(childrenOf.get(child) ?? []));
+          }
+        } else {
+          next.add(node.id);
+        }
+        return next;
+      });
+    },
+    [rootCustomer, childrenOf]
   );
 
   const handleBackgroundClick = useCallback(() => {
@@ -364,6 +369,7 @@ export default function RelationshipGraph({
             getColor={config.getColor}
             expandedNodeIds={expandedNodeIds}
             expandableNodeIds={expandableNodeIds}
+            onBadgeClick={handleBadgeClick}
           />
         ) : (
           <Graph3D
@@ -387,6 +393,7 @@ export default function RelationshipGraph({
             getColor={config.getColor}
             expandedNodeIds={expandedNodeIds}
             expandableNodeIds={expandableNodeIds}
+            onBadgeClick={handleBadgeClick}
           />
         )}
       </Suspense>
