@@ -9,12 +9,18 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.CacheManager;
+import org.springframework.http.MediaType;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+import org.springframework.cache.CacheManager;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -92,6 +98,124 @@ public class GraphService {
                 .links(links)
                 .meta(meta)
                 .build();
+    }
+
+    // ── SSE streaming ──
+
+    @Transactional(readOnly = true)
+    public void streamGraph(SseEmitter emitter, String rootCustomer, int maxDegree) {
+        CompletableFuture.runAsync(() -> {
+            try {
+                doStreamGraph(emitter, rootCustomer, maxDegree);
+            } catch (Exception e) {
+                log.error("SSE stream failed", e);
+                emitter.completeWithError(e);
+            }
+        });
+
+        emitter.onCompletion(() -> log.debug("SSE stream completed: root={}", rootCustomer));
+        emitter.onTimeout(() -> log.warn("SSE stream timed out: root={}", rootCustomer));
+        emitter.onError(e -> log.error("SSE stream error: root={}", rootCustomer, e));
+    }
+
+    private void doStreamGraph(SseEmitter emitter, String rootCustomer, int maxDegree) throws Exception {
+        log.debug("Streaming graph: root={}, maxDegree={}", rootCustomer, maxDegree);
+        long start = System.currentTimeMillis();
+
+        // 1. BFS
+        BfsResult bfs = bfsService.computeBfs(rootCustomer, maxDegree);
+        Map<String, Integer> degrees = bfs.getNodeDegrees();
+        Set<String> allVisited = bfs.getAllVisited();
+
+        // 2. Group node IDs by degree
+        Map<Integer, List<String>> byDegree = new LinkedHashMap<>();
+        for (Map.Entry<String, Integer> entry : degrees.entrySet()) {
+            byDegree.computeIfAbsent(entry.getValue(), k -> new ArrayList<>()).add(entry.getKey());
+        }
+
+        // 3. Compute degree distribution and meta
+        Map<String, Integer> degreeDistribution = new LinkedHashMap<>();
+        for (int d = 1; d <= maxDegree; d++) {
+            List<String> atDegree = byDegree.getOrDefault(d, Collections.emptyList());
+            if (!atDegree.isEmpty()) degreeDistribution.put(String.valueOf(d), atDegree.size());
+        }
+
+        // 4. Build all links upfront (links reference node IDs, not node data)
+        List<LinkDTO> allLinks = buildLinksForVisibleNodes(allVisited, null);
+
+        // 5. Send meta event
+        Map<String, Object> meta = new LinkedHashMap<>();
+        meta.put("totalNodes", allVisited.size());
+        meta.put("totalLinks", allLinks.size());
+        meta.put("maxDepth", maxDegree);
+        meta.put("degreeDistribution", degreeDistribution);
+        meta.put("totalReachable", allVisited.size());
+        meta.put("rootCustomer", rootCustomer);
+
+        emitter.send(SseEmitter.event()
+                .name("meta")
+                .data(meta, MediaType.APPLICATION_JSON));
+
+        // 6. Stream nodes and links degree-by-degree
+        for (int d = 0; d <= maxDegree; d++) {
+            List<String> idsAtDegree = byDegree.getOrDefault(d, Collections.emptyList());
+            if (idsAtDegree.isEmpty()) continue;
+
+            // Resolve node data for this degree
+            List<NodeDTO> nodes = buildNodesWithDegree(idsAtDegree, degrees);
+
+            // Send nodes event
+            Map<String, Object> nodesPayload = new LinkedHashMap<>();
+            nodesPayload.put("degree", d);
+            nodesPayload.put("nodes", nodes);
+
+            emitter.send(SseEmitter.event()
+                    .name("nodes")
+                    .data(nodesPayload, MediaType.APPLICATION_JSON));
+
+            // Send links where at least one endpoint is at this degree
+            // and the other endpoint is at <= this degree (avoid duplicates)
+            Set<String> upToThisDegree = new HashSet<>();
+            for (int pd = 0; pd <= d; pd++) {
+                upToThisDegree.addAll(byDegree.getOrDefault(pd, Collections.emptyList()));
+            }
+
+            List<LinkDTO> linksAtDegree = new ArrayList<>();
+            Set<String> seenLinks = new HashSet<>();
+            for (LinkDTO link : allLinks) {
+                String src = link.getSource();
+                String tgt = link.getTarget();
+                String pairKey = src.compareTo(tgt) < 0 ? src + "::" + tgt : tgt + "::" + src;
+                if (seenLinks.contains(pairKey)) continue;
+
+                boolean srcAtThisDegree = idsAtDegree.contains(src);
+                boolean tgtAtThisDegree = idsAtDegree.contains(tgt);
+                if ((srcAtThisDegree || tgtAtThisDegree)
+                        && upToThisDegree.contains(src) && upToThisDegree.contains(tgt)) {
+                    linksAtDegree.add(link);
+                    seenLinks.add(pairKey);
+                }
+            }
+
+            if (!linksAtDegree.isEmpty()) {
+                Map<String, Object> linksPayload = new LinkedHashMap<>();
+                linksPayload.put("links", linksAtDegree);
+
+                emitter.send(SseEmitter.event()
+                        .name("links")
+                        .data(linksPayload, MediaType.APPLICATION_JSON));
+            }
+        }
+
+        // 7. Send complete
+        emitter.send(SseEmitter.event()
+                .name("complete")
+                .data("{}"));
+
+        long totalTime = System.currentTimeMillis() - start;
+        log.debug("SSE stream complete: {} nodes in {}ms", allVisited.size(), totalTime);
+
+        emitter.complete();
     }
 
     // ── Build nodes with degree-from-focal ──

@@ -79,7 +79,7 @@ export default function RelationshipGraph({
     [rootCustomer, maxDegree]
   );
 
-  const { payload, graph, degrees, getNodeDegree, loading, error } =
+  const { payload, graph, graphEpoch, degrees, getNodeDegree, loading, streaming, streamStats, error } =
     useGraphData(apiParams);
 
   // Reset expand state when root or degree changes
@@ -88,10 +88,11 @@ export default function RelationshipGraph({
   }, [rootCustomer, maxDegree]);
 
   // BFS tree from root — used for expand/collapse
+  // graphEpoch forces recomputation when graph is mutated in-place during streaming
   const bfsTree = useMemo(() => {
     if (!graph || !graph.hasNode(rootCustomer)) return null;
     return computeAllPaths(graph, rootCustomer, maxDegree);
-  }, [graph, rootCustomer, maxDegree]);
+  }, [graph, graphEpoch, rootCustomer, maxDegree]);
 
   // Children map derived from BFS parent map
   const childrenOf = useMemo(() => {
@@ -284,7 +285,7 @@ export default function RelationshipGraph({
 
   const isDark = theme === "dark";
 
-  if (loading) {
+  if (loading && !graph) {
     return (
       <div
         style={{
@@ -535,6 +536,52 @@ export default function RelationshipGraph({
               </div>
             )}
           </div>
+        </div>
+      )}
+
+      {streaming && streamStats && (
+        <div
+          style={{
+            position: "absolute",
+            bottom: 16,
+            left: "50%",
+            transform: "translateX(-50%)",
+            padding: "8px 18px",
+            borderRadius: 10,
+            background: isDark ? "rgba(15,23,42,0.92)" : "rgba(255,255,255,0.92)",
+            border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
+            backdropFilter: "blur(12px)",
+            fontSize: 11,
+            color: isDark ? "#94a3b8" : "#64748b",
+            fontFamily: "Inter, system-ui, sans-serif",
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+            zIndex: 10,
+          }}
+        >
+          <div
+            style={{
+              width: 10,
+              height: 10,
+              border: `2px solid ${isDark ? "#334155" : "#e2e8f0"}`,
+              borderTopColor: isDark ? "#60a5fa" : "#3b82f6",
+              borderRadius: "50%",
+              animation: "spin 0.8s linear infinite",
+              flexShrink: 0,
+            }}
+          />
+          <span>
+            Streaming degree {streamStats.currentDegree}/{streamStats.maxDepth}
+          </span>
+          <span style={{ opacity: 0.5 }}>|</span>
+          <span>
+            {streamStats.receivedNodes}/{streamStats.totalNodes} nodes
+          </span>
+          <span style={{ opacity: 0.5 }}>|</span>
+          <span>
+            {streamStats.receivedLinks}/{streamStats.totalLinks} links
+          </span>
         </div>
       )}
     </div>

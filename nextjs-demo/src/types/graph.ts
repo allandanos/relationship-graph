@@ -69,3 +69,22 @@ export interface GraphLinkRender extends RelationshipLink {
 
 export type ViewMode = "2d" | "3d";
 export type ThemeMode = "light" | "dark";
+
+// SSE streaming event types
+export interface StreamMetaEvent {
+  totalNodes: number;
+  totalLinks: number;
+  maxDepth: number;
+  degreeDistribution: Record<string, number>;
+  totalReachable: number;
+  rootCustomer: string;
+}
+
+export interface StreamNodesEvent {
+  degree: number;
+  nodes: CustomerNode[];
+}
+
+export interface StreamLinksEvent {
+  links: RelationshipLink[];
+}

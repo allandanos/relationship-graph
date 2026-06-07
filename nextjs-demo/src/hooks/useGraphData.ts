@@ -1,9 +1,15 @@
 "use client";
 
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Graph from "graphology";
-import type { GraphPayload } from "@/types/graph";
-import { buildGraphologyGraph, computeDegrees } from "@/lib/degree-traversal";
+import type {
+  GraphPayload,
+  CustomerNode,
+  RelationshipLink,
+  StreamMetaEvent,
+  StreamNodesEvent,
+  StreamLinksEvent,
+} from "@/types/graph";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "";
 const DEFAULT_ROOT = "cust_001";
@@ -13,62 +19,206 @@ export interface GraphPageParams {
   maxDegree: number;
 }
 
+export interface StreamStats {
+  totalNodes: number;
+  totalLinks: number;
+  receivedNodes: number;
+  receivedLinks: number;
+  currentDegree: number;
+  maxDepth: number;
+}
+
 export function useGraphData(params: GraphPageParams) {
   const { rootCustomer = DEFAULT_ROOT, maxDegree = 5 } = params;
 
   const [payload, setPayload] = useState<GraphPayload | null>(null);
+  const [graph, setGraph] = useState<Graph | null>(null);
+  const [degrees, setDegrees] = useState<Map<string, number> | null>(null);
   const [loading, setLoading] = useState(true);
+  const [streaming, setStreaming] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Incremented on each graph mutation so downstream useMemo recomputes
+  const [graphEpoch, setGraphEpoch] = useState(0);
+  const [streamStats, setStreamStats] = useState<StreamStats | null>(null);
+
+  // Refs for incremental graph building (avoid stale closure issues)
+  const graphRef = useRef<Graph | null>(null);
+  const nodesRef = useRef<CustomerNode[]>([]);
+  const linksRef = useRef<RelationshipLink[]>([]);
+  const degreesRef = useRef<Map<string, number>>(new Map());
+  const statsRef = useRef<StreamStats>({
+    totalNodes: 0,
+    totalLinks: 0,
+    receivedNodes: 0,
+    receivedLinks: 0,
+    currentDegree: 0,
+    maxDepth: 0,
+  });
 
   useEffect(() => {
     setLoading(true);
     setError(null);
+    setStreaming(false);
+    setPayload(null);
+    setGraph(null);
+    setDegrees(null);
+    setGraphEpoch(0);
+    setStreamStats(null);
+    nodesRef.current = [];
+    linksRef.current = [];
+    degreesRef.current = new Map();
+    statsRef.current = {
+      totalNodes: 0,
+      totalLinks: 0,
+      receivedNodes: 0,
+      receivedLinks: 0,
+      currentDegree: 0,
+      maxDepth: 0,
+    };
 
-    let url: string;
-    if (API_URL) {
-      const sp = new URLSearchParams();
-      sp.set("rootCustomer", rootCustomer);
-      sp.set("maxDegree", String(maxDegree));
-      url = `${API_URL}/graph?${sp.toString()}`;
-    } else {
-      url = "/sample-data.json";
+    // Static file fallback: no streaming
+    if (!API_URL) {
+      fetch("/sample-data.json")
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((data: GraphPayload) => {
+          setPayload(data);
+          setLoading(false);
+        })
+        .catch((err) => {
+          setError(err.message);
+          setLoading(false);
+        });
+      return;
     }
 
-    fetch(url)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
-      .then((data: GraphPayload) => {
-        setPayload(data);
-        setLoading(false);
-      })
-      .catch((err) => {
-        setError(err.message);
-        setLoading(false);
-      });
-  }, [rootCustomer, maxDegree]);
+    // SSE streaming from API
+    const sp = new URLSearchParams();
+    sp.set("rootCustomer", rootCustomer);
+    sp.set("maxDegree", String(maxDegree));
+    const url = `${API_URL}/graph/stream?${sp.toString()}`;
 
-  const graph = useMemo(() => {
-    if (!payload) return null;
-    return buildGraphologyGraph(payload.nodes, payload.links);
-  }, [payload]);
+    const es = new EventSource(url);
 
-  const degrees = useMemo(() => {
-    if (!payload) return null;
-    const hasServerDegrees = payload.nodes.some(
-      (n) => n.degree !== undefined && n.degree !== null
-    );
-    if (hasServerDegrees) {
-      const deg = new Map<string, number>();
-      for (const node of payload.nodes) {
-        deg.set(node.id, node.degree ?? -1);
+    es.addEventListener("meta", (e: MessageEvent) => {
+      const meta = JSON.parse(e.data) as StreamMetaEvent;
+
+      const graphPayload: GraphPayload = {
+        version: "1.0",
+        generatedAt: new Date().toISOString(),
+        rootCustomer: meta.rootCustomer,
+        nodes: [],
+        links: [],
+        meta: {
+          totalNodes: meta.totalNodes,
+          totalLinks: meta.totalLinks,
+          maxDepth: meta.maxDepth,
+          degreeDistribution: meta.degreeDistribution,
+          totalReachable: meta.totalReachable,
+        },
+      };
+
+      const g = new Graph({ multi: false, type: "undirected" });
+
+      nodesRef.current = [];
+      linksRef.current = [];
+      degreesRef.current = new Map();
+      graphRef.current = g;
+      statsRef.current = {
+        totalNodes: meta.totalNodes,
+        totalLinks: meta.totalLinks,
+        receivedNodes: 0,
+        receivedLinks: 0,
+        currentDegree: 0,
+        maxDepth: meta.maxDepth,
+      };
+
+      setPayload(graphPayload);
+      setGraph(g);
+      setDegrees(new Map());
+      setLoading(false);
+      setStreaming(true);
+      setGraphEpoch(1);
+      setStreamStats({ ...statsRef.current });
+    });
+
+    es.addEventListener("nodes", (e: MessageEvent) => {
+      const event = JSON.parse(e.data) as StreamNodesEvent;
+      const g = graphRef.current;
+      if (!g) return;
+
+      const degree = event.degree;
+      for (const node of event.nodes) {
+        try {
+          g.addNode(node.id, { ...node });
+        } catch {
+          // Skip duplicate nodes
+        }
+        degreesRef.current.set(node.id, degree);
       }
-      return deg;
-    }
-    if (!graph) return null;
-    return computeDegrees(graph, payload.rootCustomer, payload.meta.maxDepth);
-  }, [payload, graph]);
+
+      statsRef.current.receivedNodes += event.nodes.length;
+      statsRef.current.currentDegree = degree;
+
+      nodesRef.current = [...nodesRef.current, ...event.nodes];
+      setGraphEpoch((v) => v + 1);
+      setDegrees(new Map(degreesRef.current));
+      setPayload((prev) =>
+        prev ? { ...prev, nodes: [...nodesRef.current] } : prev
+      );
+      setStreamStats({ ...statsRef.current });
+    });
+
+    es.addEventListener("links", (e: MessageEvent) => {
+      const event = JSON.parse(e.data) as StreamLinksEvent;
+      const g = graphRef.current;
+      if (!g) return;
+
+      for (const link of event.links) {
+        const src =
+          typeof link.source === "string" ? link.source : (link.source as string);
+        const tgt =
+          typeof link.target === "string" ? link.target : (link.target as string);
+        if (!g.hasNode(src) || !g.hasNode(tgt)) continue;
+        try {
+          g.addUndirectedEdge(src, tgt, { ...link });
+        } catch {
+          // Skip duplicate edges
+        }
+      }
+
+      statsRef.current.receivedLinks += event.links.length;
+
+      linksRef.current = [...linksRef.current, ...event.links];
+      setGraphEpoch((v) => v + 1);
+      setPayload((prev) =>
+        prev ? { ...prev, links: [...linksRef.current] } : prev
+      );
+      setStreamStats({ ...statsRef.current });
+    });
+
+    es.addEventListener("complete", () => {
+      setStreaming(false);
+      setStreamStats((prev) => prev ? { ...prev } : null);
+      es.close();
+    });
+
+    es.onerror = () => {
+      // If we never got meta, it's a real error
+      if (!graphRef.current) {
+        setError("Failed to connect to graph stream");
+        setLoading(false);
+      }
+      setStreaming(false);
+      es.close();
+    };
+
+    return () => {
+      es.close();
+    };
+  }, [rootCustomer, maxDegree]);
 
   const getNodeDegree = useCallback(
     (nodeId: string): number => {
@@ -77,5 +227,5 @@ export function useGraphData(params: GraphPageParams) {
     [degrees]
   );
 
-  return { payload, graph, degrees, getNodeDegree, loading, error };
+  return { payload, graph, graphEpoch, degrees, getNodeDegree, loading, streaming, streamStats, error };
 }

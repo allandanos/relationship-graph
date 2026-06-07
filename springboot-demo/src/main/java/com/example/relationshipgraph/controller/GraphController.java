@@ -7,8 +7,10 @@ import com.example.relationshipgraph.service.GraphService;
 import com.example.relationshipgraph.service.RelationshipTypeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.CacheControl;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.util.concurrent.TimeUnit;
 
@@ -40,6 +42,16 @@ public class GraphController {
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.maxAge(1, TimeUnit.HOURS).cachePublic())
                 .body(relationshipTypeService.getRelationshipTypes());
+    }
+
+    @GetMapping(value = "/graph/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public SseEmitter streamGraph(
+            @RequestParam String rootCustomer,
+            @RequestParam(defaultValue = "5") int maxDegree) {
+
+        SseEmitter emitter = new SseEmitter(300_000L);
+        graphService.streamGraph(emitter, rootCustomer, maxDegree);
+        return emitter;
     }
 
     @PostMapping("/graph/cache/refresh")
