@@ -37,6 +37,7 @@ interface HoveredInfo {
     type: RelationshipType;
     neighborName: string;
     neighborType: CustomerType;
+    isHoveredSource: boolean;
   }>;
 }
 
@@ -264,16 +265,22 @@ export default function RelationshipGraph({
         type: string;
         neighborName: string;
         neighborType: CustomerType;
+        isHoveredSource: boolean;
       }> = [];
       graph.forEachEdge(node.id, (_edge, attrs, source, target) => {
         const neighborId = source === node.id ? target : source;
         if (!currentVisibleIds.has(neighborId)) return;
 
         const neighborAttrs = graph.getNodeAttributes(neighborId);
+        // Determine direction: original source is stored in edge attrs
+        const edgeSource = attrs.source as string | undefined;
+        const isHoveredSource = edgeSource != null ? node.id === edgeSource : true;
+
         relationships.push({
           type: (attrs.type as string) ?? "",
           neighborName: neighborAttrs.name ?? neighborId,
           neighborType: (neighborAttrs.type as CustomerType) ?? "retail",
+          isHoveredSource,
         });
       });
 
@@ -519,7 +526,8 @@ export default function RelationshipGraph({
                     rel.neighborName,
                     rel.neighborType,
                     hoveredInfo.node.name,
-                    isDark
+                    isDark,
+                    rel.isHoveredSource
                   )}
                 </span>
               </div>

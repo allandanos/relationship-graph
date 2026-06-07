@@ -122,7 +122,7 @@ public class GraphService {
         log.debug("Streaming graph: root={}, maxDegree={}", rootCustomer, maxDegree);
         long start = System.currentTimeMillis();
 
-        // 1. BFS
+        // 1. BFS (fast — uses cached adjacency list)
         BfsResult bfs = bfsService.computeBfs(rootCustomer, maxDegree);
         Map<String, Integer> degrees = bfs.getNodeDegrees();
         Set<String> allVisited = bfs.getAllVisited();
@@ -133,20 +133,17 @@ public class GraphService {
             byDegree.computeIfAbsent(entry.getValue(), k -> new ArrayList<>()).add(entry.getKey());
         }
 
-        // 3. Compute degree distribution and meta
+        // 3. Compute degree distribution
         Map<String, Integer> degreeDistribution = new LinkedHashMap<>();
         for (int d = 1; d <= maxDegree; d++) {
             List<String> atDegree = byDegree.getOrDefault(d, Collections.emptyList());
             if (!atDegree.isEmpty()) degreeDistribution.put(String.valueOf(d), atDegree.size());
         }
 
-        // 4. Build all links upfront (links reference node IDs, not node data)
-        List<LinkDTO> allLinks = buildLinksForVisibleNodes(allVisited, null);
-
-        // 5. Send meta event
+        // 4. Send meta event IMMEDIATELY after BFS — frontend shows streaming indicator
         Map<String, Object> meta = new LinkedHashMap<>();
         meta.put("totalNodes", allVisited.size());
-        meta.put("totalLinks", allLinks.size());
+        meta.put("totalLinks", 0); // updated in complete event
         meta.put("maxDepth", maxDegree);
         meta.put("degreeDistribution", degreeDistribution);
         meta.put("totalReachable", allVisited.size());
@@ -156,12 +153,15 @@ public class GraphService {
                 .name("meta")
                 .data(meta, MediaType.APPLICATION_JSON));
 
+        // 5. Build all links (single DB query pass for all visible nodes)
+        List<LinkDTO> allLinks = buildLinksForVisibleNodes(allVisited, null);
+
         // 6. Stream nodes and links degree-by-degree
         for (int d = 0; d <= maxDegree; d++) {
             List<String> idsAtDegree = byDegree.getOrDefault(d, Collections.emptyList());
             if (idsAtDegree.isEmpty()) continue;
 
-            // Resolve node data for this degree
+            // Resolve node data for this degree (slow DB queries)
             List<NodeDTO> nodes = buildNodesWithDegree(idsAtDegree, degrees);
 
             // Send nodes event
@@ -207,13 +207,17 @@ public class GraphService {
             }
         }
 
-        // 7. Send complete
+        // 7. Send complete with final link count
+        Map<String, Object> completePayload = new LinkedHashMap<>();
+        completePayload.put("totalNodes", allVisited.size());
+        completePayload.put("totalLinks", allLinks.size());
+
         emitter.send(SseEmitter.event()
                 .name("complete")
-                .data("{}"));
+                .data(completePayload, MediaType.APPLICATION_JSON));
 
         long totalTime = System.currentTimeMillis() - start;
-        log.debug("SSE stream complete: {} nodes in {}ms", allVisited.size(), totalTime);
+        log.debug("SSE stream complete: {} nodes, {} links in {}ms", allVisited.size(), allLinks.size(), totalTime);
 
         emitter.complete();
     }

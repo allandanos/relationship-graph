@@ -14,13 +14,15 @@ export interface RelationshipConfig {
   getColor: (typeId: string, theme: ThemeMode) => string;
   getLabel: (typeId: string) => string;
   resolveFilterType: (typeId: string) => string;
+  getDirectionalLabel: (typeId: string, isHoveredSource: boolean) => string;
   formatTooltip: (
     typeId: string,
     hoveredType: CustomerType,
     neighborName: string,
     neighborType: CustomerType,
     hoveredName: string,
-    isDark: boolean
+    isDark: boolean,
+    isHoveredSource?: boolean
   ) => ReactNode;
 }
 
@@ -73,6 +75,22 @@ const SUBTYPE_LABELS: Record<string, string> = {
   "BRT_JV": "Joint Venture",
 };
 
+// When hovered node is the TARGET (not the original source), use reverse labels
+// These are used as standalone phrases: "{reverseLabel} of {neighbor}" is NOT used
+const REVERSE_LABELS: Record<string, string> = {
+  "RT-CHILD": "Parent of",
+  "RT-PARENT": "Child of",
+  "RT-GUARDIAN": "Ward of",
+  "RT-WARD": "Guardian of",
+  "RT-BUSASSOC": "Business associate of",
+  "RT-ATTORNEY": "Represented by",
+  "CPT_BENOWNER": "Beneficial owner of",
+  "CPT_AUTHREP": "Representative of",
+  "CPT_AUTHSIG": "Signatory of",
+  "BRT_C": "Customer of",
+  "BRT_S": "Supplier of",
+};
+
 function resolveParentType(typeId: string): string | undefined {
   if (SUBTYPE_TO_PARENT[typeId]) return SUBTYPE_TO_PARENT[typeId];
   if (typeId.startsWith("RT-")) return "CPT_PERSREL";
@@ -91,6 +109,7 @@ const EMPTY_CONFIG: RelationshipConfig = {
   getColor: () => DEFAULT_COLOR,
   getLabel: (typeId: string) => typeId,
   resolveFilterType,
+  getDirectionalLabel: (typeId: string) => typeId,
   formatTooltip: (_typeId, _hType, neighborName) => neighborName,
 };
 
@@ -120,13 +139,21 @@ function buildConfig(data: RelationshipTypesConfig): RelationshipConfig {
     return SUBTYPE_LABELS[typeId] ?? typeId;
   };
 
+  const getDirectionalLabel = (typeId: string, isHoveredSource: boolean): string => {
+    if (isHoveredSource) {
+      return SUBTYPE_LABELS[typeId] ?? getLabel(typeId);
+    }
+    return REVERSE_LABELS[typeId] ?? SUBTYPE_LABELS[typeId] ?? getLabel(typeId);
+  };
+
   const formatTooltip = (
     typeId: string,
     hoveredType: CustomerType,
     neighborName: string,
     neighborType: CustomerType,
     hoveredName: string,
-    isDark: boolean
+    isDark: boolean,
+    isHoveredSource?: boolean
   ): ReactNode => {
     let tc = typeMap.get(typeId);
     if (!tc) {
@@ -135,7 +162,20 @@ function buildConfig(data: RelationshipTypesConfig): RelationshipConfig {
     }
     if (!tc) return neighborName;
 
-    const label = SUBTYPE_LABELS[typeId] ?? tc.label;
+    const isSource = isHoveredSource !== false;
+    const reverseLabel = !isSource ? REVERSE_LABELS[typeId] : undefined;
+
+    // When a reverse label exists, render directly without template to avoid
+    // broken grammar like "Owned by of Miguel Lim"
+    if (reverseLabel) {
+      const emphColor = isDark ? "#cbd5e1" : "#475569";
+      return <>
+        <span style={{ color: emphColor }}>{reverseLabel}</span>{" "}
+        {neighborName}
+      </>;
+    }
+
+    const label = getDirectionalLabel(typeId, isSource);
     let template = tc.tooltip.default;
 
     if (
@@ -167,6 +207,7 @@ function buildConfig(data: RelationshipTypesConfig): RelationshipConfig {
     getColor,
     getLabel,
     resolveFilterType,
+    getDirectionalLabel,
     formatTooltip,
   };
 }

@@ -199,9 +199,12 @@ export function useGraphData(params: GraphPageParams) {
       setStreamStats({ ...statsRef.current });
     });
 
-    es.addEventListener("complete", () => {
+    es.addEventListener("complete", (e: MessageEvent) => {
+      const data = JSON.parse(e.data);
+      statsRef.current.totalLinks = data.totalLinks ?? statsRef.current.totalLinks;
+      statsRef.current.totalNodes = data.totalNodes ?? statsRef.current.totalNodes;
+      setStreamStats((prev) => prev ? { ...prev, totalLinks: statsRef.current.totalLinks, totalNodes: statsRef.current.totalNodes } : null);
       setStreaming(false);
-      setStreamStats((prev) => prev ? { ...prev } : null);
       es.close();
     });
 
