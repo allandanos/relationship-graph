@@ -36,6 +36,10 @@ dependencies {
     testImplementation 'com.h2database:h2'
 }
 
+bootRun {
+    systemProperty 'spring.profiles.active', System.getProperty('spring.profiles.active', 'local')
+}
+
 bootWar {
     archiveFileName = 'relationship-graph.war'
 }

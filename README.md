@@ -8,8 +8,9 @@ A React widget that renders customer relationship graphs supporting tens to thou
 |-----------|-----------|-----|
 | [`nextjs-demo/`](./nextjs-demo/) | Next.js + TypeScript | `pnpm dev` |
 | [`vite-demo/`](./vite-demo/) | Vite + React + TypeScript | `pnpm dev` |
+| [`springboot-demo/`](./springboot-demo/) | Spring Boot 2.7 + Oracle + WAS 9.0.5 | `docker compose up` |
 
-Both demos share the same core — graphology for graph algorithms, react-force-graph for rendering, and identical component logic.
+Frontend demos share the same core — graphology for graph algorithms, react-force-graph for rendering, and identical component logic. The Spring Boot backend serves graph data as SSE streams from Oracle, deployed to IBM WAS via JNDI DataSource.
 
 ## Features
 
@@ -82,6 +83,8 @@ Both demos share the same core — graphology for graph algorithms, react-force-
 
 ## Tech Stack
 
+### Frontend
+
 | Layer | Library |
 |-------|---------|
 | Graph data model | graphology |
@@ -89,6 +92,27 @@ Both demos share the same core — graphology for graph algorithms, react-force-
 | 3D renderer | react-force-graph-3d (WebGL / Three.js) |
 | Framework | Next.js or Vite |
 | Styling | CSS custom properties |
+
+### Backend (`springboot-demo/`)
+
+| Layer | Technology |
+|-------|-----------|
+| Runtime | Spring Boot 2.7.18 (WAR on IBM WAS 9.0.5) |
+| Database | Oracle 19c (Docker) |
+| Connection pooling | WAS-managed JNDI DataSource (`jdbc/CustomCore`) |
+| Schema migration | Liquibase |
+| Streaming | Server-Sent Events (SSE) |
+| Local dev | HikariCP via `application-local.yml` |
+
+```bash
+cd springboot-demo
+
+# Local dev (direct Oracle connection, HikariCP)
+./gradlew bootRun -Dspring.profiles.active=local
+
+# Docker (WAS + Oracle, JNDI)
+docker compose up
+```
 
 ## Visual Design
 

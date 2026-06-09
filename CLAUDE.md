@@ -4,12 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Two standalone demos of the same relationship graph widget — one Next.js, one Vite. They are **code copies**, not a shared package. Changes to one must be manually replicated to the other.
+Two standalone frontend demos of the same relationship graph widget, plus a Spring Boot backend serving graph data from Oracle.
 
 ```
-nextjs-demo/    # Next.js 16 + React 19 + Tailwind 4
-vite-demo/      # Vite + React 19 + plain CSS
+nextjs-demo/       # Next.js 16 + React 19 + Tailwind 4
+vite-demo/         # Vite + React 19 + plain CSS
+springboot-demo/   # Spring Boot 2.7.18 → WAR on IBM WAS 9.0.5 + Oracle 19c
 ```
+
+Frontend demos are **code copies**, not a shared package. Changes to one must be manually replicated to the other.
 
 **Next.js 16 has breaking changes.** Before editing `nextjs-demo/`, read the guides in `node_modules/next/dist/docs/`.
 
@@ -30,6 +33,13 @@ cd vite-demo && pnpm preview    # preview production build
 ```
 
 No test framework is configured in either demo.
+
+**springboot-demo:**
+```bash
+cd springboot-demo && ./gradlew bootRun -Dspring.profiles.active=local   # local dev (HikariCP → Oracle)
+cd springboot-demo && ./gradlew bootWar -x test                           # build WAR
+cd springboot-demo && docker compose up                                    # WAS 9.0.5 + Oracle (JNDI)
+```
 
 ## Architecture
 
@@ -67,6 +77,59 @@ filtered { nodes, links }
 | Avatar proxy | API route `src/app/api/avatar/route.ts` | Inline bypass in `vite.config.ts` |
 | Entry | App Router (`src/app/page.tsx`) | `src/main.tsx` with `createRoot` |
 | Styling | Tailwind 4 (`globals.css`) | Plain CSS (`index.css`) |
+
+### springboot-demo Architecture
+
+```
+Oracle 19c (Docker)
+    │
+    ▼  WAS 9.0.5 JNDI DataSource (jdbc/CustomCore)
+    │     implementationClass: oracle.jdbc.pool.OracleConnectionPoolDataSource
+    │     propertySet: URL, user, password (WAS-managed pool)
+    │
+    ▼  JndiDataSourceConfig (@Profile("!local"), direct JndiTemplate lookup)
+    │
+    ▼  Spring Boot 2.7.18 (WAR deployed to WAS)
+    │     Liquibase migrations, JPA repositories
+    │
+    ▼  GraphController → GraphService → SSE streaming
+          /api/graph/stream?rootCustomer=cust_001&maxDegree=1
+```
+
+#### DataSource profiles
+
+| Profile | Config | Pool |
+|---------|--------|------|
+| Default (WAS) | `application.yml` → `jndi-name: jdbc/CustomCore` | WAS-managed |
+| `local` | `application-local.yml` → `url`/`username`/`password` | HikariCP |
+
+`JndiDataSourceConfig` uses `@Profile("!local")` + `JndiTemplate` for direct JNDI lookup (no `java:comp/env/` prefix, no web.xml). Local profile excludes `JndiDataSourceAutoConfiguration`.
+
+#### WAS deployment pipeline
+
+```
+Dockerfile.was (multi-stage)
+  Stage 1: gradle:8.5-jdk8 → bootWar + extract ojdbc8.jar
+  Stage 2: websphere-traditional:9.0.5.24-ubi8
+    → configure_jndi.py (wsadmin offline: JDBC Provider + JAAS + DataSource)
+    → deploy_app.py (wsadmin offline: install WAR)
+    → start_server.sh
+```
+
+`configure_jndi.py` reads `WAS_DB_URL`, `WAS_DB_USER`, `WAS_DB_PASSWORD` from environment. Creates `J2EEResourcePropertySet` explicitly (required in offline wsadmin mode to avoid DataSourceBinder NPE).
+
+#### Key files
+
+| File | Purpose |
+|------|---------|
+| `config/JndiDataSourceConfig.java` | WAS-only JNDI lookup (no web.xml) |
+| `application.yml` | Default: JNDI `jdbc/CustomCore` |
+| `application-local.yml` | Local dev: direct Oracle connection |
+| `configure_jndi.py` | wsadmin: create WAS DataSource |
+| `deploy_app.py` | wsadmin: install WAR |
+| `was-entrypoint.sh` | Runs JNDI config → deploy → start server |
+| `Dockerfile.was` | Multi-stage build (WAR + ojdbc8) |
+| `docker-compose.yml` | Oracle + WAS containers |
 
 ## Conventions
 

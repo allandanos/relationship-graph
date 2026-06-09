@@ -31,6 +31,7 @@ services:
         condition: service_healthy
     environment:
       LICENSE: accept
+      ENABLE_BASIC_LOGGING: "true"
       WAS_DB_URL: jdbc:oracle:thin:@oracle:1521/ORCLPDB1
       WAS_DB_USER: system
       WAS_DB_PASSWORD: oracle123
