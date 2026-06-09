@@ -7,6 +7,7 @@ server:
 
 spring:
   datasource:
+    use-jndi: true
     jndi-name: jdbc/CustomCore
     driver-class-name: oracle.jdbc.OracleDriver
     hikari:
@@ -23,8 +24,8 @@ spring:
         format_sql: true
 
   liquibase:
+    enabled: false
     change-log: classpath:db/changelog/db.changelog-master.yaml
-    enabled: true
 
 logging:
   level:

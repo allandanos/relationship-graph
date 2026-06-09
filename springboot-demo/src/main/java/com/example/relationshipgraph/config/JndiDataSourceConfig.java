@@ -6,14 +6,12 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 import org.springframework.jndi.JndiTemplate;
 
 import javax.sql.DataSource;
 
 @Configuration
-@Profile("!local")
-@ConditionalOnProperty(prefix = "spring.datasource", name = "jndi-name")
+@ConditionalOnProperty(prefix = "spring.datasource", name = "use-jndi", havingValue = "true")
 public class JndiDataSourceConfig {
 
     @Bean(destroyMethod = "")

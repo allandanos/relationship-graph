@@ -15,7 +15,7 @@ import java.time.LocalDate;
 @Builder
 @EqualsAndHashCode(callSuper = false)
 @Entity
-@Table(name = "MB_NON_DEPOSITOR_CORPORATE")
+@Table(name = "MB_COMMERCIAL_NONDEPOSITOR_MASTER")
 public class NonDepositorCorporateCustomer extends BaseAuditEntity {
 
     @Id

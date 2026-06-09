@@ -16,12 +16,15 @@ import java.util.concurrent.TimeUnit;
 public class BfsService {
 
     private final JdbcTemplate jdbcTemplate;
+    private final String schemaPrefix;
 
     private final Cache<String, AdjacencyGraph> graphCache;
     private final Cache<String, BfsResult> bfsCache;
 
-    public BfsService(JdbcTemplate jdbcTemplate) {
+    public BfsService(JdbcTemplate jdbcTemplate,
+                      @org.springframework.beans.factory.annotation.Value("${graph.schema:}") String schema) {
         this.jdbcTemplate = jdbcTemplate;
+        this.schemaPrefix = schema.isBlank() ? "" : schema + ".";
         this.graphCache = Caffeine.newBuilder()
                 .maximumSize(1)
                 .expireAfterWrite(10, TimeUnit.MINUTES)
@@ -72,7 +75,7 @@ public class BfsService {
 
         // Direct relationships
         jdbcTemplate.query(
-                "SELECT CUSTOMER_NUMBER, RELATED_PARTY_NUMBER FROM MB_RELATED_PARTIES",
+                "SELECT CUSTOMER_NUMBER, RELATED_PARTY_NUMBER FROM " + schemaPrefix + "MB_RELATED_PARTIES",
                 rs -> {
                     String from = rs.getString(1);
                     String to = rs.getString(2);
@@ -81,10 +84,11 @@ public class BfsService {
                 });
 
         // Joint holder relationships: customers sharing the same account
+        String car = schemaPrefix + "MB_CUSTOMER_ACCOUNT_RELATIONSHIP";
         jdbcTemplate.query(
                 "SELECT a.CUSTOMER_NUMBER, b.CUSTOMER_NUMBER " +
-                "FROM MB_CUSTOMER_ACCOUNT_RELATIONSHIP a " +
-                "JOIN MB_CUSTOMER_ACCOUNT_RELATIONSHIP b " +
+                "FROM " + car + " a " +
+                "JOIN " + car + " b " +
                 "  ON a.ACCOUNT_NUMBER = b.ACCOUNT_NUMBER AND a.CUSTOMER_NUMBER < b.CUSTOMER_NUMBER " +
                 "WHERE a.JOIN_HOLDER_TYPE IS NOT NULL AND b.JOIN_HOLDER_TYPE IS NOT NULL",
                 rs -> {

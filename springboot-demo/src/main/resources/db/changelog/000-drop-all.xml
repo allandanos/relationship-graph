@@ -10,8 +10,8 @@
                 <tableExists tableName="MB_RELATED_PARTIES"/>
                 <tableExists tableName="MB_CUSTOMER_ACCOUNT_RELATIONSHIP"/>
                 <tableExists tableName="MB_ACCOUNT_MASTER"/>
-                <tableExists tableName="MB_NON_DEPOSITOR_CORPORATE"/>
-                <tableExists tableName="MB_NON_DEPOSITOR_RETAIL"/>
+                <tableExists tableName="MB_COMMERCIAL_NONDEPOSITOR_MASTER"/>
+                <tableExists tableName="MB_CUSTOMER_NONDEPOSITOR_MASTER"/>
                 <tableExists tableName="MB_COMMERCIAL_MASTER"/>
                 <tableExists tableName="MB_CUSTOMER_MASTER"/>
             </or>
@@ -26,10 +26,10 @@
             DROP TABLE MB_ACCOUNT_MASTER CASCADE CONSTRAINTS
         </sql>
         <sql>
-            DROP TABLE MB_NON_DEPOSITOR_CORPORATE CASCADE CONSTRAINTS
+            DROP TABLE MB_COMMERCIAL_NONDEPOSITOR_MASTER CASCADE CONSTRAINTS
         </sql>
         <sql>
-            DROP TABLE MB_NON_DEPOSITOR_RETAIL CASCADE CONSTRAINTS
+            DROP TABLE MB_CUSTOMER_NONDEPOSITOR_MASTER CASCADE CONSTRAINTS
         </sql>
         <sql>
             DROP TABLE MB_COMMERCIAL_MASTER CASCADE CONSTRAINTS

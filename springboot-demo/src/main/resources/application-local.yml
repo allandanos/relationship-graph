@@ -2,7 +2,12 @@ spring:
   autoconfigure:
     exclude:
       - org.springframework.boot.autoconfigure.jdbc.JndiDataSourceAutoConfiguration
+  
   datasource:
+    use-jndi: false
     url: jdbc:oracle:thin:@localhost:1521/ORCLPDB1
     username: system
     password: oracle123
+
+  liquibase:
+    enabled: true

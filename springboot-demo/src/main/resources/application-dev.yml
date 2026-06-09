@@ -1,0 +1,21 @@
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.JndiDataSourceAutoConfiguration
+
+  datasource:
+    use-jndi: false
+    url: jdbc:oracle:thin:@//172.26.194.205:16987/MBCUSDV
+    username: T-MBARLIS
+    password: MBTC_LXX0ISPbc9zhYn6Ef2r9_2026
+
+  jpa:
+    properties:
+      hibernate:
+        default_schema: MBCUSDEV1
+
+  liquibase:
+    enabled: false
+
+graph:
+  schema: MBCUSDEV1

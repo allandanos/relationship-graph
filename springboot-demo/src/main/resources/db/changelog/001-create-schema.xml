@@ -64,7 +64,7 @@
 
     <!-- Non-Depositor Retail Customer (mirrors MB_CUSTOMER_MASTER personal fields) -->
     <changeSet id="001-3" author="system">
-        <createTable tableName="MB_NON_DEPOSITOR_RETAIL">
+        <createTable tableName="MB_CUSTOMER_NONDEPOSITOR_MASTER">
             <column name="CUSTOMER_NUMBER" type="VARCHAR2(50)">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
@@ -94,7 +94,7 @@
 
     <!-- Non-Depositor Corporate Customer (mirrors MB_COMMERCIAL_MASTER corporate fields) -->
     <changeSet id="001-4" author="system">
-        <createTable tableName="MB_NON_DEPOSITOR_CORPORATE">
+        <createTable tableName="MB_COMMERCIAL_NONDEPOSITOR_MASTER">
             <column name="CUSTOMER_NUMBER" type="VARCHAR2(50)">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
