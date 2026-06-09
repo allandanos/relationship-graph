@@ -73,9 +73,9 @@ public class BfsService {
 
         Map<String, List<String>> adjacency = new HashMap<>();
 
-        // Direct relationships
+        // Direct relationships (active only)
         jdbcTemplate.query(
-                "SELECT CUSTOMER_NUMBER, RELATED_PARTY_NUMBER FROM " + schemaPrefix + "MB_RELATED_PARTIES",
+                "SELECT CUSTOMER_NUMBER, RELATED_PARTY_NUMBER FROM " + schemaPrefix + "MB_RELATED_PARTIES WHERE STATUS = 'ACTIVE'",
                 rs -> {
                     String from = rs.getString(1);
                     String to = rs.getString(2);
@@ -83,23 +83,29 @@ public class BfsService {
                     adjacency.computeIfAbsent(to, key -> new ArrayList<>()).add(from);
                 });
 
-        // Joint holder relationships: customers sharing the same account
-        String car = schemaPrefix + "MB_CUSTOMER_ACCOUNT_RELATIONSHIP";
+        // Joint holder relationships: scan once, group by account in Java (avoids O(N^2) self-join)
+        Map<String, List<String>> accounts = new HashMap<>();
         jdbcTemplate.query(
-                "SELECT a.CUSTOMER_NUMBER, b.CUSTOMER_NUMBER " +
-                "FROM " + car + " a " +
-                "JOIN " + car + " b " +
-                "  ON a.ACCOUNT_NUMBER = b.ACCOUNT_NUMBER AND a.CUSTOMER_NUMBER < b.CUSTOMER_NUMBER " +
-                "WHERE a.JOIN_HOLDER_TYPE IS NOT NULL AND b.JOIN_HOLDER_TYPE IS NOT NULL",
+                "SELECT ACCOUNT_NUMBER, CUSTOMER_NUMBER FROM " + schemaPrefix + "MB_CUSTOMER_ACCOUNT_RELATIONSHIP WHERE JOIN_HOLDER_TYPE IS NOT NULL AND STATUS = 'ACTIVE'",
                 rs -> {
-                    String from = rs.getString(1);
-                    String to = rs.getString(2);
-                    adjacency.computeIfAbsent(from, key -> new ArrayList<>()).add(to);
-                    adjacency.computeIfAbsent(to, key -> new ArrayList<>()).add(from);
+                    accounts.computeIfAbsent(rs.getString(1), k -> new ArrayList<>()).add(rs.getString(2));
                 });
+
+        int jointEdges = 0;
+        for (List<String> customers : accounts.values()) {
+            for (int i = 0; i < customers.size(); i++) {
+                for (int j = i + 1; j < customers.size(); j++) {
+                    String a = customers.get(i);
+                    String b = customers.get(j);
+                    adjacency.computeIfAbsent(a, key -> new ArrayList<>()).add(b);
+                    adjacency.computeIfAbsent(b, key -> new ArrayList<>()).add(a);
+                    jointEdges++;
+                }
+            }
+        }
 
         long elapsed = System.currentTimeMillis() - start;
-        log.info("Adjacency graph loaded: {} nodes in {}ms (includes joint holders)", adjacency.size(), elapsed);
+        log.info("Adjacency graph loaded: {} nodes, {} joint edges in {}ms", adjacency.size(), jointEdges, elapsed);
 
         return new AdjacencyGraph(adjacency);
     }

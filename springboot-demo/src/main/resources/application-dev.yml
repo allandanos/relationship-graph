@@ -19,3 +19,12 @@ spring:
 
 graph:
   schema: MBCUSDEV1
+
+logging:
+  level:
+    com.example.relationshipgraph: DEBUG
+    org.hibernate.SQL: WARN
+    org.hibernate.type.descriptor.sql.BasicBinder: DEBUG
+    org.springframework.jdbc.core.JdbcTemplate: DEBUG
+    org.springframework.jdbc.core.StatementCreatorUtils: DEBUG
+    liquibase: INFO

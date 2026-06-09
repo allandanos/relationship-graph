@@ -16,12 +16,14 @@ public class GraphWarmer implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        log.info("Preloading adjacency graph on startup...");
-        try {
-            bfsService.warmup();
-        } catch (Exception e) {
-            log.warn("Graph warmup failed (will retry on first request): {}", e.getMessage());
-        }
+        log.info("Scheduling background graph warmup...");
+        java.util.concurrent.CompletableFuture.runAsync(() -> {
+            try {
+                bfsService.warmup();
+            } catch (Exception e) {
+                log.warn("Graph warmup failed (will retry on first request): {}", e.getMessage());
+            }
+        });
     }
 
     @Scheduled(fixedDelayString = "${graph.cache.refresh-interval:600000}")
