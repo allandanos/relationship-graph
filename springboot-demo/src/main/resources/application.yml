@@ -7,9 +7,7 @@ server:
 
 spring:
   datasource:
-    url: jdbc:oracle:thin:@localhost:1521/ORCLPDB1
-    username: system
-    password: oracle123
+    jndi-name: jdbc/CustomCore
     driver-class-name: oracle.jdbc.OracleDriver
     hikari:
       maximum-pool-size: 5

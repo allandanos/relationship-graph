@@ -31,9 +31,9 @@ services:
         condition: service_healthy
     environment:
       LICENSE: accept
-      SPRING_DATASOURCE_URL: jdbc:oracle:thin:@oracle:1521/ORCLPDB1
-      SPRING_DATASOURCE_USERNAME: system
-      SPRING_DATASOURCE_PASSWORD: oracle123
+      WAS_DB_URL: jdbc:oracle:thin:@oracle:1521/ORCLPDB1
+      WAS_DB_USER: system
+      WAS_DB_PASSWORD: oracle123
 
 volumes:
   oracle-data:

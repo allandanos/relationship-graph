@@ -4,6 +4,10 @@ WORKDIR /app
 COPY build.gradle settings.gradle ./
 COPY src ./src
 RUN gradle bootWar -x test --no-daemon
+# Extract Oracle JDBC driver for WAS JDBC Provider
+RUN OJDBC=$(jar tf build/libs/relationship-graph.war | grep 'ojdbc8' | head -1) && \
+    jar xf build/libs/relationship-graph.war "$OJDBC" && \
+    mv "$OJDBC" /tmp/ojdbc8.jar
 
 # Stage 2: Run on traditional WAS 9.0.5
 FROM --platform=linux/amd64 icr.io/appcafe/websphere-traditional:9.0.5.24-ubi8
@@ -16,8 +20,12 @@ RUN echo "W5admin!" > /tmp/PASSWORD
 # Copy WAR to staging location
 COPY --from=builder /app/build/libs/relationship-graph.war /tmp/relationship-graph.war
 
-# Copy deployment script and custom entrypoint
+# Copy Oracle JDBC driver for WAS JDBC Provider
+COPY --from=builder /tmp/ojdbc8.jar /opt/IBM/WebSphere/AppServer/lib/ojdbc8.jar
+
+# Copy deployment scripts and custom entrypoint
 COPY deploy_app.py /work/deploy_app.py
+COPY configure_jndi.py /work/configure_jndi.py
 COPY --chmod=755 was-entrypoint.sh /work/was-entrypoint.sh
 
 # Override default entrypoint to deploy WAR after WAS starts

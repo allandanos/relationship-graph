@@ -1,7 +1,14 @@
 #!/bin/bash
 set -e
 
-# Install WAR into WAS config using wsadmin in local mode (no SSL, no running server needed)
+# Configure JNDI DataSource (offline mode — no running server needed)
+echo "Configuring JNDI DataSource..."
+/opt/IBM/WebSphere/AppServer/bin/wsadmin.sh \
+    -lang jython \
+    -conntype NONE \
+    -f /work/configure_jndi.py
+
+# Install WAR into WAS config (offline mode)
 echo "Installing relationship-graph.war into WAS configuration..."
 /opt/IBM/WebSphere/AppServer/bin/wsadmin.sh \
     -lang jython \
