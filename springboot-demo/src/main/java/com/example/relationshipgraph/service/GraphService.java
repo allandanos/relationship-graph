@@ -313,10 +313,10 @@ public class GraphService {
         }
         if (linkTypes.contains("CPT_BENOWNER")) result.add(CounterPartyType.CPT_BENOWNER);
         // Any PERSREL subtype maps back to CPT_PERSREL
-        Set<String> persrelSubtypes = Set.of(
+        Set<String> persrelSubtypes = new HashSet<>(Arrays.asList(
                 "RT-PER", "RT-BUSASSOC", "RT-ATTORNEY", "RT-CHILD",
                 "RT-GUARDIAN", "RT-PARENT", "RT-PARTNER", "RT-RELATIVE",
-                "RT-SPOUSE", "RT-WARD");
+                "RT-SPOUSE", "RT-WARD"));
         for (String subtype : persrelSubtypes) {
             if (linkTypes.contains(subtype)) result.add(CounterPartyType.CPT_PERSREL);
         }
@@ -327,7 +327,7 @@ public class GraphService {
                 || linkTypes.contains("CPT_BIZREL")) {
             result.add(CounterPartyType.CPT_BIZREL);
         }
-        Set<String> bizrelSubtypes = Set.of("BRT_JV", "BRT_S", "BRT_C");
+        Set<String> bizrelSubtypes = new HashSet<>(Arrays.asList("BRT_JV", "BRT_S", "BRT_C"));
         for (String subtype : bizrelSubtypes) {
             if (linkTypes.contains(subtype)) result.add(CounterPartyType.CPT_BIZREL);
         }

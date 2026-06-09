@@ -1,0 +1,24 @@
+# Stage 1: Build WAR
+FROM --platform=linux/amd64 gradle:8.5-jdk8 AS builder
+WORKDIR /app
+COPY build.gradle settings.gradle ./
+COPY src ./src
+RUN gradle bootWar -x test --no-daemon
+
+# Stage 2: Run on traditional WAS 9.0.5
+FROM --platform=linux/amd64 icr.io/appcafe/websphere-traditional:9.0.5.24-ubi8
+
+ENV LICENSE=accept
+
+# Set a known admin password
+RUN echo "W5admin!" > /tmp/PASSWORD
+
+# Copy WAR to staging location
+COPY --from=builder /app/build/libs/relationship-graph.war /tmp/relationship-graph.war
+
+# Copy deployment script and custom entrypoint
+COPY deploy_app.py /work/deploy_app.py
+COPY --chmod=755 was-entrypoint.sh /work/was-entrypoint.sh
+
+# Override default entrypoint to deploy WAR after WAS starts
+CMD ["/work/was-entrypoint.sh"]
