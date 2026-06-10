@@ -24,7 +24,7 @@ public class BfsService {
     public BfsService(JdbcTemplate jdbcTemplate,
                       @org.springframework.beans.factory.annotation.Value("${graph.schema:}") String schema) {
         this.jdbcTemplate = jdbcTemplate;
-        this.schemaPrefix = schema.isBlank() ? "" : schema + ".";
+        this.schemaPrefix = schema == null || schema.trim().isEmpty() ? "" : schema + ".";
         this.graphCache = Caffeine.newBuilder()
                 .maximumSize(1)
                 .expireAfterWrite(10, TimeUnit.MINUTES)
