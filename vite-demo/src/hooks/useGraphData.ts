@@ -12,10 +12,10 @@ import type {
 
 const API_URL = import.meta.env.VITE_API_URL || "";
 const DEFAULT_ROOT = "cust_001";
+const EXPAND_DEGREE = 2;
 
 export interface GraphPageParams {
   rootCustomer: string;
-  maxDegree: number;
   linkTypes?: Set<string>;
 }
 
@@ -29,7 +29,7 @@ export interface StreamStats {
 }
 
 export function useGraphData(params: GraphPageParams) {
-  const { rootCustomer = DEFAULT_ROOT, maxDegree = 5, linkTypes } = params;
+  const { rootCustomer = DEFAULT_ROOT, linkTypes } = params;
 
   const linkTypesKey = linkTypes ? Array.from(linkTypes).sort().join(",") : "";
 
@@ -99,7 +99,7 @@ export function useGraphData(params: GraphPageParams) {
     // SSE streaming from API
     const sp = new URLSearchParams();
     sp.set("rootCustomer", rootCustomer);
-    sp.set("maxDegree", String(maxDegree));
+    sp.set("maxDegree", String(EXPAND_DEGREE));
     if (linkTypes && linkTypes.size > 0) {
       sp.set("linkTypes", Array.from(linkTypes).join(","));
     }
@@ -226,7 +226,94 @@ export function useGraphData(params: GraphPageParams) {
     return () => {
       es.close();
     };
-  }, [rootCustomer, maxDegree, linkTypesKey]);
+  }, [rootCustomer, linkTypesKey]);
+
+  const expandNode = useCallback(
+    (nodeId: string, expandLinkTypes?: Set<string>) => {
+      if (!API_URL || !graphRef.current) return;
+
+      const sp = new URLSearchParams();
+      sp.set("rootCustomer", nodeId);
+      sp.set("maxDegree", String(EXPAND_DEGREE));
+      if (expandLinkTypes && expandLinkTypes.size > 0) {
+        sp.set("linkTypes", Array.from(expandLinkTypes).join(","));
+      }
+      const url = `${API_URL}/graph/stream?${sp.toString()}`;
+
+      const es = new EventSource(url);
+
+      es.addEventListener("meta", () => {
+        // Don't reset — just validate the stream started
+      });
+
+      es.addEventListener("nodes", (e: MessageEvent) => {
+        const event = JSON.parse(e.data) as StreamNodesEvent;
+        const g = graphRef.current;
+        if (!g) return;
+
+        const existingIds = new Set(nodesRef.current.map((n) => n.id));
+        const newNodes: CustomerNode[] = [];
+
+        for (const node of event.nodes) {
+          try {
+            g.addNode(node.id, { ...node });
+          } catch {
+            // Skip duplicate nodes
+          }
+          if (!existingIds.has(node.id)) {
+            newNodes.push(node);
+          }
+        }
+
+        nodesRef.current = [...nodesRef.current, ...newNodes];
+        setGraphEpoch((v) => v + 1);
+        setPayload((prev) =>
+          prev ? { ...prev, nodes: [...nodesRef.current] } : prev
+        );
+      });
+
+      es.addEventListener("links", (e: MessageEvent) => {
+        const event = JSON.parse(e.data) as StreamLinksEvent;
+        const g = graphRef.current;
+        if (!g) return;
+
+        const newLinks: RelationshipLink[] = [];
+
+        for (const link of event.links) {
+          const src =
+            typeof link.source === "string" ? link.source : (link.source as string);
+          const tgt =
+            typeof link.target === "string" ? link.target : (link.target as string);
+          if (!g.hasNode(src) || !g.hasNode(tgt)) continue;
+          try {
+            g.addUndirectedEdge(src, tgt, { ...link });
+            newLinks.push(link);
+          } catch {
+            // Skip duplicate edges
+          }
+        }
+
+        linksRef.current = [...linksRef.current, ...newLinks];
+        setGraphEpoch((v) => v + 1);
+        setPayload((prev) =>
+          prev ? { ...prev, links: [...linksRef.current] } : prev
+        );
+      });
+
+      es.addEventListener("complete", () => {
+        // Final epoch bump to trigger downstream recomputation
+        setGraphEpoch((v) => v + 1);
+        setStreaming(false);
+        es.close();
+      });
+
+      es.onerror = () => {
+        setStreaming(false);
+        es.close();
+      };
+    },
+    []
+  );
 
   const getNodeDegree = useCallback(
     (nodeId: string): number => {
@@ -235,5 +322,5 @@ export function useGraphData(params: GraphPageParams) {
     [degrees]
   );
 
-  return { payload, graph, graphEpoch, degrees, getNodeDegree, loading, streaming, streamStats, error };
+  return { payload, graph, graphEpoch, degrees, getNodeDegree, expandNode, loading, streaming, streamStats, error };
 }

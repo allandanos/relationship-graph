@@ -9,8 +9,6 @@ interface GraphControlsProps {
   onViewModeChange: (mode: ViewMode) => void;
   theme: ThemeMode;
   onThemeToggle: () => void;
-  maxDegree: number;
-  onDegreeChange: (degree: number) => void;
   showLabels: boolean;
   onShowLabelsChange: (show: boolean) => void;
   activeTypes: Set<string>;
@@ -31,8 +29,6 @@ export default function GraphControls({
   onViewModeChange,
   theme,
   onThemeToggle,
-  maxDegree,
-  onDegreeChange,
   showLabels,
   onShowLabelsChange,
   activeTypes,
@@ -247,72 +243,6 @@ export default function GraphControls({
             ))}
           </div>
         )}
-      </div>
-
-      {/* Degree slider */}
-      <div
-        style={{
-          padding: isMobile ? "14px 16px" : "12px 14px",
-          borderRadius: 10,
-          border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
-          background: isDark
-            ? "rgba(30,41,59,0.9)"
-            : "rgba(255,255,255,0.9)",
-          backdropFilter: "blur(8px)",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginBottom: 8,
-          }}
-        >
-          <span
-            style={{
-              fontSize: 12,
-              fontWeight: 600,
-              color: isDark ? "#94a3b8" : "#64748b",
-              textTransform: "uppercase",
-              letterSpacing: "0.5px",
-            }}
-          >
-            Degree of Separation
-          </span>
-          <span
-            style={{
-              fontSize: 18,
-              fontWeight: 700,
-              color: "#019ED8",
-            }}
-          >
-            {maxDegree}
-          </span>
-        </div>
-        <input
-          type="range"
-          min={1}
-          max={5}
-          value={maxDegree}
-          onChange={(e) => onDegreeChange(Number(e.target.value))}
-          style={{
-            width: "100%",
-            accentColor: isDark ? "#60a5fa" : "#3b82f6",
-          }}
-        />
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            marginTop: 4,
-            fontSize: 11,
-            color: isDark ? "#64748b" : "#94a3b8",
-          }}
-        >
-          <span>1st</span>
-          <span>5th</span>
-        </div>
       </div>
 
       {/* Stats */}

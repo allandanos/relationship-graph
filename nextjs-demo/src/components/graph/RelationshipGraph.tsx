@@ -47,7 +47,6 @@ export default function RelationshipGraph({
 }: RelationshipGraphProps) {
   const { theme, toggleTheme } = useTheme();
   const [viewMode, setViewMode] = useState<ViewMode>("2d");
-  const [maxDegree, setMaxDegree] = useState(2);
   const [showLabels, setShowLabels] = useState(false);
   // Default to CPT_PERSREL only — most common type, works for all root customers
   const [activeTypes, setActiveTypes] = useState<Set<string> | null>(
@@ -79,24 +78,24 @@ export default function RelationshipGraph({
   }, [activeTypes, allTypes]);
 
   const apiParams = useMemo(
-    () => ({ rootCustomer, maxDegree, linkTypes: initialized }),
-    [rootCustomer, maxDegree, initialized]
+    () => ({ rootCustomer, linkTypes: initialized }),
+    [rootCustomer, initialized]
   );
 
-  const { payload, graph, graphEpoch, degrees, getNodeDegree, loading, streaming, streamStats, error } =
+  const { payload, graph, graphEpoch, degrees, getNodeDegree, expandNode, loading, streaming, streamStats, error } =
     useGraphData(apiParams);
 
-  // Reset expand state when root, degree, or filter changes
+  // Reset expand state when root or filter changes
   useEffect(() => {
     setExpandedNodeIds(new Set());
-  }, [rootCustomer, maxDegree, initialized]);
+  }, [rootCustomer, initialized]);
 
-  // BFS tree from root — used for expand/collapse
+  // BFS tree from root — unlimited depth to discover all merged nodes
   // graphEpoch forces recomputation when graph is mutated in-place during streaming
   const bfsTree = useMemo(() => {
     if (!graph || !graph.hasNode(rootCustomer)) return null;
-    return computeAllPaths(graph, rootCustomer, maxDegree);
-  }, [graph, graphEpoch, rootCustomer, maxDegree]);
+    return computeAllPaths(graph, rootCustomer, Infinity);
+  }, [graph, graphEpoch, rootCustomer]);
 
   // Children map derived from BFS parent map
   const childrenOf = useMemo(() => {
@@ -213,6 +212,7 @@ export default function RelationshipGraph({
           }
         } else {
           next.add(node.id);
+          expandNode(node.id, initialized);
         }
         return next;
       });
@@ -226,7 +226,7 @@ export default function RelationshipGraph({
         setEdges(pathKeys, neighborKeys);
       }
     },
-    [rootCustomer, childrenOf, graph, selectNode, setNeighbors, setEdges]
+    [rootCustomer, childrenOf, graph, selectNode, setNeighbors, setEdges, expandNode, initialized]
   );
 
   const handleBackgroundClick = useCallback(() => {
@@ -422,8 +422,6 @@ export default function RelationshipGraph({
         onViewModeChange={setViewMode}
         theme={theme}
         onThemeToggle={toggleTheme}
-        maxDegree={maxDegree}
-        onDegreeChange={setMaxDegree}
         showLabels={showLabels}
         onShowLabelsChange={setShowLabels}
         activeTypes={initialized}
@@ -442,7 +440,7 @@ export default function RelationshipGraph({
       <NodeDetail
         node={selectedNode}
         neighborCount={highlightedNeighbors.size}
-        degree={selectedNode ? getNodeDegree(selectedNode.id) : 0}
+        degree={selectedNode ? (bfsTree?.degrees.get(selectedNode.id) ?? getNodeDegree(selectedNode.id)) : 0}
         theme={theme}
         onClose={clearSelection}
       />
