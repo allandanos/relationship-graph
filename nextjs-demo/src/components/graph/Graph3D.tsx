@@ -114,6 +114,7 @@ export default function Graph3D({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const graphRef = useRef<any>(null);
   const hasZoomedRef = useRef(false);
+  const positionsRef = useRef<Map<string, { x: number; y: number; z: number }>>(new Map());
   const lastClickTimeRef = useRef(0);
   const lastClickNodeRef = useRef<string | null>(null);
 
@@ -133,24 +134,45 @@ export default function Graph3D({
     return counts;
   }, [links]);
 
-  const graphData = useMemo(
-    () => ({
-      nodes: nodes.map((n) => ({
-        ...n,
-        __degree: degrees?.get(n.id) ?? -1,
-        __isRoot: n.id === rootId,
-        __isFocal: n.id === focalId,
-        __connectionCount: connectionCounts.get(n.id) ?? 0,
-      })),
+  const graphData = useMemo(() => {
+    const livePositions = positionsRef.current;
+
+    // Build neighbor lookup for positioning new nodes near their parent
+    const neighborOf = new Map<string, string[]>();
+    for (const l of links) {
+      const src = typeof l.source === "string" ? l.source : String(l.source);
+      const tgt = typeof l.target === "string" ? l.target : String(l.target);
+      neighborOf.set(src, [...(neighborOf.get(src) ?? []), tgt]);
+      neighborOf.set(tgt, [...(neighborOf.get(tgt) ?? []), src]);
+    }
+
+    return {
+      nodes: nodes.map((n) => {
+        const meta = { __degree: degrees?.get(n.id) ?? -1, __isRoot: n.id === rootId, __isFocal: n.id === focalId, __connectionCount: connectionCounts.get(n.id) ?? 0 };
+        const pos = livePositions.get(n.id);
+        if (pos) return { ...n, x: pos.x, y: pos.y, z: pos.z, ...meta };
+        const neighbors = neighborOf.get(n.id) ?? [];
+        for (const nid of neighbors) {
+          const npos = livePositions.get(nid);
+          if (npos) {
+            return { ...n, x: npos.x + (Math.random() - 0.5) * 30, y: npos.y + (Math.random() - 0.5) * 30, z: npos.z + (Math.random() - 0.5) * 30, ...meta };
+          }
+        }
+        return { ...n, ...meta };
+      }),
       links: links.map((l) => ({ ...l })),
-    }),
-    [nodes, links, degrees, rootId, focalId, connectionCounts]
-  );
+    };
+  }, [nodes, links, degrees, rootId, focalId, connectionCounts]);
 
   const searchIds = new Set(searchResults.map((r) => r.id));
 
   const nodeThreeObject = useCallback(
     (node: NodeObject3D) => {
+      // Snapshot positions for graphData memo (preserves settled coordinates on expand)
+      if (node.x != null && node.y != null && node.z != null) {
+        positionsRef.current.set(node.id, { x: node.x, y: node.y, z: node.z });
+      }
+
       const degree = (node.__degree as number) ?? -1;
       const isRoot = node.__isRoot as boolean;
       const isFocal = node.__isFocal as boolean;

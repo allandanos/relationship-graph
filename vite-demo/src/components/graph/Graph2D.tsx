@@ -90,6 +90,7 @@ export default function Graph2D({
   const lastClickTimeRef = useRef(0);
   const lastClickNodeRef = useRef<string | null>(null);
   const hasZoomedRef = useRef(false);
+  const positionsRef = useRef<Map<string, { x: number; y: number }>>(new Map());
 
   useEffect(() => {
     hasZoomedRef.current = false;
@@ -122,30 +123,56 @@ export default function Graph2D({
     return counts;
   }, [links]);
 
-  const graphData = useMemo(
-    () => ({
-      nodes: nodes.map((n) => ({
-        id: n.id,
-        name: n.name,
-        email: n.email,
-        avatar: n.avatar,
-        type: n.type,
-        tags: n.tags,
-        metadata: n.metadata,
-        __degree: degrees?.get(n.id) ?? -1,
-        __isRoot: n.id === rootId,
-        __isFocal: n.id === focalId,
-        __connectionCount: connectionCounts.get(n.id) ?? 0,
-      })),
+  const graphData = useMemo(() => {
+    const livePositions = positionsRef.current;
+
+    // Build neighbor lookup for positioning new nodes near their parent
+    const neighborOf = new Map<string, string[]>();
+    for (const l of links) {
+      const src = typeof l.source === "string" ? l.source : String(l.source);
+      const tgt = typeof l.target === "string" ? l.target : String(l.target);
+      neighborOf.set(src, [...(neighborOf.get(src) ?? []), tgt]);
+      neighborOf.set(tgt, [...(neighborOf.get(tgt) ?? []), src]);
+    }
+
+    return {
+      nodes: nodes.map((n) => {
+        const base = {
+          id: n.id,
+          name: n.name,
+          email: n.email,
+          avatar: n.avatar,
+          type: n.type,
+          tags: n.tags,
+          metadata: n.metadata,
+          __degree: degrees?.get(n.id) ?? -1,
+          __isRoot: n.id === rootId,
+          __isFocal: n.id === focalId,
+          __connectionCount: connectionCounts.get(n.id) ?? 0,
+        };
+        const pos = livePositions.get(n.id);
+        if (pos) return { ...base, x: pos.x, y: pos.y };
+        const neighbors = neighborOf.get(n.id) ?? [];
+        for (const nid of neighbors) {
+          const npos = livePositions.get(nid);
+          if (npos) {
+            return {
+              ...base,
+              x: npos.x + (Math.random() - 0.5) * 30,
+              y: npos.y + (Math.random() - 0.5) * 30,
+            };
+          }
+        }
+        return base;
+      }),
       links: links.map((l) => ({
         source: l.source,
         target: l.target,
         type: l.type,
         strength: l.strength,
       })),
-    }),
-    [nodes, links, degrees, rootId, focalId, connectionCounts]
-  );
+    };
+  }, [nodes, links, degrees, rootId, focalId, connectionCounts]);
 
   const searchIds = new Set(searchResults.map((r) => r.id));
 
@@ -181,6 +208,11 @@ export default function Graph2D({
 
   const paintNode = useCallback(
     (node: NodeObject, ctx: CanvasRenderingContext2D, globalScale: number) => {
+      // Snapshot positions for graphData memo (preserves settled coordinates on expand)
+      if (node.x != null && node.y != null) {
+        positionsRef.current.set(node.id, { x: node.x, y: node.y });
+      }
+
       const degree = (node.__degree as number) ?? -1;
       const isRoot = node.__isRoot as boolean;
       const isFocal = node.__isFocal as boolean;
