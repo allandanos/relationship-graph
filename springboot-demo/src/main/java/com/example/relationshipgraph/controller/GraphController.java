@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 @RestController
@@ -25,11 +26,13 @@ public class GraphController {
     @GetMapping("/graph")
     public ResponseEntity<GraphResponse> getGraph(
             @RequestParam String rootCustomer,
-            @RequestParam(defaultValue = "5") int maxDegree) {
+            @RequestParam(defaultValue = "5") int maxDegree,
+            @RequestParam(required = false) Set<String> linkTypes) {
 
         GraphPageRequest request = GraphPageRequest.builder()
                 .rootCustomer(rootCustomer)
                 .maxDegree(maxDegree)
+                .linkTypes(linkTypes)
                 .build();
 
         return ResponseEntity.ok()
@@ -47,10 +50,11 @@ public class GraphController {
     @GetMapping(value = "/graph/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public SseEmitter streamGraph(
             @RequestParam String rootCustomer,
-            @RequestParam(defaultValue = "5") int maxDegree) {
+            @RequestParam(defaultValue = "5") int maxDegree,
+            @RequestParam(required = false) Set<String> linkTypes) {
 
         SseEmitter emitter = new SseEmitter(300_000L);
-        graphService.streamGraph(emitter, rootCustomer, maxDegree);
+        graphService.streamGraph(emitter, rootCustomer, maxDegree, linkTypes);
         return emitter;
     }
 

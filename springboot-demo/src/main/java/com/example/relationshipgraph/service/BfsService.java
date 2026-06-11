@@ -1,34 +1,34 @@
 package com.example.relationshipgraph.service;
 
 import com.example.relationshipgraph.model.dto.BfsResult;
+import com.example.relationshipgraph.model.enums.CounterPartyType;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
 public class BfsService {
 
-    private final JdbcTemplate jdbcTemplate;
+    private static final int ORACLE_IN_LIMIT = 999;
+
+    private final NamedParameterJdbcTemplate namedTemplate;
     private final String schemaPrefix;
 
-    private final Cache<String, AdjacencyGraph> graphCache;
     private final Cache<String, BfsResult> bfsCache;
 
-    public BfsService(JdbcTemplate jdbcTemplate,
+    public BfsService(org.springframework.jdbc.core.JdbcTemplate jdbcTemplate,
                       @org.springframework.beans.factory.annotation.Value("${graph.schema:}") String schema) {
-        this.jdbcTemplate = jdbcTemplate;
+        this.namedTemplate = new NamedParameterJdbcTemplate(jdbcTemplate);
         this.schemaPrefix = schema == null || schema.trim().isEmpty() ? "" : schema + ".";
-        this.graphCache = Caffeine.newBuilder()
-                .maximumSize(1)
-                .expireAfterWrite(10, TimeUnit.MINUTES)
-                .build();
         this.bfsCache = Caffeine.newBuilder()
                 .maximumSize(500)
                 .expireAfterWrite(10, TimeUnit.MINUTES)
@@ -36,82 +36,24 @@ public class BfsService {
     }
 
     @Transactional(readOnly = true)
-    public BfsResult computeBfs(String rootCustomer, int maxDegree) {
-        String cacheKey = rootCustomer + "|" + maxDegree;
-        return bfsCache.get(cacheKey, k -> {
-            AdjacencyGraph graph = getGraph();
-            return runBfs(graph, rootCustomer, maxDegree);
-        });
+    public BfsResult computeBfs(String rootCustomer, int maxDegree, Set<CounterPartyType> allowedTypes, boolean includeJointHolders) {
+        String cacheKey = buildCacheKey(rootCustomer, maxDegree, allowedTypes, includeJointHolders);
+        return bfsCache.get(cacheKey, k -> runDbBfs(rootCustomer, maxDegree, allowedTypes, includeJointHolders));
     }
 
-    public void warmup() {
-        long start = System.currentTimeMillis();
-        AdjacencyGraph graph = getGraph();
-        long elapsed = System.currentTimeMillis() - start;
-        log.info("Graph warmup complete: {} nodes in {}ms", graph.size(), elapsed);
-    }
-
-    public void refresh() {
-        graphCache.invalidateAll();
+    public void clearCache() {
         bfsCache.invalidateAll();
-        log.info("Graph cache invalidated, will reload on next request");
+        log.info("BFS cache invalidated");
     }
 
-    public List<String> getNeighborIds(String nodeId) {
-        AdjacencyGraph graph = getGraph();
-        List<String> neighbors = graph.getNeighbors(nodeId);
-        return neighbors != null ? neighbors : Collections.emptyList();
+    private String buildCacheKey(String root, int maxDegree, Set<CounterPartyType> types, boolean includeJointHolders) {
+        String typeSuffix = (types == null || types.isEmpty()) ? "ALL"
+                : types.stream().map(Enum::name).sorted().collect(Collectors.joining(","));
+        return root + "|" + maxDegree + "|" + typeSuffix + "|JH=" + includeJointHolders;
     }
 
-    private AdjacencyGraph getGraph() {
-        return graphCache.get("global", k -> loadGraph());
-    }
-
-    private AdjacencyGraph loadGraph() {
-        log.debug("Loading full adjacency graph from MB_RELATED_PARTIES + MB_CUSTOMER_ACCOUNT_RELATIONSHIP");
-        long start = System.currentTimeMillis();
-
-        Map<String, List<String>> adjacency = new HashMap<>();
-
-        // Direct relationships (active only)
-        jdbcTemplate.query(
-                "SELECT CUSTOMER_NUMBER, RELATED_PARTY_NUMBER FROM " + schemaPrefix + "MB_RELATED_PARTIES WHERE STATUS = 'ACTIVE'",
-                rs -> {
-                    String from = rs.getString(1);
-                    String to = rs.getString(2);
-                    adjacency.computeIfAbsent(from, key -> new ArrayList<>()).add(to);
-                    adjacency.computeIfAbsent(to, key -> new ArrayList<>()).add(from);
-                });
-
-        // Joint holder relationships: scan once, group by account in Java (avoids O(N^2) self-join)
-        Map<String, List<String>> accounts = new HashMap<>();
-        jdbcTemplate.query(
-                "SELECT ACCOUNT_NUMBER, CUSTOMER_NUMBER FROM " + schemaPrefix + "MB_CUSTOMER_ACCOUNT_RELATIONSHIP WHERE JOIN_HOLDER_TYPE IS NOT NULL AND STATUS = 'ACTIVE'",
-                rs -> {
-                    accounts.computeIfAbsent(rs.getString(1), k -> new ArrayList<>()).add(rs.getString(2));
-                });
-
-        int jointEdges = 0;
-        for (List<String> customers : accounts.values()) {
-            for (int i = 0; i < customers.size(); i++) {
-                for (int j = i + 1; j < customers.size(); j++) {
-                    String a = customers.get(i);
-                    String b = customers.get(j);
-                    adjacency.computeIfAbsent(a, key -> new ArrayList<>()).add(b);
-                    adjacency.computeIfAbsent(b, key -> new ArrayList<>()).add(a);
-                    jointEdges++;
-                }
-            }
-        }
-
-        long elapsed = System.currentTimeMillis() - start;
-        log.info("Adjacency graph loaded: {} nodes, {} joint edges in {}ms", adjacency.size(), jointEdges, elapsed);
-
-        return new AdjacencyGraph(adjacency);
-    }
-
-    private BfsResult runBfs(AdjacencyGraph graph, String root, int maxDegree) {
-        log.debug("Running in-memory BFS: root={}, maxDegree={}", root, maxDegree);
+    private BfsResult runDbBfs(String root, int maxDegree, Set<CounterPartyType> allowedTypes, boolean includeJointHolders) {
+        log.debug("Running DB-backed BFS: root={}, maxDegree={}, types={}, jointHolders={}", root, maxDegree, allowedTypes, includeJointHolders);
         long start = System.currentTimeMillis();
 
         Map<String, Integer> nodeDegrees = new LinkedHashMap<>();
@@ -119,36 +61,32 @@ public class BfsService {
         Map<String, String> parentOf = new LinkedHashMap<>();
         Set<String> allVisited = new LinkedHashSet<>();
 
-        Deque<String> queue = new ArrayDeque<>();
-        queue.add(root);
+        Set<String> currentLevel = new LinkedHashSet<>();
+        currentLevel.add(root);
         nodeDegrees.put(root, 0);
         allVisited.add(root);
 
-        while (!queue.isEmpty()) {
-            String current = queue.poll();
-            int currentDegree = nodeDegrees.get(current);
-            if (currentDegree >= maxDegree) {
-                continue;
-            }
+        for (int degree = 0; degree < maxDegree && !currentLevel.isEmpty(); degree++) {
+            Map<String, List<String>> neighbors = fetchNeighbors(currentLevel, allowedTypes, includeJointHolders);
+            Set<String> nextLevel = new LinkedHashSet<>();
 
-            List<String> neighbors = graph.getNeighbors(current);
-            if (neighbors == null) {
-                continue;
-            }
-
-            for (String neighbor : neighbors) {
-                if (allVisited.add(neighbor)) {
-                    int newDegree = currentDegree + 1;
-                    nodeDegrees.put(neighbor, newDegree);
-                    parentOf.put(neighbor, current);
-                    childrenOf.computeIfAbsent(current, k -> new ArrayList<>()).add(neighbor);
-                    queue.add(neighbor);
+            for (String node : currentLevel) {
+                List<String> nodeNeighbors = neighbors.getOrDefault(node, Collections.emptyList());
+                for (String neighbor : nodeNeighbors) {
+                    if (allVisited.add(neighbor)) {
+                        nextLevel.add(neighbor);
+                        nodeDegrees.put(neighbor, degree + 1);
+                        parentOf.put(neighbor, node);
+                        childrenOf.computeIfAbsent(node, k -> new ArrayList<>()).add(neighbor);
+                    }
                 }
             }
+
+            currentLevel = nextLevel;
         }
 
         long elapsed = System.currentTimeMillis() - start;
-        log.debug("BFS complete: {} nodes discovered in {}ms", allVisited.size(), elapsed);
+        log.debug("DB-backed BFS complete: {} nodes discovered in {}ms", allVisited.size(), elapsed);
 
         return BfsResult.builder()
                 .nodeDegrees(nodeDegrees)
@@ -158,19 +96,67 @@ public class BfsService {
                 .build();
     }
 
-    private static class AdjacencyGraph {
-        private final Map<String, List<String>> adjacency;
+    private Map<String, List<String>> fetchNeighbors(Set<String> nodeIds, Set<CounterPartyType> allowedTypes, boolean includeJointHolders) {
+        Map<String, List<String>> adjacency = new HashMap<>();
+        List<String> idList = new ArrayList<>(nodeIds);
 
-        AdjacencyGraph(Map<String, List<String>> adjacency) {
-            this.adjacency = adjacency;
+        for (int i = 0; i < idList.size(); i += ORACLE_IN_LIMIT) {
+            List<String> batch = idList.subList(i, Math.min(i + ORACLE_IN_LIMIT, idList.size()));
+            fetchDirectRelationships(batch, allowedTypes, adjacency);
         }
 
-        List<String> getNeighbors(String nodeId) {
-            return adjacency.get(nodeId);
+        if (includeJointHolders) {
+            fetchJointHolders(idList, adjacency);
         }
 
-        int size() {
-            return adjacency.size();
+        return adjacency;
+    }
+
+    private void fetchDirectRelationships(List<String> batch, Set<CounterPartyType> allowedTypes,
+                                           Map<String, List<String>> adjacency) {
+        MapSqlParameterSource params = new MapSqlParameterSource("ids", batch);
+        String typeFilter = "";
+        if (allowedTypes != null && !allowedTypes.isEmpty()) {
+            params.addValue("types", allowedTypes.stream().map(Enum::name).collect(Collectors.toList()));
+            typeFilter = " AND RELATED_PARTY_TYPE IN (:types)";
+        }
+
+        // Forward: customerNumber → relatedPartyNumber
+        String forwardSql = "SELECT CUSTOMER_NUMBER, RELATED_PARTY_NUMBER FROM " + schemaPrefix
+                + "MB_RELATED_PARTIES WHERE STATUS = 'ACTIVE' AND CUSTOMER_NUMBER IN (:ids)" + typeFilter;
+        log.debug("Forward SQL for batch {}: {}", batch, forwardSql);
+        namedTemplate.query(forwardSql, params, rs -> {
+            adjacency.computeIfAbsent(rs.getString(1), k -> new ArrayList<>()).add(rs.getString(2));
+        });
+
+        // Reverse: relatedPartyNumber → customerNumber
+        String reverseSql = "SELECT RELATED_PARTY_NUMBER, CUSTOMER_NUMBER FROM " + schemaPrefix
+                + "MB_RELATED_PARTIES WHERE STATUS = 'ACTIVE' AND RELATED_PARTY_NUMBER IN (:ids)" + typeFilter;
+        log.debug("Reverse SQL for batch {}: {}", batch, reverseSql);
+        namedTemplate.query(reverseSql, params, rs -> {
+            adjacency.computeIfAbsent(rs.getString(1), k -> new ArrayList<>()).add(rs.getString(2));
+        });
+
+        log.debug("Adjacency after direct queries for {}: {} entries", batch, adjacency.size());
+    }
+
+    private void fetchJointHolders(List<String> idList, Map<String, List<String>> adjacency) {
+        for (int i = 0; i < idList.size(); i += ORACLE_IN_LIMIT) {
+            List<String> batch = idList.subList(i, Math.min(i + ORACLE_IN_LIMIT, idList.size()));
+            MapSqlParameterSource params = new MapSqlParameterSource("ids", batch);
+
+            String sql = "SELECT car1.CUSTOMER_NUMBER, car2.CUSTOMER_NUMBER FROM "
+                    + schemaPrefix + "MB_CUSTOMER_ACCOUNT_RELATIONSHIP car1 JOIN "
+                    + schemaPrefix + "MB_CUSTOMER_ACCOUNT_RELATIONSHIP car2"
+                    + " ON car1.ACCOUNT_NUMBER = car2.ACCOUNT_NUMBER"
+                    + " WHERE car1.CUSTOMER_NUMBER IN (:ids)"
+                    + " AND car1.JOIN_HOLDER_TYPE IS NOT NULL AND car1.STATUS = 'ACTIVE'"
+                    + " AND car2.JOIN_HOLDER_TYPE IS NOT NULL AND car2.STATUS = 'ACTIVE'"
+                    + " AND car2.CUSTOMER_NUMBER <> car1.CUSTOMER_NUMBER";
+
+            namedTemplate.query(sql, params, rs -> {
+                adjacency.computeIfAbsent(rs.getString(1), k -> new ArrayList<>()).add(rs.getString(2));
+            });
         }
     }
 }

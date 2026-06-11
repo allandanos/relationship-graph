@@ -48,8 +48,10 @@ export default function RelationshipGraph({
   const [viewMode, setViewMode] = useState<ViewMode>("2d");
   const [maxDegree, setMaxDegree] = useState(2);
   const [showLabels, setShowLabels] = useState(false);
-  // null = not yet initialized (auto-select all on first load); explicit Set = user choice
-  const [activeTypes, setActiveTypes] = useState<Set<string> | null>(null);
+  // Default to CPT_PERSREL only — most common type, works for all root customers
+  const [activeTypes, setActiveTypes] = useState<Set<string> | null>(
+    () => new Set(["CPT_PERSREL"])
+  );
   const [expandedNodeIds, setExpandedNodeIds] = useState<Set<string>>(
     () => new Set()
   );
@@ -76,17 +78,17 @@ export default function RelationshipGraph({
   }, [activeTypes, allTypes]);
 
   const apiParams = useMemo(
-    () => ({ rootCustomer, maxDegree }),
-    [rootCustomer, maxDegree]
+    () => ({ rootCustomer, maxDegree, linkTypes: initialized }),
+    [rootCustomer, maxDegree, initialized]
   );
 
   const { payload, graph, graphEpoch, degrees, getNodeDegree, loading, streaming, streamStats, error } =
     useGraphData(apiParams);
 
-  // Reset expand state when root or degree changes
+  // Reset expand state when root, degree, or filter changes
   useEffect(() => {
     setExpandedNodeIds(new Set());
-  }, [rootCustomer, maxDegree]);
+  }, [rootCustomer, maxDegree, initialized]);
 
   // BFS tree from root — used for expand/collapse
   // graphEpoch forces recomputation when graph is mutated in-place during streaming

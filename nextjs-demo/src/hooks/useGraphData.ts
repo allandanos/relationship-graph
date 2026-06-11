@@ -17,6 +17,7 @@ const DEFAULT_ROOT = "cust_001";
 export interface GraphPageParams {
   rootCustomer: string;
   maxDegree: number;
+  linkTypes?: Set<string>;
 }
 
 export interface StreamStats {
@@ -29,7 +30,9 @@ export interface StreamStats {
 }
 
 export function useGraphData(params: GraphPageParams) {
-  const { rootCustomer = DEFAULT_ROOT, maxDegree = 5 } = params;
+  const { rootCustomer = DEFAULT_ROOT, maxDegree = 5, linkTypes } = params;
+
+  const linkTypesKey = linkTypes ? Array.from(linkTypes).sort().join(",") : "";
 
   const [payload, setPayload] = useState<GraphPayload | null>(null);
   const [graph, setGraph] = useState<Graph | null>(null);
@@ -98,6 +101,9 @@ export function useGraphData(params: GraphPageParams) {
     const sp = new URLSearchParams();
     sp.set("rootCustomer", rootCustomer);
     sp.set("maxDegree", String(maxDegree));
+    if (linkTypes && linkTypes.size > 0) {
+      sp.set("linkTypes", Array.from(linkTypes).join(","));
+    }
     const url = `${API_URL}/graph/stream?${sp.toString()}`;
 
     const es = new EventSource(url);
@@ -221,7 +227,7 @@ export function useGraphData(params: GraphPageParams) {
     return () => {
       es.close();
     };
-  }, [rootCustomer, maxDegree]);
+  }, [rootCustomer, maxDegree, linkTypesKey]);
 
   const getNodeDegree = useCallback(
     (nodeId: string): number => {

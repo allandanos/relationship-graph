@@ -13,9 +13,6 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
-import org.springframework.cache.CacheManager;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -42,34 +39,33 @@ public class GraphService {
 
     @CacheEvict(value = "graph", allEntries = true)
     public void evictGraphCache() {
-        bfsService.refresh();
-        log.info("Graph cache evicted (Spring + BFS adjacency)");
+        bfsService.clearCache();
+        log.info("Graph cache evicted (Spring + BFS)");
     }
 
     // ── Eager-load graph building ──
 
-    @Cacheable(value = "graph", key = "#request.rootCustomer + '|' + #request.maxDegree")
+    @Cacheable(value = "graph", key = "#request.rootCustomer + '|' + #request.maxDegree + '|' + (#request.linkTypes != null ? T(java.util.Collections).singleton(#request.linkTypes).hashCode() : 'ALL')")
     @Transactional(readOnly = true)
     public GraphResponse buildGraph(GraphPageRequest request) {
         String rootCustomer = request.getRootCustomer();
         int maxDegree = request.getMaxDegree();
 
-        log.debug("Building graph: root={}, maxDegree={}", rootCustomer, maxDegree);
+        log.debug("Building graph: root={}, maxDegree={}, linkTypes={}", rootCustomer, maxDegree, request.getLinkTypes());
         long start = System.currentTimeMillis();
 
-        // Full BFS from root up to maxDegree
-        BfsResult bfs = bfsService.computeBfs(rootCustomer, maxDegree);
+        Set<CounterPartyType> allowedTypes = mapLinkTypesToCounterPartyTypes(request.getLinkTypes());
+        boolean includeJointHolders = shouldIncludeJointHolders(request.getLinkTypes());
+
+        BfsResult bfs = bfsService.computeBfs(rootCustomer, maxDegree, allowedTypes, includeJointHolders);
         Map<String, Integer> degrees = bfs.getNodeDegrees();
         Set<String> visibleNodeIds = bfs.getAllVisited();
 
-        // Resolve node data with degree-from-root
         List<String> visibleList = new ArrayList<>(visibleNodeIds);
         List<NodeDTO> nodes = buildNodesWithDegree(visibleList, degrees);
 
-        // Build all links between visible nodes
-        List<LinkDTO> links = buildLinksForVisibleNodes(visibleNodeIds, null);
+        List<LinkDTO> links = buildLinksForVisibleNodes(visibleNodeIds, request.getLinkTypes());
 
-        // Degree distribution
         Map<String, Integer> degreeDistribution = new LinkedHashMap<>();
         for (int d = 1; d <= maxDegree; d++) {
             int count = 0;
@@ -103,10 +99,10 @@ public class GraphService {
     // ── SSE streaming ──
 
     @Transactional(readOnly = true)
-    public void streamGraph(SseEmitter emitter, String rootCustomer, int maxDegree) {
+    public void streamGraph(SseEmitter emitter, String rootCustomer, int maxDegree, Set<String> linkTypes) {
         CompletableFuture.runAsync(() -> {
             try {
-                doStreamGraph(emitter, rootCustomer, maxDegree);
+                doStreamGraph(emitter, rootCustomer, maxDegree, linkTypes);
             } catch (Exception e) {
                 log.error("SSE stream failed", e);
                 emitter.completeWithError(e);
@@ -118,32 +114,31 @@ public class GraphService {
         emitter.onError(e -> log.error("SSE stream error: root={}", rootCustomer, e));
     }
 
-    private void doStreamGraph(SseEmitter emitter, String rootCustomer, int maxDegree) throws Exception {
-        log.debug("Streaming graph: root={}, maxDegree={}", rootCustomer, maxDegree);
+    private void doStreamGraph(SseEmitter emitter, String rootCustomer, int maxDegree, Set<String> linkTypes) throws Exception {
+        log.debug("Streaming graph: root={}, maxDegree={}, linkTypes={}", rootCustomer, maxDegree, linkTypes);
         long start = System.currentTimeMillis();
 
-        // 1. BFS (fast — uses cached adjacency list)
-        BfsResult bfs = bfsService.computeBfs(rootCustomer, maxDegree);
+        Set<CounterPartyType> allowedTypes = mapLinkTypesToCounterPartyTypes(linkTypes);
+        boolean includeJointHolders = shouldIncludeJointHolders(linkTypes);
+
+        BfsResult bfs = bfsService.computeBfs(rootCustomer, maxDegree, allowedTypes, includeJointHolders);
         Map<String, Integer> degrees = bfs.getNodeDegrees();
         Set<String> allVisited = bfs.getAllVisited();
 
-        // 2. Group node IDs by degree
         Map<Integer, List<String>> byDegree = new LinkedHashMap<>();
         for (Map.Entry<String, Integer> entry : degrees.entrySet()) {
             byDegree.computeIfAbsent(entry.getValue(), k -> new ArrayList<>()).add(entry.getKey());
         }
 
-        // 3. Compute degree distribution
         Map<String, Integer> degreeDistribution = new LinkedHashMap<>();
         for (int d = 1; d <= maxDegree; d++) {
             List<String> atDegree = byDegree.getOrDefault(d, Collections.emptyList());
             if (!atDegree.isEmpty()) degreeDistribution.put(String.valueOf(d), atDegree.size());
         }
 
-        // 4. Send meta event IMMEDIATELY after BFS — frontend shows streaming indicator
         Map<String, Object> meta = new LinkedHashMap<>();
         meta.put("totalNodes", allVisited.size());
-        meta.put("totalLinks", 0); // updated in complete event
+        meta.put("totalLinks", 0);
         meta.put("maxDepth", maxDegree);
         meta.put("degreeDistribution", degreeDistribution);
         meta.put("totalReachable", allVisited.size());
@@ -153,18 +148,14 @@ public class GraphService {
                 .name("meta")
                 .data(meta, MediaType.APPLICATION_JSON));
 
-        // 5. Build all links (single DB query pass for all visible nodes)
-        List<LinkDTO> allLinks = buildLinksForVisibleNodes(allVisited, null);
+        List<LinkDTO> allLinks = buildLinksForVisibleNodes(allVisited, linkTypes);
 
-        // 6. Stream nodes and links degree-by-degree
         for (int d = 0; d <= maxDegree; d++) {
             List<String> idsAtDegree = byDegree.getOrDefault(d, Collections.emptyList());
             if (idsAtDegree.isEmpty()) continue;
 
-            // Resolve node data for this degree (slow DB queries)
             List<NodeDTO> nodes = buildNodesWithDegree(idsAtDegree, degrees);
 
-            // Send nodes event
             Map<String, Object> nodesPayload = new LinkedHashMap<>();
             nodesPayload.put("degree", d);
             nodesPayload.put("nodes", nodes);
@@ -173,8 +164,6 @@ public class GraphService {
                     .name("nodes")
                     .data(nodesPayload, MediaType.APPLICATION_JSON));
 
-            // Send links where at least one endpoint is at this degree
-            // and the other endpoint is at <= this degree (avoid duplicates)
             Set<String> upToThisDegree = new HashSet<>();
             for (int pd = 0; pd <= d; pd++) {
                 upToThisDegree.addAll(byDegree.getOrDefault(pd, Collections.emptyList()));
@@ -207,7 +196,6 @@ public class GraphService {
             }
         }
 
-        // 7. Send complete with final link count
         Map<String, Object> completePayload = new LinkedHashMap<>();
         completePayload.put("totalNodes", allVisited.size());
         completePayload.put("totalLinks", allLinks.size());
@@ -220,6 +208,14 @@ public class GraphService {
         log.debug("SSE stream complete: {} nodes, {} links in {}ms", allVisited.size(), allLinks.size(), totalTime);
 
         emitter.complete();
+    }
+
+    // ── Type filter helpers ──
+
+    private boolean shouldIncludeJointHolders(Set<String> linkTypes) {
+        if (linkTypes == null || linkTypes.isEmpty()) return true;
+        return linkTypes.contains("JOINT_HOLDER_OR") || linkTypes.contains("JOINT_HOLDER_AND")
+                || linkTypes.contains("JOINT_HOLDER");
     }
 
     // ── Build nodes with degree-from-focal ──
@@ -241,7 +237,6 @@ public class GraphService {
                 nonDepositorCorporateRepository::findByCustomerNumberIn)
                 .stream().collect(Collectors.toMap(NonDepositorCorporateCustomer::getCustomerNumber, c -> c));
 
-        // Collect IDs unresolved by the 4 customer tables
         Set<String> resolvedIds = new HashSet<>();
         resolvedIds.addAll(retailMap.keySet());
         resolvedIds.addAll(corporateMap.keySet());
@@ -274,14 +269,12 @@ public class GraphService {
     private List<LinkDTO> buildLinksForVisibleNodes(Set<String> visibleNodeIds, Set<String> allowedLinkTypes) {
         List<String> visibleList = new ArrayList<>(visibleNodeIds);
 
-        // Fetch relationships between visible nodes
         List<RelatedParty> allRelationships = findInChunks(visibleList,
                 relatedPartyRepository::findByCustomerNumberIn)
                 .stream()
                 .filter(rp -> visibleNodeIds.contains(rp.getRelatedPartyNumber()))
                 .collect(Collectors.toList());
 
-        // Joint holders
         List<CustomerAccountRelationship> allCarRels = findInChunks(visibleList,
                 customerAccountRelationshipRepository::findByCustomerNumberIn);
 
@@ -295,7 +288,6 @@ public class GraphService {
                 : findInChunks(new ArrayList<>(jointAccountNumbers),
                         customerAccountRelationshipRepository::findByAccountNumberIn);
 
-        // Build links with type filtering
         return buildLinks(allRelationships, jointHolderRels, visibleNodeIds, allowedLinkTypes);
     }
 
@@ -312,7 +304,6 @@ public class GraphService {
             result.add(CounterPartyType.CPT_OFFICER);
         }
         if (linkTypes.contains("CPT_BENOWNER")) result.add(CounterPartyType.CPT_BENOWNER);
-        // Any PERSREL subtype maps back to CPT_PERSREL
         Set<String> persrelSubtypes = new HashSet<>(Arrays.asList(
                 "RT-PER", "RT-BUSASSOC", "RT-ATTORNEY", "RT-CHILD",
                 "RT-GUARDIAN", "RT-PARENT", "RT-PARTNER", "RT-RELATIVE",
@@ -320,16 +311,10 @@ public class GraphService {
         for (String subtype : persrelSubtypes) {
             if (linkTypes.contains(subtype)) result.add(CounterPartyType.CPT_PERSREL);
         }
-        // BIZREL and its subtypes map back to CPT_BIZREL
         if (linkTypes.contains("CPT_BIZREL")
                 || linkTypes.contains("BRT_C") || linkTypes.contains("BRT_S")
-                || linkTypes.contains("BRT_JV") || linkTypes.contains("CPT_BIZREL")
-                || linkTypes.contains("CPT_BIZREL")) {
+                || linkTypes.contains("BRT_JV")) {
             result.add(CounterPartyType.CPT_BIZREL);
-        }
-        Set<String> bizrelSubtypes = new HashSet<>(Arrays.asList("BRT_JV", "BRT_S", "BRT_C"));
-        for (String subtype : bizrelSubtypes) {
-            if (linkTypes.contains(subtype)) result.add(CounterPartyType.CPT_BIZREL);
         }
         return result;
     }
@@ -348,48 +333,6 @@ public class GraphService {
     }
 
     // ── Node resolution ──
-
-    private List<NodeDTO> buildNodes(List<String> idList) {
-        Map<String, RetailCustomer> retailMap = findInChunks(idList,
-                retailCustomerRepository::findByCustomerNumberIn)
-                .stream().collect(Collectors.toMap(RetailCustomer::getCustomerNumber, r -> r));
-
-        Map<String, CorporateCustomer> corporateMap = findInChunks(idList,
-                corporateCustomerRepository::findByCustomerNumberIn)
-                .stream().collect(Collectors.toMap(CorporateCustomer::getCustomerNumber, c -> c));
-
-        Map<String, NonDepositorRetailCustomer> nonDepRetailMap = findInChunks(idList,
-                nonDepositorRetailRepository::findByCustomerNumberIn)
-                .stream().collect(Collectors.toMap(NonDepositorRetailCustomer::getCustomerNumber, r -> r));
-
-        Map<String, NonDepositorCorporateCustomer> nonDepCorpMap = findInChunks(idList,
-                nonDepositorCorporateRepository::findByCustomerNumberIn)
-                .stream().collect(Collectors.toMap(NonDepositorCorporateCustomer::getCustomerNumber, c -> c));
-
-        Set<String> resolvedIds = new HashSet<>();
-        resolvedIds.addAll(retailMap.keySet());
-        resolvedIds.addAll(corporateMap.keySet());
-        resolvedIds.addAll(nonDepRetailMap.keySet());
-        resolvedIds.addAll(nonDepCorpMap.keySet());
-
-        Map<String, RelatedParty> unstructuredMap = Collections.emptyMap();
-        List<String> unresolvedIds = idList.stream()
-                .filter(id -> !resolvedIds.contains(id))
-                .collect(Collectors.toList());
-        if (!unresolvedIds.isEmpty()) {
-            unstructuredMap = findInChunks(unresolvedIds,
-                    relatedPartyRepository::findByRelatedPartyNumberIn)
-                    .stream()
-                    .filter(rp -> rp.getFirstName() != null || rp.getCommercialName() != null)
-                    .collect(Collectors.toMap(RelatedParty::getRelatedPartyNumber, rp -> rp, (a, b) -> a));
-        }
-
-        List<NodeDTO> nodes = new ArrayList<>(idList.size());
-        for (String id : idList) {
-            nodes.add(resolveNode(id, retailMap, corporateMap, nonDepRetailMap, nonDepCorpMap, unstructuredMap));
-        }
-        return nodes;
-    }
 
     private NodeDTO resolveNode(String id,
                                 Map<String, RetailCustomer> retailMap,
@@ -473,7 +416,6 @@ public class GraphService {
                     .build();
         }
 
-        // Fallback: unstructured party data stored in MB_RELATED_PARTIES
         RelatedParty unstructured = unstructuredMap.get(id);
         if (unstructured != null) {
             if (unstructured.getCommercialName() != null && !unstructured.getCommercialName().isEmpty()) {
@@ -613,12 +555,6 @@ public class GraphService {
 
     private List<LinkDTO> buildLinks(List<RelatedParty> relationships,
                                      List<CustomerAccountRelationship> jointRels,
-                                     Set<String> visitedNodes) {
-        return buildLinks(relationships, jointRels, visitedNodes, null);
-    }
-
-    private List<LinkDTO> buildLinks(List<RelatedParty> relationships,
-                                     List<CustomerAccountRelationship> jointRels,
                                      Set<String> visitedNodes,
                                      Set<String> allowedLinkTypes) {
         List<LinkDTO> links = new ArrayList<>();
@@ -631,7 +567,6 @@ public class GraphService {
 
             String linkType = mapCounterPartyTypeToLinkType(rp.getRelatedPartyType(), rp.getRelationshipType());
 
-            // Filter by allowed types if specified (map link type to high-level filter type)
             if (allowedLinkTypes != null && !allowedLinkTypes.isEmpty()
                     && !allowedLinkTypes.contains(mapToFilterType(linkType))) {
                 continue;
@@ -654,7 +589,6 @@ public class GraphService {
                     .build());
         }
 
-        // Joint holder links
         boolean includeJointOr = allowedLinkTypes == null || allowedLinkTypes.isEmpty()
                 || allowedLinkTypes.contains("JOINT_HOLDER_OR");
         boolean includeJointAnd = allowedLinkTypes == null || allowedLinkTypes.isEmpty()
@@ -707,7 +641,6 @@ public class GraphService {
     }
 
     private String mapCounterPartyTypeToLinkType(CounterPartyType type, String relationshipType) {
-        // Prefer the specific subtype when available
         if (relationshipType != null && !relationshipType.isEmpty()) {
             return relationshipType;
         }
