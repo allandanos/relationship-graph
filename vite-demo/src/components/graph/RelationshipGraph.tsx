@@ -198,7 +198,9 @@ export default function RelationshipGraph({
   const handleBadgeClick = useCallback(
     (node: CustomerNode) => {
       if (node.id === rootCustomer) return;
-      // Toggle expand/collapse
+      const isExpanding = !expandedNodeIds.has(node.id);
+
+      // Pure state update — no side effects inside updater
       setExpandedNodeIds((prev) => {
         const next = new Set(prev);
         if (next.has(node.id)) {
@@ -211,10 +213,18 @@ export default function RelationshipGraph({
           }
         } else {
           next.add(node.id);
-          expandNode(node.id, initialized);
         }
         return next;
       });
+
+      // Fetch only when expanding AND children not already in graph
+      if (isExpanding) {
+        const existingChildren = childrenOf.get(node.id) ?? [];
+        if (existingChildren.length === 0) {
+          expandNode(node.id, initialized);
+        }
+      }
+
       // Select node (show details panel)
       selectNode(node);
       if (graph) {
@@ -225,7 +235,7 @@ export default function RelationshipGraph({
         setEdges(pathKeys, neighborKeys);
       }
     },
-    [rootCustomer, childrenOf, graph, selectNode, setNeighbors, setEdges, expandNode, initialized]
+    [rootCustomer, expandedNodeIds, childrenOf, graph, selectNode, setNeighbors, setEdges, expandNode, initialized]
   );
 
   const handleBackgroundClick = useCallback(() => {
