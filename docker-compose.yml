@@ -1,0 +1,87 @@
+# Full-stack Docker Compose
+#
+# Architecture:
+#   Browser → vite-demo (nginx, :3000)  ──→ WAS (:9080) ──→ Oracle (:1521)
+#           → nextjs-demo (node, :3001) ─┘
+#           → ACE (:7800) ──→ WAS (:9080)  (middleware demo, returns text/xml)
+#
+# Usage:
+#   docker compose up --build                   # start all services
+#   docker compose up --build vite-demo was     # Vite frontend + backend
+#   docker compose up --build nextjs-demo was   # Next.js frontend + backend
+
+services:
+  oracle:
+    image: 98labs/oracledb-ee:19.3.0
+    container_name: relationship-graph-oracle
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_SID: ORCLCDB
+      ORACLE_PDB: ORCLPDB1
+      ORACLE_PWD: oracle123
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD-SHELL", "echo 'SELECT 1 FROM DUAL;' | /opt/oracle/product/19c/dbhome_1/bin/sqlplus -S system/oracle123@ORCLPDB1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 30
+      start_period: 180s
+
+  was:
+    build:
+      context: ./springboot-demo
+      dockerfile: Dockerfile.was
+    container_name: relationship-graph-was
+    ports:
+      - "9043:9043"
+      - "9080:9080"
+      - "9443:9443"
+    depends_on:
+      oracle:
+        condition: service_healthy
+    environment:
+      LICENSE: accept
+      ENABLE_BASIC_LOGGING: "true"
+      WAS_DB_URL: jdbc:oracle:thin:@oracle:1521/ORCLPDB1
+      WAS_DB_USER: system
+      WAS_DB_PASSWORD: oracle123
+
+  # ── IBM ACE middleware (HTTP passthrough via message flow) ──────────
+  ace:
+    build:
+      context: ./ibmace-demo
+    container_name: relationship-graph-ace
+    ports:
+      - "7800:7800"
+    depends_on:
+      - was
+    environment:
+      LICENSE: accept
+      ACE_SERVER_NAME: ACESERVER
+
+  # ── Frontend: Vite (nginx) ──────────────────────────────────────────
+  vite-demo:
+    build:
+      context: ./vite-demo
+    container_name: relationship-graph-vite
+    ports:
+      - "3000:80"
+    depends_on:
+      - was
+
+  # ── Frontend: Next.js (node) ────────────────────────────────────────
+  nextjs-demo:
+    build:
+      context: ./nextjs-demo
+      args:
+        BACKEND_URL: http://was:9080
+    container_name: relationship-graph-nextjs
+    ports:
+      - "3001:3000"
+    depends_on:
+      - was
+
+volumes:
+  oracle-data:

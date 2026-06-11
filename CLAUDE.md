@@ -4,11 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Two standalone frontend demos of the same relationship graph widget, plus a Spring Boot backend serving graph data from Oracle.
+Two standalone frontend demos of the same relationship graph widget, an IBM ACE middleware layer, and a Spring Boot backend serving graph data from Oracle.
 
 ```
 nextjs-demo/       # Next.js 16 + React 19 + Tailwind 4
 vite-demo/         # Vite + React 19 + plain CSS
+ibmace-demo/       # IBM ACE 11.0.0.12 — JavaCompute HTTP proxy (BAR: /api/* → WAS:9080)
 springboot-demo/   # Spring Boot 2.7.18 → WAR on IBM WAS 9.0.5 + Oracle 19c
 ```
 
@@ -40,6 +41,16 @@ cd springboot-demo && ./gradlew bootRun -Dspring.profiles.active=local   # local
 cd springboot-demo && ./gradlew bootWar -x test                           # build WAR
 cd springboot-demo && docker compose up                                    # WAS 9.0.5 + Oracle (JNDI)
 ```
+
+**Full-stack Docker Compose (root):**
+```bash
+docker compose up --build                   # all services: Oracle + WAS + ACE + frontends
+docker compose up --build oracle was ace    # backend + middleware only
+docker compose up --build vite-demo ace     # Vite frontend through ACE
+docker compose up --build nextjs-demo ace   # Next.js frontend through ACE
+```
+
+Frontend services are commented out in `docker-compose.yml` by default — uncomment to enable.
 
 ## Architecture
 
@@ -96,6 +107,41 @@ Oracle 19c (Docker)
           /api/graph/stream?rootCustomer=cust_001&maxDegree=1
 ```
 
+### ibmace-demo Architecture
+
+IBM ACE (App Connect Enterprise) 11.0.0.12 acts as an HTTP proxy between frontends and WAS. A JavaCompute node in the message flow forwards `/api/*` requests to `http://was:9080` using Java's `HttpURLConnection`. The ACE 11 dev image only provides WSInput/WSReply (SOAP) nodes and JavaCompute — HTTPInput/HTTPReply/HTTPRequest nodes are not available.
+
+```
+Browser → nginx (vite-demo :3000)  ──→ ACE (:7800) ──→ WAS (:9080) ──→ Oracle (:1521)
+         node (nextjs-demo :3001) ─┘   WSInput → JavaCompute → WSReply
+```
+
+**Message flow:** `WSInput` (listens on `/api/*`) → `JavaCompute` (reads `X-Original-HTTP-Command` and `X-Query-String` from `HTTPInputHeader`, makes outbound HTTP to `was:9080`) → `WSReply` (sends response body as BLOB).
+
+**Known limitation:** WSReply returns `Content-Type: text/xml` instead of `text/event-stream`. The nginx proxy overrides this to `text/event-stream` for EventSource compatibility. The full SSE stream is buffered before responding (not true streaming), but data arrives in ~100ms for typical queries.
+
+BAR file is built at Docker build time using ACE 11's embedded JDK (`/opt/ibm/ace-11/common/jdk/bin/javac`) for compilation. The compiled class is packaged both in the project structure (`GraphProxy_JavaCompute/classes/`) and as a JAR at the application root for classloader visibility. ACE image requires `--platform=linux/amd64` on ARM Macs.
+
+```
+ibmace-demo/
+  Dockerfile              # Multi-stage: compile Java + package BAR → ACE server
+  server.conf.yaml        # Port 7800
+  workspace/GraphProxy/
+    .project              # Eclipse natures: applicationNature, messageBrokerProjectNature
+    application.descriptor
+    GraphProxy.msgflow    # WSInput → JavaCompute → WSReply
+    GraphProxy_JavaCompute.java  # Java HttpURLConnection proxy to was:9080
+```
+
+#### Frontend Docker builds
+
+| Frontend | Builder | Runtime | API proxy target |
+|----------|---------|---------|-----------------|
+| vite-demo | `node:22-alpine` | `nginx:alpine` | nginx `proxy_pass` → `ace:7800` |
+| nextjs-demo | `node:22-alpine` | `node:22-alpine` (standalone) | `next.config.ts` rewrites → `BACKEND_URL` env var |
+
+Both require `--config.allow-build=esbuild` (vite-demo) or `--config.allow-build=esbuild,sharp` (nextjs-demo) for pnpm 11.
+
 #### DataSource profiles
 
 | Profile | Config | Pool |
@@ -118,6 +164,19 @@ Dockerfile.was (multi-stage)
 
 `configure_jndi.py` reads `WAS_DB_URL`, `WAS_DB_USER`, `WAS_DB_PASSWORD` from environment. Creates `J2EEResourcePropertySet` explicitly (required in offline wsadmin mode to avoid DataSourceBinder NPE).
 
+#### Admin Management
+
+**IBM WAS Admin Console:**
+- URL: `https://localhost:9043/ibm/console`
+- Username: `wsadmin` (image default)
+- Password: `W5admin!` (set in `Dockerfile.was` via `/tmp/PASSWORD`)
+- Used for: viewing DataSources, deployed applications, JVM logs, server status
+
+**IBM ACE:**
+- Runtime server only — admin web console and REST API (port 7600) are not exposed
+- Server name: `ACESERVER` (set via `ACE_SERVER_NAME` env var)
+- To enable admin, expose port 7600 and add `admin` configuration to `server.conf.yaml`
+
 #### Key files
 
 | File | Purpose |
@@ -129,7 +188,8 @@ Dockerfile.was (multi-stage)
 | `deploy_app.py` | wsadmin: install WAR |
 | `was-entrypoint.sh` | Runs JNDI config → deploy → start server |
 | `Dockerfile.was` | Multi-stage build (WAR + ojdbc8) |
-| `docker-compose.yml` | Oracle + WAS containers |
+| `springboot-demo/docker-compose.yml` | Backend only: Oracle + WAS |
+| `docker-compose.yml` (root) | Full stack: Oracle + WAS + ACE + frontends |
 
 ## Conventions
 

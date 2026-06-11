@@ -15,7 +15,7 @@
             <column name="RELATED_PARTY_NUMBER" value="UNSTR_R_001"/>
             <column name="RELATED_PARTY_TYPE" value="CPT_PERSREL"/>
             <column name="RELATIONSHIP_TYPE" value="RT-RELATIVE"/>
-            <column name="STATUS" value="A"/>
+            <column name="STATUS" value="ACTIVE"/>
             <column name="FIRST_NAME" value="Roberto"/>
             <column name="MIDDLE_NAME" value="M"/>
             <column name="LAST_NAME" value="Delgado"/>
@@ -39,7 +39,7 @@
             <column name="RELATED_PARTY_NUMBER" value="UNSTR_R_002"/>
             <column name="RELATED_PARTY_TYPE" value="CPT_PERSREL"/>
             <column name="RELATIONSHIP_TYPE" value="RT-SPOUSE"/>
-            <column name="STATUS" value="A"/>
+            <column name="STATUS" value="ACTIVE"/>
             <column name="FIRST_NAME" value="Lars"/>
             <column name="LAST_NAME" value="Eriksen"/>
             <column name="EMAIL" value="lars.eriksen@privat.dk"/>
@@ -60,7 +60,7 @@
             <column name="RELATED_PARTY_NUMBER" value="UNSTR_R_003"/>
             <column name="RELATED_PARTY_TYPE" value="CPT_PERSREL"/>
             <column name="RELATIONSHIP_TYPE" value="RT-PARENT"/>
-            <column name="STATUS" value="A"/>
+            <column name="STATUS" value="ACTIVE"/>
             <column name="FIRST_NAME" value="Fatima"/>
             <column name="MIDDLE_NAME" value="A"/>
             <column name="LAST_NAME" value="Al-Rashid"/>
@@ -81,7 +81,7 @@
             <column name="RELATED_PARTY_NUMBER" value="UNSTR_R_004"/>
             <column name="RELATED_PARTY_TYPE" value="CPT_PERSREL"/>
             <column name="RELATIONSHIP_TYPE" value="RT-CHILD"/>
-            <column name="STATUS" value="A"/>
+            <column name="STATUS" value="ACTIVE"/>
             <column name="FIRST_NAME" value="Yuki"/>
             <column name="LAST_NAME" value="Tanaka"/>
             <column name="EMAIL" value="yuki.tanaka@mail.jp"/>
@@ -102,7 +102,7 @@
             <column name="RELATED_PARTY_NUMBER" value="UNSTR_R_005"/>
             <column name="RELATED_PARTY_TYPE" value="CPT_PERSREL"/>
             <column name="RELATIONSHIP_TYPE" value="RT-PARTNER"/>
-            <column name="STATUS" value="A"/>
+            <column name="STATUS" value="ACTIVE"/>
             <column name="FIRST_NAME" value="Priya"/>
             <column name="MIDDLE_NAME" value="K"/>
             <column name="LAST_NAME" value="Menon"/>
@@ -128,7 +128,7 @@
             <column name="RELATED_PARTY_NUMBER" value="UNSTR_C_001"/>
             <column name="RELATED_PARTY_TYPE" value="CPT_BIZREL"/>
             <column name="RELATIONSHIP_TYPE" value="BRT_S"/>
-            <column name="STATUS" value="A"/>
+            <column name="STATUS" value="ACTIVE"/>
             <column name="COMMERCIAL_NAME" value="Oceanic Supply Co. Ltd."/>
             <column name="RP_TIN" value="TIN-880-112-233"/>
             <column name="REGISTERED_DATE" valueDate="2018-05-20"/>
@@ -146,7 +146,7 @@
             <column name="RELATED_PARTY_NUMBER" value="UNSTR_C_002"/>
             <column name="RELATED_PARTY_TYPE" value="CPT_BIZREL"/>
             <column name="RELATIONSHIP_TYPE" value="BRT_C"/>
-            <column name="STATUS" value="A"/>
+            <column name="STATUS" value="ACTIVE"/>
             <column name="COMMERCIAL_NAME" value="Greenfield Agritech GmbH"/>
             <column name="RP_TIN" value="DE-276-445-889"/>
             <column name="REGISTERED_DATE" valueDate="2015-09-01"/>
@@ -164,7 +164,7 @@
             <column name="RELATED_PARTY_NUMBER" value="UNSTR_C_003"/>
             <column name="RELATED_PARTY_TYPE" value="CPT_BIZREL"/>
             <column name="RELATIONSHIP_TYPE" value="BRT_JV"/>
-            <column name="STATUS" value="A"/>
+            <column name="STATUS" value="ACTIVE"/>
             <column name="COMMERCIAL_NAME" value="Atlas Mining Corp."/>
             <column name="RP_TIN" value="AU-531-009-227"/>
             <column name="REGISTERED_DATE" valueDate="2010-03-15"/>
@@ -190,7 +190,7 @@
             <column name="BENOWNER_VOTING_RIGHTS" value="DIRECT"/>
             <column name="BENOWNER_CATEGORY" value="INDIVIDUAL"/>
             <column name="BENOWNER_ASSOCIATION" value="Shareholder"/>
-            <column name="STATUS" value="A"/>
+            <column name="STATUS" value="ACTIVE"/>
             <column name="FIRST_NAME" value="Carlos"/>
             <column name="MIDDLE_NAME" value="E"/>
             <column name="LAST_NAME" value="Vasquez"/>
@@ -214,7 +214,7 @@
             <column name="BENOWNER_VOTING_RIGHTS" value="INDIRECT"/>
             <column name="BENOWNER_CATEGORY" value="INDIVIDUAL"/>
             <column name="BENOWNER_ASSOCIATION" value="Trust Beneficiary"/>
-            <column name="STATUS" value="A"/>
+            <column name="STATUS" value="ACTIVE"/>
             <column name="FIRST_NAME" value="Svetlana"/>
             <column name="LAST_NAME" value="Petrova"/>
             <column name="EMAIL" value="s.petrova@web.de"/>
@@ -239,7 +239,7 @@
             <column name="BENOWNER_VOTING_RIGHTS" value="DIRECT"/>
             <column name="BENOWNER_CATEGORY" value="CORPORATE"/>
             <column name="BENOWNER_ASSOCIATION" value="Parent Company"/>
-            <column name="STATUS" value="A"/>
+            <column name="STATUS" value="ACTIVE"/>
             <column name="COMMERCIAL_NAME" value="Nordic Holdings A/S"/>
             <column name="RP_TIN" value="DK-291-558-33"/>
             <column name="REGISTERED_DATE" valueDate="2005-01-10"/>
@@ -261,7 +261,7 @@
             <column name="RELATED_PARTY_NUMBER" value="UNSTR_AR_001"/>
             <column name="RELATED_PARTY_TYPE" value="CPT_AUTHREP"/>
             <column name="RELATIONSHIP_TYPE" value="CPT_AUTHREP"/>
-            <column name="STATUS" value="A"/>
+            <column name="STATUS" value="ACTIVE"/>
             <column name="FIRST_NAME" value="Kenji"/>
             <column name="LAST_NAME" value="Watanabe"/>
             <column name="EMAIL" value="k.watanabe@lawjp.co.jp"/>
@@ -283,7 +283,7 @@
             <column name="RELATED_PARTY_NUMBER" value="UNSTR_AS_001"/>
             <column name="RELATED_PARTY_TYPE" value="CPT_AUTHSIG"/>
             <column name="RELATIONSHIP_TYPE" value="CPT_AUTHSIG"/>
-            <column name="STATUS" value="A"/>
+            <column name="STATUS" value="ACTIVE"/>
             <column name="FIRST_NAME" value="Amara"/>
             <column name="MIDDLE_NAME" value="B"/>
             <column name="LAST_NAME" value="Okafor"/>
@@ -306,7 +306,7 @@
             <column name="RELATED_PARTY_NUMBER" value="UNSTR_AR_002"/>
             <column name="RELATED_PARTY_TYPE" value="CPT_AUTHREP"/>
             <column name="RELATIONSHIP_TYPE" value="CPT_AUTHREP"/>
-            <column name="STATUS" value="A"/>
+            <column name="STATUS" value="ACTIVE"/>
             <column name="COMMERCIAL_NAME" value="Clifford &amp; Associates LLP"/>
             <column name="RP_TIN" value="UK-TIN-881-223-445"/>
             <column name="REGISTERED_DATE" valueDate="2008-06-01"/>

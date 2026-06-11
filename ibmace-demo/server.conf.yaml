@@ -1,0 +1,3 @@
+ResourceManagers:
+  HTTPConnector:
+    Port: 7800

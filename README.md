@@ -8,9 +8,10 @@ A React widget that renders customer relationship graphs supporting tens to thou
 |-----------|-----------|-----|
 | [`nextjs-demo/`](./nextjs-demo/) | Next.js + TypeScript | `pnpm dev` |
 | [`vite-demo/`](./vite-demo/) | Vite + React + TypeScript | `pnpm dev` |
+| [`ibmace-demo/`](./ibmace-demo/) | IBM ACE 12.0 — HTTP passthrough | `docker compose up --build ace` |
 | [`springboot-demo/`](./springboot-demo/) | Spring Boot 2.7 + Oracle + WAS 9.0.5 | `docker compose up` |
 
-Frontend demos share the same core — graphology for graph algorithms, react-force-graph for rendering, and identical component logic. The Spring Boot backend serves graph data as SSE streams from Oracle, deployed to IBM WAS via JNDI DataSource.
+Frontend demos share the same core — graphology for graph algorithms, react-force-graph for rendering, and identical component logic. IBM ACE acts as an HTTP passthrough middleware between frontends and the Spring Boot backend. The backend serves graph data as SSE streams from Oracle, deployed to IBM WAS via JNDI DataSource.
 
 ## Features
 
@@ -113,6 +114,41 @@ cd springboot-demo
 # Docker (WAS + Oracle, JNDI)
 docker compose up
 ```
+
+### Middleware (`ibmace-demo/`)
+
+| Layer | Technology |
+|-------|-----------|
+| Runtime | IBM ACE 12.0 (App Connect Enterprise) |
+| Message flow | HTTP passthrough: `/api/*` → WAS `:9080` |
+| Packaging | BAR file built from `workspace/GraphProxy/` at Docker build time |
+
+```bash
+# Part of full-stack compose (root)
+docker compose up --build ace
+```
+
+## Admin Management
+
+### IBM WAS Admin Console
+
+| | |
+|---|---|
+| **URL** | `https://localhost:9043/ibm/console` |
+| **Username** | `wsadmin` |
+| **Password** | `W5admin!` |
+
+Use the admin console to view DataSources (`jdbc/CustomCore`), deployed applications, JVM logs, and server status.
+
+The WAS container is configured via wsadmin scripts in offline mode (`-conntype NONE`):
+- `configure_jndi.py` — creates JDBC Provider, JAAS auth alias, and DataSource
+- `deploy_app.py` — installs or updates the WAR application
+
+### IBM ACE
+
+The ACE container runs as a runtime server only — the admin web console and REST management API (port 7600) are not exposed by default. The server name is `ACESERVER`.
+
+To enable ACE admin access, expose port 7600 in `docker-compose.yml` and add `admin` configuration to `ibmace-demo/server.conf.yaml`.
 
 ## Visual Design
 
