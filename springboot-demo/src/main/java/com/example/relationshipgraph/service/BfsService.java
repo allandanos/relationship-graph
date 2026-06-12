@@ -114,6 +114,10 @@ public class BfsService {
 
     private void fetchDirectRelationships(List<String> batch, Set<CounterPartyType> allowedTypes,
                                            Map<String, List<String>> adjacency) {
+        if (allowedTypes != null && allowedTypes.isEmpty()) {
+            return;
+        }
+
         MapSqlParameterSource params = new MapSqlParameterSource("ids", batch);
         String typeFilter = "";
         if (allowedTypes != null && !allowedTypes.isEmpty()) {

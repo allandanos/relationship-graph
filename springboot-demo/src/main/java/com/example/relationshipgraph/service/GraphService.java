@@ -600,9 +600,11 @@ public class GraphService {
         }
 
         boolean includeJointOr = allowedLinkTypes == null || allowedLinkTypes.isEmpty()
-                || allowedLinkTypes.contains("JOINT_HOLDER_OR");
+                || allowedLinkTypes.contains("JOINT_HOLDER_OR")
+                || allowedLinkTypes.contains("JOINT_HOLDER");
         boolean includeJointAnd = allowedLinkTypes == null || allowedLinkTypes.isEmpty()
-                || allowedLinkTypes.contains("JOINT_HOLDER_AND");
+                || allowedLinkTypes.contains("JOINT_HOLDER_AND")
+                || allowedLinkTypes.contains("JOINT_HOLDER");
 
         if (includeJointOr || includeJointAnd) {
             Map<String, List<CustomerAccountRelationship>> byAccount = jointRels.stream()
