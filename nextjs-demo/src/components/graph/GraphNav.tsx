@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useTheme } from "@/hooks/useTheme";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 
@@ -11,8 +12,11 @@ interface GraphNavProps {
 export default function GraphNav({ active }: GraphNavProps) {
   const { theme } = useTheme();
   const { isMobile } = useBreakpoint();
+  const searchParams = useSearchParams();
+  const root = searchParams.get("root");
   const isDark = theme === "dark";
 
+  const qs = root ? `?root=${encodeURIComponent(root)}` : "";
   const padding = isMobile ? "10px 16px" : "6px 14px";
 
   return (
@@ -33,7 +37,7 @@ export default function GraphNav({ active }: GraphNavProps) {
       }}
     >
       <Link
-        href="/"
+        href={`/${qs}`}
         style={{
           padding,
           fontSize: 12,
@@ -52,7 +56,7 @@ export default function GraphNav({ active }: GraphNavProps) {
         Graph
       </Link>
       <Link
-        href="/table"
+        href={`/table${qs}`}
         style={{
           padding,
           fontSize: 12,
