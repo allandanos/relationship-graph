@@ -429,6 +429,9 @@ export function computeAllPaths(
   rootId: string,
   maxDepth: number = 5
 ): AllPathsResult {
+  const empty: AllPathsResult = { degrees: new Map(), parent: new Map(), parentEdgeType: new Map() };
+  if (!graph.hasNode(rootId)) return empty;
+
   const degrees = new Map<string, number>();
   const parent = new Map<string, string>();
   const parentEdgeType = new Map<string, string>();

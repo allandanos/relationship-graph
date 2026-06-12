@@ -8,7 +8,7 @@ import type {
   RelationshipType,
   ThemeMode,
 } from "@/types/graph";
-import { useGraphData } from "@/hooks/useGraphData";
+import { useGraphDataContext } from "@/context/GraphDataContext";
 import { useGraphSearch } from "@/hooks/useGraphSearch";
 import { useNodeSelection } from "@/hooks/useNodeSelection";
 import { useTheme } from "@/hooks/useTheme";
@@ -27,10 +27,6 @@ import GraphNav from "./GraphNav";
 const Graph2D = lazy(() => import("./Graph2D"));
 const Graph3D = lazy(() => import("./Graph3D"));
 
-interface RelationshipGraphProps {
-  rootCustomer?: string;
-}
-
 interface HoveredInfo {
   node: CustomerNode;
   relationships: Array<{
@@ -41,23 +37,29 @@ interface HoveredInfo {
   }>;
 }
 
-export default function RelationshipGraph({
-  rootCustomer = "cust_001",
-}: RelationshipGraphProps) {
+export default function RelationshipGraph() {
+  const {
+    rootCustomer,
+    payload,
+    graph,
+    graphEpoch,
+    degrees,
+    getNodeDegree,
+    expandNode,
+    loading,
+    streaming,
+    streamStats,
+    error,
+    expandedNodeIds,
+    setExpandedNodeIds,
+    activeTypes,
+    setActiveTypes,
+  } = useGraphDataContext();
+
   const { theme, toggleTheme } = useTheme();
   const [viewMode, setViewMode] = useState<ViewMode>("2d");
   const [showLabels, setShowLabels] = useState(false);
-  // Default to CPT_PERSREL only — most common type, works for all root customers
-  const [activeTypes, setActiveTypes] = useState<Set<string> | null>(
-    () => new Set(["CPT_PERSREL"])
-  );
-  const [expandedNodeIds, setExpandedNodeIds] = useState<Set<string>>(
-    () => new Set()
-  );
-  // Snapshot of types for initial SSE fetch — only updates on root change
-  const [loadTypes, setLoadTypes] = useState<Set<string>>(
-    () => new Set(["CPT_PERSREL"])
-  );
+
   const {
     selectedNode,
     highlightedNeighbors,
@@ -80,50 +82,8 @@ export default function RelationshipGraph({
     return new Set<string>();
   }, [activeTypes, allTypes]);
 
-  const apiParams = useMemo(
-    () => ({ rootCustomer, linkTypes: loadTypes }),
-    [rootCustomer, loadTypes]
-  );
-
-  const { payload, graph, graphEpoch, degrees, getNodeDegree, expandNode, loading, streaming, streamStats, error } =
-    useGraphData(apiParams);
-
-  // Track previous initialized to detect newly added types
-  const prevInitializedRef = useRef<Set<string>>(initialized);
-  // Read current expanded nodes without triggering effects
-  const expandedNodeIdsRef = useRef<Set<string>>(expandedNodeIds);
-  expandedNodeIdsRef.current = expandedNodeIds;
   // Track which nodes have been explicitly fetched via expand (not just discovered via BFS)
   const fetchedNodeIdsRef = useRef<Set<string>>(new Set());
-
-  // Reset expand state + snapshot types on root change only
-  useEffect(() => {
-    setExpandedNodeIds(new Set());
-    setLoadTypes(new Set(initialized));
-    prevInitializedRef.current = new Set(initialized);
-    fetchedNodeIdsRef.current = new Set();
-  }, [rootCustomer]);
-
-  // Incremental type merge: when a new type is checked, fetch only that type
-  // for root + all expanded nodes and merge into existing graph
-  useEffect(() => {
-    const prev = prevInitializedRef.current;
-
-    const addedTypes = new Set<string>();
-    for (const t of initialized) {
-      if (!prev.has(t)) addedTypes.add(t);
-    }
-
-    if (loading) return;
-    prevInitializedRef.current = new Set(initialized);
-
-    if (addedTypes.size === 0) return;
-
-    expandNode(rootCustomer, addedTypes);
-    for (const nodeId of expandedNodeIdsRef.current) {
-      expandNode(nodeId, addedTypes);
-    }
-  }, [initialized, rootCustomer, expandNode, loading]);
 
   // BFS tree from root — unlimited depth to discover all merged nodes
   // graphEpoch forces recomputation when graph is mutated in-place during streaming

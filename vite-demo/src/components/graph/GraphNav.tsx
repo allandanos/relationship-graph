@@ -16,10 +16,10 @@ export default function GraphNav({ active }: GraphNavProps) {
   return (
     <div
       style={{
-        position: "absolute",
+        position: "fixed",
         top: 16,
         right: 16,
-        zIndex: 20,
+        zIndex: 50,
         display: "flex",
         borderRadius: 8,
         overflow: "hidden",

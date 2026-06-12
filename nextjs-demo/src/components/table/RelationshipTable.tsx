@@ -7,7 +7,7 @@ import type {
   CustomerType,
   ThemeMode,
 } from "@/types/graph";
-import { useGraphData } from "@/hooks/useGraphData";
+import { useGraphDataContext } from "@/context/GraphDataContext";
 import { useTheme } from "@/hooks/useTheme";
 import { useRelationshipConfig } from "@/hooks/useRelationshipConfig";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
@@ -18,6 +18,7 @@ import {
   getNeighbors,
 } from "@/lib/degree-traversal";
 import CustomerCard from "./CustomerCard";
+import GraphNav from "../graph/GraphNav";
 
 const PAGE_SIZES = [25, 50, 100];
 
@@ -34,13 +35,9 @@ interface TableRow {
   node: CustomerNode;
 }
 
-export default function RelationshipTable({
-  rootCustomer = "cust_001",
-}: {
-  rootCustomer?: string;
-}) {
-  const { payload, graph, degrees, getNodeDegree, loading, error } =
-    useGraphData({ rootCustomer });
+export default function RelationshipTable() {
+  const { rootCustomer, payload, graph, degrees, getNodeDegree, loading, error } =
+    useGraphDataContext();
   const { theme, toggleTheme } = useTheme();
   const config = useRelationshipConfig();
   const { isMobile } = useBreakpoint();
@@ -48,7 +45,7 @@ export default function RelationshipTable({
 
   const { allTypes, getColor, getLabel, resolveFilterType } = config;
 
-  const [maxDegree, setMaxDegree] = useState(5);
+  const [viewDegree, setViewDegree] = useState(99);
   const [activeTypes, setActiveTypes] = useState<Set<string>>(() => new Set());
   const [searchQuery, setSearchQuery] = useState("");
   const [page, setPage] = useState(0);
@@ -56,6 +53,7 @@ export default function RelationshipTable({
   const [sortKey, setSortKey] = useState<SortKey>("degree");
   const [sortDir, setSortDir] = useState<SortDir>("asc");
   const [selectedNode, setSelectedNode] = useState<CustomerNode | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const initialized = useMemo(() => {
     if (allTypes.length > 0 && activeTypes.size === 0) {
@@ -67,9 +65,18 @@ export default function RelationshipTable({
   const isDark = theme === "dark";
 
   const allPaths = useMemo(() => {
-    if (!graph || !payload) return null;
-    return computeAllPaths(graph, payload.rootCustomer, 5);
+    if (!graph || !payload || !graph.hasNode(payload.rootCustomer)) return null;
+    return computeAllPaths(graph, payload.rootCustomer, 99);
   }, [graph, payload]);
+
+  const maxLoadedDegree = useMemo(() => {
+    if (!allPaths) return 1;
+    let max = 1;
+    for (const [, d] of allPaths.degrees) {
+      if (d > max) max = d;
+    }
+    return max;
+  }, [allPaths]);
 
   const rows: TableRow[] = useMemo(() => {
     if (!graph || !payload || !allPaths) return [];
@@ -79,7 +86,7 @@ export default function RelationshipTable({
 
     for (const [nodeId, degree] of allPaths.degrees) {
       if (degree === 0) continue;
-      if (degree > maxDegree) continue;
+      if (degree > viewDegree) continue;
 
       const path = reconstructPath(nodeId, allPaths, graph, rootId);
       const lastEdgeType = path.edgeTypes[path.edgeTypes.length - 1];
@@ -117,7 +124,7 @@ export default function RelationshipTable({
     }
 
     return result;
-  }, [graph, payload, allPaths, maxDegree, initialized, searchQuery]);
+  }, [graph, payload, allPaths, viewDegree, initialized, searchQuery]);
 
   const sortedRows = useMemo(() => {
     const sorted = [...rows];
@@ -152,7 +159,7 @@ export default function RelationshipTable({
   }, []);
 
   const rootName = useMemo(() => {
-    if (!graph || !payload) return "";
+    if (!graph || !payload || !graph.hasNode(payload.rootCustomer)) return "";
     const attrs = graph.getNodeAttributes(payload.rootCustomer);
     return attrs.name ?? payload.rootCustomer;
   }, [graph, payload]);
@@ -206,94 +213,397 @@ export default function RelationshipTable({
         flexDirection: "column",
       }}
     >
-      {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          flexDirection: isMobile ? "column" : "row",
-          alignItems: isMobile ? "stretch" : "center",
-          justifyContent: "space-between",
-          gap: isMobile ? 10 : 0,
-          padding: isMobile ? "12px 16px" : "12px 24px",
-          borderBottom: `1px solid ${isDark ? "rgba(148,163,184,0.15)" : "rgba(0,0,0,0.08)"}`,
-          background: isDark
-            ? "rgba(15,23,42,0.95)"
-            : "rgba(255,255,255,0.95)",
-          backdropFilter: "blur(8px)",
-          position: "sticky",
-          top: 0,
-          zIndex: 30,
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <h1
+      {/* Floating nav — top right */}
+      <GraphNav active="table" />
+
+      {/* Mobile: burger + theme buttons + left drawer */}
+      {isMobile && (
+        <>
+          {drawerOpen && (
+            <div
+              onClick={() => setDrawerOpen(false)}
               style={{
-                fontSize: 16,
-                fontWeight: 700,
-                margin: 0,
+                position: "fixed",
+                inset: 0,
+                background: "rgba(0,0,0,0.4)",
+                zIndex: 9,
+              }}
+            />
+          )}
+          {drawerOpen && (
+            <div
+              style={{
+                position: "fixed",
+                top: 0,
+                left: 0,
+                bottom: 0,
+                width: "85%",
+                maxWidth: 320,
+                zIndex: 10,
+                display: "flex",
+                flexDirection: "column",
+                gap: 12,
+                padding: 16,
+                overflowY: "auto",
+                background: isDark
+                  ? "rgba(15,23,42,0.97)"
+                  : "rgba(255,255,255,0.97)",
+                backdropFilter: "blur(12px)",
+                borderRight: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
               }}
             >
-              Relationship Table
-            </h1>
-            <nav style={{ display: "flex", gap: 4 }}>
-              <Link
-                href="/"
+              <div
                 style={{
-                  padding: isMobile ? "7px 12px" : "5px 12px",
-                  borderRadius: 6,
-                  fontSize: 13,
-                  fontWeight: 500,
-                  textDecoration: "none",
-                  color: isDark ? "#94a3b8" : "#64748b",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  marginBottom: 4,
                 }}
               >
-                Graph View
-              </Link>
-              <span
-                style={{
-                  padding: isMobile ? "7px 12px" : "5px 12px",
-                  borderRadius: 6,
-                  fontSize: 13,
-                  fontWeight: 600,
-                  background: isDark
-                    ? "rgba(1,158,216,0.15)"
-                    : "rgba(1,158,216,0.1)",
-                  color: "#019ED8",
-                }}
-              >
-                Table View
-              </span>
-            </nav>
-          </div>
+                <span
+                  style={{
+                    fontSize: 14,
+                    fontWeight: 600,
+                    color: isDark ? "#f1f5f9" : "#0f172a",
+                  }}
+                >
+                  Filters
+                </span>
+                <button
+                  onClick={() => setDrawerOpen(false)}
+                  style={{
+                    background: isDark
+                      ? "rgba(148,163,184,0.1)"
+                      : "rgba(0,0,0,0.05)",
+                    border: "none",
+                    color: isDark ? "#94a3b8" : "#64748b",
+                    cursor: "pointer",
+                    fontSize: 16,
+                    width: 36,
+                    height: 36,
+                    borderRadius: 8,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  ×
+                </button>
+              </div>
 
-          {isMobile && (
+              {/* Search */}
+              <input
+                type="text"
+                placeholder="Search customers..."
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setPage(0);
+                }}
+                style={{
+                  width: "100%",
+                  padding: "12px 12px",
+                  borderRadius: 8,
+                  border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
+                  background: isDark
+                    ? "rgba(30,41,59,0.9)"
+                    : "rgba(255,255,255,0.9)",
+                  color: isDark ? "#e2e8f0" : "#1e293b",
+                  fontSize: 16,
+                  outline: "none",
+                  backdropFilter: "blur(8px)",
+                }}
+              />
+
+              {/* Degree slider */}
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                  padding: "10px 14px",
+                  borderRadius: 8,
+                  border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
+                  background: isDark
+                    ? "rgba(30,41,59,0.9)"
+                    : "rgba(255,255,255,0.9)",
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: 12,
+                    fontWeight: 600,
+                    color: isDark ? "#94a3b8" : "#64748b",
+                    textTransform: "uppercase",
+                    letterSpacing: "0.5px",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  Degree
+                </span>
+                <input
+                  type="range"
+                  min={1}
+                  max={maxLoadedDegree}
+                  value={Math.min(viewDegree, maxLoadedDegree)}
+                  onChange={(e) => {
+                    setViewDegree(Number(e.target.value));
+                    setPage(0);
+                  }}
+                  style={{ width: 80, accentColor: "#019ED8" }}
+                />
+                <span
+                  style={{
+                    fontSize: 16,
+                    fontWeight: 700,
+                    color: "#019ED8",
+                    minWidth: 16,
+                    textAlign: "center",
+                  }}
+                >
+                  {Math.min(viewDegree, maxLoadedDegree)}
+                </span>
+              </div>
+
+              {/* Type filter */}
+              <div
+                style={{
+                  padding: "10px 14px",
+                  borderRadius: 8,
+                  border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
+                  background: isDark
+                    ? "rgba(30,41,59,0.9)"
+                    : "rgba(255,255,255,0.9)",
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    marginBottom: 8,
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: 11,
+                      fontWeight: 600,
+                      color: isDark ? "#94a3b8" : "#64748b",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.5px",
+                    }}
+                  >
+                    Relationship Types
+                  </span>
+                  <button
+                    onClick={() => {
+                      const allSelected = initialized.size === allTypes.length;
+                      setActiveTypes(allSelected ? new Set() : new Set(allTypes));
+                      setPage(0);
+                    }}
+                    style={{
+                      fontSize: 11,
+                      fontWeight: 500,
+                      color: isDark ? "#60a5fa" : "#3b82f6",
+                      background: "none",
+                      border: "none",
+                      cursor: "pointer",
+                      padding: 0,
+                    }}
+                  >
+                    {initialized.size === allTypes.length ? "Clear all" : "Select all"}
+                  </button>
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: 4,
+                  }}
+                >
+                  {allTypes.map((type) => {
+                    const isActive = initialized.has(type);
+                    return (
+                      <button
+                        key={type}
+                        onClick={() => {
+                          const next = new Set(initialized);
+                          if (next.has(type)) next.delete(type);
+                          else next.add(type);
+                          setActiveTypes(next);
+                          setPage(0);
+                        }}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 5,
+                          padding: "6px 10px",
+                          borderRadius: 6,
+                          border: `1px solid ${
+                            isActive
+                              ? getColor(type, theme)
+                              : isDark
+                                ? "rgba(148,163,184,0.15)"
+                                : "rgba(0,0,0,0.08)"
+                          }`,
+                          background: isActive
+                            ? isDark
+                              ? `${getColor(type, theme)}22`
+                              : `${getColor(type, theme)}18`
+                            : "transparent",
+                          cursor: "pointer",
+                          fontWeight: isActive ? 500 : 400,
+                          color: isActive
+                            ? isDark
+                              ? "#e2e8f0"
+                              : "#1e293b"
+                            : isDark
+                              ? "#64748b"
+                              : "#94a3b8",
+                          transition: "all 0.15s ease",
+                        }}
+                      >
+                        <div
+                          style={{
+                            width: 12,
+                            height: 12,
+                            borderRadius: 3,
+                            border: isActive
+                              ? "none"
+                              : `1.5px solid ${isDark ? "rgba(148,163,184,0.3)" : "rgba(0,0,0,0.15)"}`,
+                            background: isActive ? getColor(type, theme) : "transparent",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            flexShrink: 0,
+                          }}
+                        >
+                          {isActive && (
+                            <svg width="8" height="8" viewBox="0 0 12 12" fill="none">
+                              <path d="M2 6L5 9L10 3" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                          )}
+                        </div>
+                        <span style={{ fontSize: 12 }}>
+                          {getLabel(type)}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div
+                style={{
+                  fontSize: 11,
+                  color: isDark ? "#64748b" : "#94a3b8",
+                  paddingLeft: 4,
+                }}
+              >
+                {sortedRows.length} customers
+              </div>
+            </div>
+          )}
+
+          {/* Mobile floating buttons — top left */}
+          <div
+            style={{
+              position: "fixed",
+              top: 16,
+              left: 16,
+              zIndex: 10,
+              display: "flex",
+              gap: 8,
+            }}
+          >
             <button
-              onClick={toggleTheme}
+              onClick={() => setDrawerOpen(!drawerOpen)}
               style={{
-                width: 36,
-                height: 36,
-                borderRadius: 8,
+                width: 44,
+                height: 44,
+                borderRadius: 10,
                 border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
                 background: isDark
                   ? "rgba(30,41,59,0.9)"
                   : "rgba(255,255,255,0.9)",
-                color: isDark ? "#fbbf24" : "#1e293b",
+                backdropFilter: "blur(8px)",
+                color: isDark ? "#e2e8f0" : "#1e293b",
                 cursor: "pointer",
-                fontSize: 16,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                flexShrink: 0,
+                fontSize: 20,
+              }}
+            >
+              {drawerOpen ? "×" : "☰"}
+            </button>
+            <button
+              onClick={toggleTheme}
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: 10,
+                border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
+                background: isDark
+                  ? "rgba(30,41,59,0.9)"
+                  : "rgba(255,255,255,0.9)",
+                backdropFilter: "blur(8px)",
+                color: isDark ? "#fbbf24" : "#1e293b",
+                cursor: "pointer",
+                fontSize: 18,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
               }}
               title={`Switch to ${isDark ? "light" : "dark"} mode`}
             >
               {isDark ? "☀" : "☽"}
             </button>
-          )}
-        </div>
+          </div>
+        </>
+      )}
 
-        {isMobile ? (
+      {/* Desktop: flat horizontal toolbar */}
+      {!isMobile && (
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 16,
+            padding: "12px 24px",
+            borderBottom: `1px solid ${isDark ? "rgba(148,163,184,0.1)" : "rgba(0,0,0,0.06)"}`,
+            background: isDark
+              ? "rgba(15,23,42,0.6)"
+              : "rgba(255,255,255,0.6)",
+            flexWrap: "wrap",
+          }}
+        >
+
+          {/* Theme toggle */}
+          <button
+            onClick={toggleTheme}
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: 8,
+              border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
+              background: isDark
+                ? "rgba(30,41,59,0.9)"
+                : "rgba(255,255,255,0.9)",
+              color: isDark ? "#fbbf24" : "#1e293b",
+              cursor: "pointer",
+              fontSize: 16,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0,
+            }}
+            title={`Switch to ${isDark ? "light" : "dark"} mode`}
+          >
+            {isDark ? "☀" : "☽"}
+          </button>
+          
+          {/* Search */}
           <input
             type="text"
             placeholder="Search customers..."
@@ -303,197 +613,134 @@ export default function RelationshipTable({
               setPage(0);
             }}
             style={{
-              padding: "10px 12px",
+              padding: "7px 12px",
               borderRadius: 6,
               border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
               background: isDark
                 ? "rgba(30,41,59,0.9)"
                 : "rgba(255,255,255,0.9)",
               color: isDark ? "#e2e8f0" : "#1e293b",
-              fontSize: 16,
+              fontSize: 13,
               outline: "none",
-              width: "100%",
+              width: 220,
             }}
           />
-        ) : (
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+
+          {/* Degree slider */}
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <span
+              style={{
+                fontSize: 11,
+                fontWeight: 600,
+                color: isDark ? "#94a3b8" : "#64748b",
+                textTransform: "uppercase",
+                letterSpacing: "0.5px",
+                whiteSpace: "nowrap",
+              }}
+            >
+              Degree
+            </span>
             <input
-              type="text"
-              placeholder="Search customers..."
-              value={searchQuery}
+              type="range"
+              min={1}
+              max={maxLoadedDegree}
+              value={Math.min(viewDegree, maxLoadedDegree)}
               onChange={(e) => {
-                setSearchQuery(e.target.value);
+                setViewDegree(Number(e.target.value));
                 setPage(0);
               }}
-              style={{
-                padding: "7px 12px",
-                borderRadius: 6,
-                border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
-                background: isDark
-                  ? "rgba(30,41,59,0.9)"
-                  : "rgba(255,255,255,0.9)",
-                color: isDark ? "#e2e8f0" : "#1e293b",
-                fontSize: 13,
-                outline: "none",
-                width: 220,
-              }}
+              style={{ width: 100, accentColor: "#019ED8" }}
             />
-            <button
-              onClick={toggleTheme}
+            <span
               style={{
-                width: 36,
-                height: 36,
-                borderRadius: 8,
-                border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
-                background: isDark
-                  ? "rgba(30,41,59,0.9)"
-                  : "rgba(255,255,255,0.9)",
-                color: isDark ? "#fbbf24" : "#1e293b",
-                cursor: "pointer",
-                fontSize: 16,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
+                fontSize: 14,
+                fontWeight: 700,
+                color: "#019ED8",
+                minWidth: 14,
+                textAlign: "center",
               }}
-              title={`Switch to ${isDark ? "light" : "dark"} mode`}
             >
-              {isDark ? "☀" : "☽"}
-            </button>
+              {Math.min(viewDegree, maxLoadedDegree)}
+            </span>
           </div>
-        )}
-      </div>
 
-      {/* Controls bar */}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 20,
-          padding: isMobile ? "10px 16px" : "12px 24px",
-          borderBottom: `1px solid ${isDark ? "rgba(148,163,184,0.1)" : "rgba(0,0,0,0.05)"}`,
-          background: isDark
-            ? "rgba(15,23,42,0.6)"
-            : "rgba(255,255,255,0.6)",
-          flexWrap: "wrap",
-        }}
-      >
-        {/* Degree */}
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          {/* Type filter pills */}
+          <div style={{ display: "flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
+            {allTypes.map((type) => {
+              const isActive = initialized.has(type);
+              return (
+                <button
+                  key={type}
+                  onClick={() => {
+                    const next = new Set(initialized);
+                    if (next.has(type)) next.delete(type);
+                    else next.add(type);
+                    setActiveTypes(next);
+                    setPage(0);
+                  }}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 4,
+                    padding: "3px 7px",
+                    borderRadius: 5,
+                    fontSize: 10,
+                    border: `1px solid ${
+                      isActive
+                        ? getColor(type, theme)
+                        : isDark
+                          ? "rgba(148,163,184,0.15)"
+                          : "rgba(0,0,0,0.08)"
+                    }`,
+                    background: isActive
+                      ? isDark
+                        ? `${getColor(type, theme)}22`
+                        : `${getColor(type, theme)}18`
+                      : "transparent",
+                    cursor: "pointer",
+                    fontWeight: isActive ? 500 : 400,
+                    color: isActive
+                      ? isDark
+                        ? "#e2e8f0"
+                        : "#1e293b"
+                      : isDark
+                        ? "#64748b"
+                        : "#94a3b8",
+                    transition: "all 0.15s ease",
+                  }}
+                >
+                  <div
+                    style={{
+                      width: 8,
+                      height: 8,
+                      borderRadius: 2,
+                      background: isActive ? getColor(type, theme) : "transparent",
+                      border: isActive
+                        ? "none"
+                        : `1px solid ${isDark ? "rgba(148,163,184,0.3)" : "rgba(0,0,0,0.15)"}`,
+                    }}
+                  />
+                  {getLabel(type)}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Stats */}
           <span
             style={{
               fontSize: 12,
-              fontWeight: 600,
-              color: isDark ? "#94a3b8" : "#64748b",
-              textTransform: "uppercase",
-              letterSpacing: "0.5px",
+              color: isDark ? "#64748b" : "#94a3b8",
+              marginLeft: "auto",
             }}
           >
-            Degree
-          </span>
-          <input
-            type="range"
-            min={1}
-            max={5}
-            value={maxDegree}
-            onChange={(e) => {
-              setMaxDegree(Number(e.target.value));
-              setPage(0);
-            }}
-            style={{ width: 100, accentColor: "#019ED8" }}
-          />
-          <span
-            style={{
-              fontSize: 16,
-              fontWeight: 700,
-              color: "#019ED8",
-              minWidth: 16,
-              textAlign: "center",
-            }}
-          >
-            {maxDegree}
+            {sortedRows.length} customers
           </span>
         </div>
+      )}
 
-        {/* Type filter pills */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 4,
-            flexWrap: "wrap",
-          }}
-        >
-          {allTypes.map((type) => {
-            const isActive = initialized.has(type);
-            return (
-              <button
-                key={type}
-                onClick={() => {
-                  const next = new Set(initialized);
-                  if (next.has(type)) next.delete(type);
-                  else next.add(type);
-                  setActiveTypes(next);
-                  setPage(0);
-                }}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 4,
-                  padding: "3px 7px",
-                  borderRadius: 5,
-                  fontSize: 10,
-                  border: `1px solid ${
-                    isActive
-                      ? getColor(type, theme)
-                      : isDark
-                        ? "rgba(148,163,184,0.15)"
-                        : "rgba(0,0,0,0.08)"
-                  }`,
-                  background: isActive
-                    ? isDark
-                      ? `${getColor(type, theme)}22`
-                      : `${getColor(type, theme)}18`
-                    : "transparent",
-                  cursor: "pointer",
-                  fontWeight: isActive ? 500 : 400,
-                  color: isActive
-                    ? isDark
-                      ? "#e2e8f0"
-                      : "#1e293b"
-                    : isDark
-                      ? "#64748b"
-                      : "#94a3b8",
-                  transition: "all 0.15s ease",
-                }}
-              >
-                <div
-                  style={{
-                    width: 8,
-                    height: 8,
-                    borderRadius: 2,
-                    background: isActive ? getColor(type, theme) : "transparent",
-                    border: isActive
-                      ? "none"
-                      : `1px solid ${isDark ? "rgba(148,163,184,0.3)" : "rgba(0,0,0,0.15)"}`,
-                  }}
-                />
-                {getLabel(type)}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Count */}
-        <span
-          style={{
-            fontSize: 12,
-            color: isDark ? "#64748b" : "#94a3b8",
-            marginLeft: "auto",
-          }}
-        >
-          {sortedRows.length} customers
-        </span>
-      </div>
+      {/* Spacer for mobile floating buttons */}
+      {isMobile && <div style={{ height: 76, flexShrink: 0 }} />}
 
       {/* Table */}
       <div style={{ flex: 1, overflow: "auto" }}>

@@ -48,9 +48,45 @@ export default function GraphControls({
   const { isMobile } = useBreakpoint();
   const [mobileExpanded, setMobileExpanded] = useState(false);
 
+  const viewModePill = (
+    <div
+      style={{
+        display: "flex",
+        borderRadius: 8,
+        overflow: "hidden",
+        border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
+      }}
+    >
+      {(["2d", "3d"] as ViewMode[]).map((mode) => (
+        <button
+          key={mode}
+          onClick={() => onViewModeChange(mode)}
+          style={{
+            padding: isMobile ? "10px 18px" : "6px 16px",
+            fontSize: 13,
+            fontWeight: viewMode === mode ? 600 : 400,
+            background:
+              viewMode === mode
+                ? isDark
+                  ? "rgba(96,165,250,0.2)"
+                  : "rgba(59,130,246,0.12)"
+                : "transparent",
+            color: isDark ? "#e2e8f0" : "#1e293b",
+            border: "none",
+            cursor: "pointer",
+            textTransform: "uppercase",
+            letterSpacing: "0.5px",
+          }}
+        >
+          {mode}
+        </button>
+      ))}
+    </div>
+  );
+
   const panelContent = (
     <>
-      {/* View mode + theme toggle */}
+      {/* View mode + theme toggle (desktop only here) */}
       <div
         style={{
           display: "flex",
@@ -58,39 +94,6 @@ export default function GraphControls({
           alignItems: "center",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            borderRadius: 8,
-            overflow: "hidden",
-            border: `1px solid ${isDark ? "rgba(148,163,184,0.2)" : "rgba(0,0,0,0.1)"}`,
-          }}
-        >
-          {(["2d", "3d"] as ViewMode[]).map((mode) => (
-            <button
-              key={mode}
-              onClick={() => onViewModeChange(mode)}
-              style={{
-                padding: isMobile ? "10px 18px" : "6px 16px",
-                fontSize: 13,
-                fontWeight: viewMode === mode ? 600 : 400,
-                background:
-                  viewMode === mode
-                    ? isDark
-                      ? "rgba(96,165,250,0.2)"
-                      : "rgba(59,130,246,0.12)"
-                    : "transparent",
-                color: isDark ? "#e2e8f0" : "#1e293b",
-                border: "none",
-                cursor: "pointer",
-                textTransform: "uppercase",
-                letterSpacing: "0.5px",
-              }}
-            >
-              {mode}
-            </button>
-          ))}
-        </div>
 
         {!isMobile && (
           <>
@@ -159,6 +162,9 @@ export default function GraphControls({
             </button>
           </>
         )}
+        
+        {!isMobile && viewModePill}
+
       </div>
 
       {/* Search */}
@@ -503,6 +509,7 @@ export default function GraphControls({
             zIndex: 10,
             display: "flex",
             gap: 8,
+            alignItems: "center",
           }}
         >
           <button
@@ -548,6 +555,16 @@ export default function GraphControls({
           >
             {isDark ? "☀" : "☽"}
           </button>
+          <div
+            style={{
+              background: isDark
+                ? "rgba(30,41,59,0.9)"
+                : "rgba(255,255,255,0.9)",
+              backdropFilter: "blur(8px)",
+            }}
+          >
+            {viewModePill}
+          </div>
         </div>
       </>
     );
