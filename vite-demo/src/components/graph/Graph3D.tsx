@@ -115,10 +115,12 @@ export default function Graph3D({
   const hasZoomedRef = useRef(false);
   const lastClickTimeRef = useRef(0);
   const positionsRef = useRef<Map<string, { x: number; y: number; z: number }>>(new Map());
+  const centerTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastClickNodeRef = useRef<string | null>(null);
 
   useEffect(() => {
     hasZoomedRef.current = false;
+    if (centerTimeoutRef.current) clearTimeout(centerTimeoutRef.current);
   }, [rootId]);
 
   // Pre-compute connection counts (O(E) instead of O(N*E))
@@ -384,7 +386,15 @@ export default function Graph3D({
           const dy = lastMouseY3D - screenY;
           const hitRadius = 22;
           if (dx * dx + dy * dy <= hitRadius * hitRadius) {
-            fg.cameraPosition({ x: node.x ?? 0, y: node.y ?? 0, z: node.z ?? 0 }, undefined, 400);
+            const centerId = node.id;
+            if (centerTimeoutRef.current) clearTimeout(centerTimeoutRef.current);
+            centerTimeoutRef.current = setTimeout(() => {
+              const fgNow = graphRef.current;
+              if (fgNow) {
+                const p = positionsRef.current.get(centerId);
+                if (p) fgNow.cameraPosition({ x: p.x, y: p.y, z: p.z }, undefined, 400);
+              }
+            }, 300);
             onBadgeClick(customerNode);
             return;
           }

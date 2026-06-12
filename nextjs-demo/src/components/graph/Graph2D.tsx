@@ -92,14 +92,16 @@ export default function Graph2D({
   const lastClickNodeRef = useRef<string | null>(null);
   const hasZoomedRef = useRef(false);
   const positionsRef = useRef<Map<string, { x: number; y: number }>>(new Map());
+  const centerTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     hasZoomedRef.current = false;
-  }, [nodes]);
+    if (centerTimeoutRef.current) clearTimeout(centerTimeoutRef.current);
+  }, [rootId]);
 
   useEffect(() => {
     const fg = graphRef.current;
-    if (fg && !hasZoomedRef.current) {
+    if (fg && !hasZoomedRef.current && nodes.length > 0) {
       hasZoomedRef.current = true;
       fg.zoom(3, 500);
     }
@@ -425,7 +427,15 @@ export default function Graph2D({
           const dx = graphCoords.x - bx;
           const dy = graphCoords.y - by;
           if (dx * dx + dy * dy <= badgeR * badgeR) {
-            fg.centerAt(node.x ?? 0, node.y ?? 0, 400);
+            const centerId = node.id;
+            if (centerTimeoutRef.current) clearTimeout(centerTimeoutRef.current);
+            centerTimeoutRef.current = setTimeout(() => {
+              const fgNow = graphRef.current;
+              if (fgNow) {
+                const p = positionsRef.current.get(centerId);
+                if (p) fgNow.centerAt(p.x, p.y, 400);
+              }
+            }, 300);
             onBadgeClick(customerNode);
             return;
           }

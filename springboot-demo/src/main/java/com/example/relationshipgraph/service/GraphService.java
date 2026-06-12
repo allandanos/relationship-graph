@@ -114,6 +114,8 @@ public class GraphService {
         emitter.onError(e -> log.error("SSE stream error: root={}", rootCustomer, e));
     }
 
+    private static final int STREAM_BATCH_SIZE = 500;
+
     private void doStreamGraph(SseEmitter emitter, String rootCustomer, int maxDegree, Set<String> linkTypes) throws Exception {
         log.debug("Streaming graph: root={}, maxDegree={}, linkTypes={}", rootCustomer, maxDegree, linkTypes);
         long start = System.currentTimeMillis();
@@ -148,51 +150,59 @@ public class GraphService {
                 .name("meta")
                 .data(meta, MediaType.APPLICATION_JSON));
 
+        // Build all links upfront (needed for correct degree-by-degree filtering)
         List<LinkDTO> allLinks = buildLinksForVisibleNodes(allVisited, linkTypes);
+
+        // Track which links have been emitted to avoid duplicates
+        Set<String> emittedLinks = new HashSet<>();
+        Set<String> nodesSentSoFar = new HashSet<>();
 
         for (int d = 0; d <= maxDegree; d++) {
             List<String> idsAtDegree = byDegree.getOrDefault(d, Collections.emptyList());
             if (idsAtDegree.isEmpty()) continue;
 
-            List<NodeDTO> nodes = buildNodesWithDegree(idsAtDegree, degrees);
+            // Sub-batch nodes within this degree level
+            for (int i = 0; i < idsAtDegree.size(); i += STREAM_BATCH_SIZE) {
+                List<String> batch = idsAtDegree.subList(i, Math.min(i + STREAM_BATCH_SIZE, idsAtDegree.size()));
+                List<NodeDTO> nodes = buildNodesWithDegree(batch, degrees);
 
-            Map<String, Object> nodesPayload = new LinkedHashMap<>();
-            nodesPayload.put("degree", d);
-            nodesPayload.put("nodes", nodes);
-
-            emitter.send(SseEmitter.event()
-                    .name("nodes")
-                    .data(nodesPayload, MediaType.APPLICATION_JSON));
-
-            Set<String> upToThisDegree = new HashSet<>();
-            for (int pd = 0; pd <= d; pd++) {
-                upToThisDegree.addAll(byDegree.getOrDefault(pd, Collections.emptyList()));
-            }
-
-            List<LinkDTO> linksAtDegree = new ArrayList<>();
-            Set<String> seenLinks = new HashSet<>();
-            for (LinkDTO link : allLinks) {
-                String src = link.getSource();
-                String tgt = link.getTarget();
-                String pairKey = src.compareTo(tgt) < 0 ? src + "::" + tgt : tgt + "::" + src;
-                if (seenLinks.contains(pairKey)) continue;
-
-                boolean srcAtThisDegree = idsAtDegree.contains(src);
-                boolean tgtAtThisDegree = idsAtDegree.contains(tgt);
-                if ((srcAtThisDegree || tgtAtThisDegree)
-                        && upToThisDegree.contains(src) && upToThisDegree.contains(tgt)) {
-                    linksAtDegree.add(link);
-                    seenLinks.add(pairKey);
-                }
-            }
-
-            if (!linksAtDegree.isEmpty()) {
-                Map<String, Object> linksPayload = new LinkedHashMap<>();
-                linksPayload.put("links", linksAtDegree);
+                Map<String, Object> nodesPayload = new LinkedHashMap<>();
+                nodesPayload.put("degree", d);
+                nodesPayload.put("nodes", nodes);
 
                 emitter.send(SseEmitter.event()
-                        .name("links")
-                        .data(linksPayload, MediaType.APPLICATION_JSON));
+                        .name("nodes")
+                        .data(nodesPayload, MediaType.APPLICATION_JSON));
+
+                nodesSentSoFar.addAll(batch);
+
+                // Emit links connecting newly sent nodes to all nodes sent so far
+                List<LinkDTO> linksBatch = new ArrayList<>();
+                Set<String> batchSet = new HashSet<>(batch);
+                for (LinkDTO link : allLinks) {
+                    String src = link.getSource();
+                    String tgt = link.getTarget();
+                    boolean srcInBatch = batchSet.contains(src);
+                    boolean tgtInBatch = batchSet.contains(tgt);
+                    if (!srcInBatch && !tgtInBatch) continue;
+
+                    String pairKey = src.compareTo(tgt) < 0 ? src + "::" + tgt : tgt + "::" + src;
+                    String dedupKey = pairKey + "::" + link.getType();
+                    if (emittedLinks.contains(dedupKey)) continue;
+                    if (!nodesSentSoFar.contains(src) || !nodesSentSoFar.contains(tgt)) continue;
+
+                    emittedLinks.add(dedupKey);
+                    linksBatch.add(link);
+                }
+
+                if (!linksBatch.isEmpty()) {
+                    Map<String, Object> linksPayload = new LinkedHashMap<>();
+                    linksPayload.put("links", linksBatch);
+
+                    emitter.send(SseEmitter.event()
+                            .name("links")
+                            .data(linksPayload, MediaType.APPLICATION_JSON));
+                }
             }
         }
 

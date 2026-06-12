@@ -35,6 +35,8 @@ services:
       WAS_DB_URL: jdbc:oracle:thin:@oracle:1521/ORCLPDB1
       WAS_DB_USER: system
       WAS_DB_PASSWORD: oracle123
+      SPRING_LIQUIBASE_ENABLED: "true"
+      SPRING_LIQUIBASE_CHANGE_LOG: "classpath:db/changelog/db.changelog-master.yaml"
 
 volumes:
   oracle-data:
