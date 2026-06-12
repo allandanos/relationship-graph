@@ -55,6 +55,10 @@ export default function RelationshipGraph({
   const [expandedNodeIds, setExpandedNodeIds] = useState<Set<string>>(
     () => new Set()
   );
+  // Snapshot of types for initial SSE fetch — only updates on root change
+  const [loadTypes, setLoadTypes] = useState<Set<string>>(
+    () => new Set(["CPT_PERSREL"])
+  );
   const {
     selectedNode,
     highlightedNeighbors,
@@ -78,17 +82,49 @@ export default function RelationshipGraph({
   }, [activeTypes, allTypes]);
 
   const apiParams = useMemo(
-    () => ({ rootCustomer, linkTypes: initialized }),
-    [rootCustomer, initialized]
+    () => ({ rootCustomer, linkTypes: loadTypes }),
+    [rootCustomer, loadTypes]
   );
 
   const { payload, graph, graphEpoch, degrees, getNodeDegree, expandNode, loading, streaming, streamStats, error } =
     useGraphData(apiParams);
 
-  // Reset expand state when root or filter changes
+  // Track previous initialized to detect newly added types
+  const prevInitializedRef = useRef<Set<string>>(initialized);
+  // Read current expanded nodes without triggering effects
+  const expandedNodeIdsRef = useRef<Set<string>>(expandedNodeIds);
+  expandedNodeIdsRef.current = expandedNodeIds;
+  // Track which nodes have been explicitly fetched via expand (not just discovered via BFS)
+  const fetchedNodeIdsRef = useRef<Set<string>>(new Set());
+
+  // Reset expand state + snapshot types on root change only
   useEffect(() => {
     setExpandedNodeIds(new Set());
-  }, [rootCustomer, initialized]);
+    setLoadTypes(new Set(initialized));
+    prevInitializedRef.current = new Set(initialized);
+    fetchedNodeIdsRef.current = new Set();
+  }, [rootCustomer]);
+
+  // Incremental type merge: when a new type is checked, fetch only that type
+  // for root + all expanded nodes and merge into existing graph
+  useEffect(() => {
+    const prev = prevInitializedRef.current;
+
+    const addedTypes = new Set<string>();
+    for (const t of initialized) {
+      if (!prev.has(t)) addedTypes.add(t);
+    }
+
+    if (loading) return;
+    prevInitializedRef.current = new Set(initialized);
+
+    if (addedTypes.size === 0) return;
+
+    expandNode(rootCustomer, addedTypes);
+    for (const nodeId of expandedNodeIdsRef.current) {
+      expandNode(nodeId, addedTypes);
+    }
+  }, [initialized, rootCustomer, expandNode, loading]);
 
   // BFS tree from root — unlimited depth to discover all merged nodes
   // graphEpoch forces recomputation when graph is mutated in-place during streaming
@@ -218,10 +254,10 @@ export default function RelationshipGraph({
         return next;
       });
 
-      // Fetch only when expanding AND children not already in graph
+      // Fetch only when expanding AND node wasn't previously fetched
       if (isExpanding) {
-        const existingChildren = childrenOf.get(node.id) ?? [];
-        if (existingChildren.length === 0) {
+        if (!fetchedNodeIdsRef.current.has(node.id)) {
+          fetchedNodeIdsRef.current.add(node.id);
           expandNode(node.id, initialized);
         }
       }
@@ -236,7 +272,7 @@ export default function RelationshipGraph({
         setEdges(pathKeys, neighborKeys);
       }
     },
-    [rootCustomer, expandedNodeIds, childrenOf, graph, selectNode, setNeighbors, setEdges, expandNode, initialized]
+    [rootCustomer, expandedNodeIds, graph, selectNode, setNeighbors, setEdges, expandNode, initialized]
   );
 
   const handleBackgroundClick = useCallback(() => {
