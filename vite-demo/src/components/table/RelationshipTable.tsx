@@ -759,9 +759,6 @@ export default function RelationshipTable() {
                 borderBottom: `2px solid ${isDark ? "rgba(148,163,184,0.15)" : "rgba(0,0,0,0.08)"}`,
               }}
             >
-              <Th isDark={isDark} width={160}>
-                Root
-              </Th>
               <Th
                 isDark={isDark}
                 width={70}
@@ -799,6 +796,143 @@ export default function RelationshipTable() {
             </tr>
           </thead>
           <tbody>
+            {/* Root row (degree 0) */}
+            {(() => {
+              if (!graph || !payload || !graph.hasNode(payload.rootCustomer)) return null;
+              const attrs = graph.getNodeAttributes(payload.rootCustomer);
+              const rootNode: CustomerNode = {
+                id: payload.rootCustomer,
+                name: attrs.name ?? payload.rootCustomer,
+                email: attrs.email,
+                avatar: attrs.avatar,
+                type: attrs.type ?? "retail",
+                tags: attrs.tags,
+                metadata: attrs.metadata,
+              };
+              return (
+                <tr
+                  onClick={() => setSelectedNode(rootNode)}
+                  style={{
+                    cursor: "pointer",
+                    borderBottom: `1px solid ${isDark ? "rgba(148,163,184,0.06)" : "rgba(0,0,0,0.04)"}`,
+                    background: selectedNode?.id === payload.rootCustomer
+                      ? isDark
+                        ? "rgba(1,158,216,0.08)"
+                        : "rgba(1,158,216,0.05)"
+                      : isDark
+                        ? "rgba(1,158,216,0.03)"
+                        : "rgba(1,158,216,0.02)",
+                    transition: "background 0.1s ease",
+                  }}
+                  {...(!isTouch ? {
+                    onMouseEnter: (e: React.MouseEvent<HTMLTableRowElement>) => {
+                      if (selectedNode?.id !== payload.rootCustomer) {
+                        e.currentTarget.style.background = isDark
+                          ? "rgba(148,163,184,0.04)"
+                          : "rgba(0,0,0,0.02)";
+                      }
+                    },
+                    onMouseLeave: (e: React.MouseEvent<HTMLTableRowElement>) => {
+                      if (selectedNode?.id !== payload.rootCustomer) {
+                        e.currentTarget.style.background = isDark
+                          ? "rgba(1,158,216,0.03)"
+                          : "rgba(1,158,216,0.02)";
+                      }
+                    },
+                  } : {})}
+                >
+                  <Td isDark={isDark} center>
+                    <span
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        width: 28,
+                        height: 28,
+                        borderRadius: 6,
+                        background: isDark
+                          ? "rgba(1,158,216,0.2)"
+                          : "rgba(1,158,216,0.12)",
+                        color: "#019ED8",
+                        fontWeight: 700,
+                        fontSize: 13,
+                      }}
+                    >
+                      0
+                    </span>
+                  </Td>
+                  <Td isDark={isDark}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      {rootNode.avatar ? (
+                        <img
+                          src={rootNode.avatar}
+                          alt=""
+                          style={{
+                            width: 28,
+                            height: 28,
+                            borderRadius: "50%",
+                            objectFit: "cover",
+                            border: `2px solid #019ED8`,
+                          }}
+                        />
+                      ) : (
+                        <div
+                          style={{
+                            width: 28,
+                            height: 28,
+                            borderRadius: "50%",
+                            background: "linear-gradient(135deg, #019ED8, #60a5fa)",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            fontSize: 10,
+                            fontWeight: 700,
+                            color: "#fff",
+                            flexShrink: 0,
+                            border: "2px solid #019ED8",
+                          }}
+                        >
+                          {rootNode.name.slice(0, 2).toUpperCase()}
+                        </div>
+                      )}
+                      <span style={{ fontWeight: 600, color: "#019ED8" }}>{rootNode.name}</span>
+                    </div>
+                  </Td>
+                  <Td isDark={isDark}>
+                    <span
+                      style={{
+                        fontSize: 11,
+                        padding: "2px 6px",
+                        borderRadius: 4,
+                        fontWeight: 500,
+                        textTransform: "uppercase",
+                        letterSpacing: "0.3px",
+                        background:
+                          rootNode.type === "commercial"
+                            ? isDark ? "rgba(96,165,250,0.12)" : "rgba(59,130,246,0.08)"
+                            : isDark ? "rgba(52,211,153,0.12)" : "rgba(5,150,105,0.08)",
+                        color:
+                          rootNode.type === "commercial"
+                            ? isDark ? "#60a5fa" : "#2563eb"
+                            : isDark ? "#34d399" : "#059669",
+                      }}
+                    >
+                      {rootNode.type}
+                    </span>
+                  </Td>
+                  <Td isDark={isDark} monospace>
+                    <span style={{ color: isDark ? "#64748b" : "#94a3b8", fontStyle: "italic" }}>
+                      root
+                    </span>
+                  </Td>
+                  <Td isDark={isDark}>
+                    <span style={{ color: isDark ? "#64748b" : "#94a3b8", fontStyle: "italic" }}>
+                      —
+                    </span>
+                  </Td>
+                </tr>
+              );
+            })()}
             {pageRows.map((row) => (
               <tr
                 key={row.nodeId}
@@ -829,9 +963,6 @@ export default function RelationshipTable() {
                   },
                 } : {})}
               >
-                <Td isDark={isDark} monospace>
-                  {rootName}
-                </Td>
                 <Td isDark={isDark} center>
                   <span
                     style={{
@@ -922,7 +1053,7 @@ export default function RelationshipTable() {
                   </span>
                 </Td>
                 <Td isDark={isDark} monospace>
-                  <PathDisplay pathNames={row.pathNames} isDark={isDark} />
+                  <PathDisplay pathNames={["root", ...row.pathNames.slice(1)]} isDark={isDark} />
                 </Td>
                 <Td isDark={isDark}>
                   <div style={{ display: "flex", gap: 3, flexWrap: "wrap" }}>
