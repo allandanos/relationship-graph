@@ -183,7 +183,13 @@ export default function RelationshipGraph() {
         const attrs = graph.getNodeAttributes(nodeId);
         const nc = attrs.neighborCount as number | undefined;
         if (nc != null && nc > 0) {
-          counts.set(nodeId, nc);
+          // Subtract already-visible neighbors to avoid "+1" for the BFS parent
+          let visibleCount = 0;
+          graph.forEachNeighbor(nodeId, (nbr) => {
+            if (visibleNodeIds.has(nbr)) visibleCount++;
+          });
+          const hidden = nc - visibleCount;
+          if (hidden > 0) counts.set(nodeId, hidden);
         }
       }
     }

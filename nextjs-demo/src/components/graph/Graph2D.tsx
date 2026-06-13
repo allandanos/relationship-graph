@@ -328,7 +328,7 @@ export default function Graph2D({
           ctx.fillStyle = theme === "dark" ? "rgba(52,211,153,0.9)" : "rgba(5,150,105,0.85)";
           ctx.fill();
 
-          const text = `+${overflow}`;
+          const text = overflow >= 20 ? `+${overflow}` : "+";
           const fontSize = Math.max(5, badgeR * 1.1);
           ctx.font = `700 ${fontSize}px Inter, system-ui, sans-serif`;
           ctx.textAlign = "center";

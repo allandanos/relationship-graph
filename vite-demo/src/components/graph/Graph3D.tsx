@@ -334,7 +334,7 @@ export default function Graph3D({
           ctx2.textAlign = "center";
           ctx2.textBaseline = "middle";
           ctx2.fillStyle = "#ffffff";
-          ctx2.fillText(`+${overflow}`, 32, 32);
+          ctx2.fillText(overflow >= 20 ? `+${overflow}` : "+", 32, 32);
           const tex = new THREE.CanvasTexture(canvas);
           const spriteMat = new THREE.SpriteMaterial({ map: tex, transparent: true });
           const sprite = new THREE.Sprite(spriteMat);
