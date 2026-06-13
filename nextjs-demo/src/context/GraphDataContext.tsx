@@ -38,7 +38,10 @@ export function GraphDataProvider({
   rootCustomer: string;
   children: ReactNode;
 }) {
-  const graphData = useGraphData({ rootCustomer });
+  const [loadTypes, setLoadTypes] = useState<Set<string>>(
+    () => new Set(["CPT_PERSREL"])
+  );
+  const graphData = useGraphData({ rootCustomer, linkTypes: loadTypes });
   const [expandedNodeIds, setExpandedNodeIds] = useState<Set<string>>(
     () => new Set()
   );
@@ -48,6 +51,7 @@ export function GraphDataProvider({
 
   useEffect(() => {
     setExpandedNodeIds(new Set());
+    setLoadTypes(new Set(["CPT_PERSREL"]));
     setActiveTypes(new Set(["CPT_PERSREL"]));
   }, [rootCustomer]);
 

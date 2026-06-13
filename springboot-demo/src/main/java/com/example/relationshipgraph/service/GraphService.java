@@ -62,7 +62,7 @@ public class GraphService {
         Set<String> visibleNodeIds = bfs.getAllVisited();
 
         List<String> visibleList = new ArrayList<>(visibleNodeIds);
-        List<NodeDTO> nodes = buildNodesWithDegree(visibleList, degrees);
+        List<NodeDTO> nodes = buildNodesWithDegree(visibleList, degrees, bfs.getBoundaryNeighborCounts());
 
         List<LinkDTO> links = buildLinksForVisibleNodes(visibleNodeIds, request.getLinkTypes());
 
@@ -138,6 +138,8 @@ public class GraphService {
             if (!atDegree.isEmpty()) degreeDistribution.put(String.valueOf(d), atDegree.size());
         }
 
+        Map<String, Integer> boundaryCounts = bfs.getBoundaryNeighborCounts();
+
         Map<String, Object> meta = new LinkedHashMap<>();
         meta.put("totalNodes", allVisited.size());
         meta.put("totalLinks", 0);
@@ -164,7 +166,7 @@ public class GraphService {
             // Sub-batch nodes within this degree level
             for (int i = 0; i < idsAtDegree.size(); i += STREAM_BATCH_SIZE) {
                 List<String> batch = idsAtDegree.subList(i, Math.min(i + STREAM_BATCH_SIZE, idsAtDegree.size()));
-                List<NodeDTO> nodes = buildNodesWithDegree(batch, degrees);
+                List<NodeDTO> nodes = buildNodesWithDegree(batch, degrees, d == maxDegree ? boundaryCounts : null);
 
                 Map<String, Object> nodesPayload = new LinkedHashMap<>();
                 nodesPayload.put("degree", d);
@@ -230,7 +232,7 @@ public class GraphService {
 
     // ── Build nodes with degree-from-focal ──
 
-    private List<NodeDTO> buildNodesWithDegree(List<String> idList, Map<String, Integer> degreeFromFocal) {
+    private List<NodeDTO> buildNodesWithDegree(List<String> idList, Map<String, Integer> degreeFromFocal, Map<String, Integer> neighborCounts) {
         Map<String, RetailCustomer> retailMap = findInChunks(idList,
                 retailCustomerRepository::findByCustomerNumberIn)
                 .stream().collect(Collectors.toMap(RetailCustomer::getCustomerNumber, r -> r));
@@ -269,6 +271,9 @@ public class GraphService {
         for (String id : idList) {
             NodeDTO node = resolveNode(id, retailMap, corporateMap, nonDepRetailMap, nonDepCorpMap, unstructuredMap);
             node.setDegree(degreeFromFocal.getOrDefault(id, -1));
+            if (neighborCounts != null && neighborCounts.containsKey(id)) {
+                node.setNeighborCount(neighborCounts.get(id));
+            }
             nodes.add(node);
         }
         return nodes;

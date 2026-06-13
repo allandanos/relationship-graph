@@ -26,6 +26,7 @@ export interface CustomerNode {
   tags?: string[];
   metadata?: Record<string, string>;
   degree?: number;
+  neighborCount?: number;
 }
 
 export interface RelationshipLink {

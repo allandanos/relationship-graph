@@ -27,6 +27,8 @@ import GraphNav from "./GraphNav";
 const Graph2D = lazy(() => import("./Graph2D"));
 const Graph3D = lazy(() => import("./Graph3D"));
 
+const MAX_SIBLINGS = 20;
+
 interface HoveredInfo {
   node: CustomerNode;
   relationships: Array<{
@@ -59,6 +61,7 @@ export default function RelationshipGraph() {
   const { theme, toggleTheme } = useTheme();
   const [viewMode, setViewMode] = useState<ViewMode>("2d");
   const [showLabels, setShowLabels] = useState(false);
+  const [nodeSiblingPages, setNodeSiblingPages] = useState<Map<string, number>>(new Map());
 
   const {
     selectedNode,
@@ -85,6 +88,40 @@ export default function RelationshipGraph() {
   // Track which nodes have been explicitly fetched via expand (not just discovered via BFS)
   const fetchedNodeIdsRef = useRef<Set<string>>(new Set());
 
+  // Incremental type filter: track prev initialized to detect newly added types
+  const prevInitializedRef = useRef<Set<string>>(initialized);
+  const expandedNodeIdsRef = useRef<Set<string>>(expandedNodeIds);
+  expandedNodeIdsRef.current = expandedNodeIds;
+
+  // Reset expand state, pages, and tracking refs when root changes
+  useEffect(() => {
+    setExpandedNodeIds(new Set());
+    setNodeSiblingPages(new Map());
+    fetchedNodeIdsRef.current = new Set();
+    prevInitializedRef.current = new Set(initialized); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [rootCustomer, setExpandedNodeIds]);
+
+  // When a new relationship type is toggled on, fetch only that type for root + expanded nodes
+  useEffect(() => {
+    const prev = prevInitializedRef.current;
+    prevInitializedRef.current = new Set(initialized);
+
+    const addedTypes = new Set<string>();
+    for (const t of initialized) {
+      if (!prev.has(t)) addedTypes.add(t);
+    }
+
+    if (addedTypes.size === 0 || loading) return;
+
+    // Fetch root's neighborhood for only the new types
+    expandNode(rootCustomer, addedTypes);
+
+    // Fetch each expanded node's neighborhood for only the new types
+    for (const nodeId of expandedNodeIdsRef.current) {
+      expandNode(nodeId, addedTypes);
+    }
+  }, [initialized, rootCustomer, expandNode, loading]);
+
   // BFS tree from root — unlimited depth to discover all merged nodes
   // graphEpoch forces recomputation when graph is mutated in-place during streaming
   const bfsTree = useMemo(() => {
@@ -104,34 +141,54 @@ export default function RelationshipGraph() {
   }, [bfsTree]);
 
   // Visible nodes: root + root's children (degree 1) always shown,
-  // plus children of each expanded node
+  // plus capped children of each expanded node
   const visibleNodeIds = useMemo(() => {
     const visible = new Set<string>();
     visible.add(rootCustomer);
-    for (const child of childrenOf.get(rootCustomer) ?? []) {
+    // Root children: always shown (root can't collapse, but can have overflow pages)
+    const rootChildren = childrenOf.get(rootCustomer) ?? [];
+    const rootPages = nodeSiblingPages.get(rootCustomer) ?? 1;
+    const rootCap = rootPages * MAX_SIBLINGS;
+    for (const child of rootChildren.slice(0, rootCap)) {
       visible.add(child);
     }
+    // Expanded node children: capped by pages
     for (const expandedId of expandedNodeIds) {
-      for (const child of childrenOf.get(expandedId) ?? []) {
+      const allChildren = childrenOf.get(expandedId) ?? [];
+      const pages = nodeSiblingPages.get(expandedId) ?? 1;
+      const cap = pages * MAX_SIBLINGS;
+      for (const child of allChildren.slice(0, cap)) {
         visible.add(child);
       }
     }
     return visible;
-  }, [rootCustomer, childrenOf, expandedNodeIds]);
+  }, [rootCustomer, childrenOf, expandedNodeIds, nodeSiblingPages]);
 
-  // Visible non-root nodes that have hidden children (show "+" indicator)
-  const expandableNodeIds = useMemo(() => {
-    const expandable = new Set<string>();
+  // Overflow counts: how many hidden children each visible node has
+  const overflowCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    // Nodes with actual BFS children (root + expanded)
     for (const [parentId, children] of childrenOf) {
-      if (parentId === rootCustomer) continue;
-      if (visibleNodeIds.has(parentId)) {
-        if (children.some((c) => !visibleNodeIds.has(c))) {
-          expandable.add(parentId);
+      if (!visibleNodeIds.has(parentId)) continue;
+      const isExpanded = expandedNodeIds.has(parentId);
+      const pages = nodeSiblingPages.get(parentId) ?? 1;
+      const cap = (parentId === rootCustomer || isExpanded) ? pages * MAX_SIBLINGS : 0;
+      const hidden = children.length - cap;
+      if (hidden > 0) counts.set(parentId, hidden);
+    }
+    // Unexpanded visible nodes with neighborCount from backend (no BFS children yet)
+    if (graph) {
+      for (const nodeId of visibleNodeIds) {
+        if (counts.has(nodeId) || nodeId === rootCustomer || expandedNodeIds.has(nodeId)) continue;
+        const attrs = graph.getNodeAttributes(nodeId);
+        const nc = attrs.neighborCount as number | undefined;
+        if (nc != null && nc > 0) {
+          counts.set(nodeId, nc);
         }
       }
     }
-    return expandable;
-  }, [childrenOf, visibleNodeIds, rootCustomer]);
+    return counts;
+  }, [childrenOf, visibleNodeIds, expandedNodeIds, nodeSiblingPages, rootCustomer, graph]);
 
   const allNodes = payload?.nodes ?? [];
   const allLinks = payload?.links ?? [];
@@ -190,16 +247,44 @@ export default function RelationshipGraph() {
     [graph, rootCustomer, selectNode, setNeighbors, setEdges]
   );
 
-  // Click +/- badge = toggle expand + select node + center canvas
+  // Click badge: expand / show more / collapse
   const handleBadgeClick = useCallback(
     (node: CustomerNode) => {
-      if (node.id === rootCustomer) return;
-      const isExpanding = !expandedNodeIds.has(node.id);
+      const isRoot = node.id === rootCustomer;
+      const isExpanded = expandedNodeIds.has(node.id);
+      const hasOverflow = overflowCounts.has(node.id);
 
-      // Pure state update — no side effects inside updater
-      setExpandedNodeIds((prev) => {
-        const next = new Set(prev);
-        if (next.has(node.id)) {
+      if (isRoot) {
+        // Root: only show more, never collapse
+        if (hasOverflow) {
+          setNodeSiblingPages((prev) => {
+            const next = new Map(prev);
+            next.set(rootCustomer, (next.get(rootCustomer) ?? 1) + 1);
+            return next;
+          });
+        }
+      } else if (!isExpanded) {
+        // Branch 1: not expanded → expand
+        setExpandedNodeIds((prev) => {
+          const next = new Set(prev);
+          next.add(node.id);
+          return next;
+        });
+        if (!fetchedNodeIdsRef.current.has(node.id)) {
+          fetchedNodeIdsRef.current.add(node.id);
+          expandNode(node.id, initialized);
+        }
+      } else if (hasOverflow) {
+        // Branch 2: expanded + overflow → show more
+        setNodeSiblingPages((prev) => {
+          const next = new Map(prev);
+          next.set(node.id, (next.get(node.id) ?? 1) + 1);
+          return next;
+        });
+      } else {
+        // Branch 3: expanded + no overflow → collapse
+        setExpandedNodeIds((prev) => {
+          const next = new Set(prev);
           next.delete(node.id);
           const stack = [...(childrenOf.get(node.id) ?? [])];
           while (stack.length > 0) {
@@ -207,18 +292,20 @@ export default function RelationshipGraph() {
             next.delete(child);
             stack.push(...(childrenOf.get(child) ?? []));
           }
-        } else {
-          next.add(node.id);
-        }
-        return next;
-      });
-
-      // Fetch only when expanding AND node wasn't previously fetched
-      if (isExpanding) {
-        if (!fetchedNodeIdsRef.current.has(node.id)) {
-          fetchedNodeIdsRef.current.add(node.id);
-          expandNode(node.id, initialized);
-        }
+          return next;
+        });
+        setNodeSiblingPages((prev) => {
+          const next = new Map(prev);
+          next.delete(node.id);
+          // Also clean up pages for collapsed descendants
+          const stack = [...(childrenOf.get(node.id) ?? [])];
+          while (stack.length > 0) {
+            const child = stack.pop()!;
+            next.delete(child);
+            stack.push(...(childrenOf.get(child) ?? []));
+          }
+          return next;
+        });
       }
 
       // Select node (show details panel)
@@ -231,7 +318,7 @@ export default function RelationshipGraph() {
         setEdges(pathKeys, neighborKeys);
       }
     },
-    [rootCustomer, expandedNodeIds, graph, selectNode, setNeighbors, setEdges, expandNode, initialized]
+    [rootCustomer, expandedNodeIds, overflowCounts, graph, selectNode, setNeighbors, setEdges, expandNode, initialized, childrenOf]
   );
 
   const handleBackgroundClick = useCallback(() => {
@@ -393,7 +480,7 @@ export default function RelationshipGraph() {
             onBackgroundClick={handleBackgroundClick}
             getColor={config.getColor}
             expandedNodeIds={expandedNodeIds}
-            expandableNodeIds={expandableNodeIds}
+            overflowCounts={overflowCounts}
             onBadgeClick={handleBadgeClick}
           />
         ) : (
@@ -417,7 +504,7 @@ export default function RelationshipGraph() {
             onBackgroundClick={handleBackgroundClick}
             getColor={config.getColor}
             expandedNodeIds={expandedNodeIds}
-            expandableNodeIds={expandableNodeIds}
+            overflowCounts={overflowCounts}
             onBadgeClick={handleBadgeClick}
           />
         )}

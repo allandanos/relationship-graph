@@ -12,7 +12,7 @@ import type {
 
 const API_URL = import.meta.env.VITE_API_URL || "";
 const DEFAULT_ROOT = "cust_001";
-const EXPAND_DEGREE = 2;
+const EXPAND_DEGREE = 1;
 
 export interface GraphPageParams {
   rootCustomer: string;

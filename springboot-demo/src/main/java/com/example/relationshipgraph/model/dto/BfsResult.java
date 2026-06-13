@@ -14,4 +14,5 @@ public class BfsResult {
     private Map<String, List<String>> childrenOf;
     private Map<String, String> parentOf;
     private Set<String> allVisited;
+    private Map<String, Integer> boundaryNeighborCounts;
 }

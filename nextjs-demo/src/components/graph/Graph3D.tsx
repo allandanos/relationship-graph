@@ -35,7 +35,7 @@ interface Graph3DProps {
   onBackgroundClick: () => void;
   getColor: (typeId: string, theme: ThemeMode) => string;
   expandedNodeIds?: Set<string>;
-  expandableNodeIds?: Set<string>;
+  overflowCounts?: Map<string, number>;
   onBadgeClick?: (node: CustomerNode) => void;
 }
 
@@ -108,7 +108,7 @@ export default function Graph3D({
   onBackgroundClick,
   getColor,
   expandedNodeIds,
-  expandableNodeIds,
+  overflowCounts,
   onBadgeClick,
 }: Graph3DProps) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -308,45 +308,66 @@ export default function Graph3D({
         group.add(ring);
       }
 
-      // Expand/collapse indicator badge
+      // Expand/collapse/overflow indicator badge
       const isNodeExpanded = expandedNodeIds?.has(nodeId) ?? false;
-      const isNodeExpandable = expandableNodeIds?.has(nodeId) ?? false;
-      if (isNodeExpanded || isNodeExpandable) {
-        const badgeGeo = new THREE.SphereGeometry(size * 0.12, 12, 12);
-        const badgeMat = new THREE.MeshBasicMaterial({
-          color: new THREE.Color(
-            isNodeExpanded
-              ? (theme === "dark" ? "#60a5fa" : "#3b82f6")
-              : (theme === "dark" ? "#34d399" : "#059669")
-          ),
-          transparent: true,
-          opacity: 0.9,
-        });
-        const badge = new THREE.Mesh(badgeGeo, badgeMat);
-        badge.position.set(size * 0.4, -size * 0.4, size * 0.3);
-        group.add(badge);
+      const overflow = overflowCounts?.get(nodeId);
+      const hasOverflow = overflow != null && overflow > 0;
 
-        // + or - line indicator
-        const lineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-        const hLine = new THREE.Mesh(
-          new THREE.BoxGeometry(size * 0.1, size * 0.02, size * 0.02),
-          lineMat
-        );
-        hLine.position.set(size * 0.4, -size * 0.4, size * 0.31);
-        group.add(hLine);
-        if (!isNodeExpanded) {
-          const vLine = new THREE.Mesh(
-            new THREE.BoxGeometry(size * 0.02, size * 0.1, size * 0.02),
+      if (isNodeExpanded || hasOverflow) {
+        if (hasOverflow) {
+          // Green badge with "+N" text
+          const badgeGeo = new THREE.SphereGeometry(size * 0.14, 12, 12);
+          const badgeMat = new THREE.MeshBasicMaterial({
+            color: new THREE.Color(theme === "dark" ? "#34d399" : "#059669"),
+            transparent: true,
+            opacity: 0.9,
+          });
+          const badge = new THREE.Mesh(badgeGeo, badgeMat);
+          badge.position.set(size * 0.4, -size * 0.4, size * 0.3);
+          group.add(badge);
+
+          // +N text sprite
+          const canvas = document.createElement("canvas");
+          canvas.width = 64;
+          canvas.height = 64;
+          const ctx2 = canvas.getContext("2d")!;
+          ctx2.font = "bold 36px Inter, system-ui, sans-serif";
+          ctx2.textAlign = "center";
+          ctx2.textBaseline = "middle";
+          ctx2.fillStyle = "#ffffff";
+          ctx2.fillText(`+${overflow}`, 32, 32);
+          const tex = new THREE.CanvasTexture(canvas);
+          const spriteMat = new THREE.SpriteMaterial({ map: tex, transparent: true });
+          const sprite = new THREE.Sprite(spriteMat);
+          sprite.scale.set(size * 0.35, size * 0.35, 1);
+          sprite.position.set(size * 0.4, -size * 0.4, size * 0.32);
+          group.add(sprite);
+        } else if (isNodeExpanded) {
+          // Blue badge with "−" (collapse)
+          const badgeGeo = new THREE.SphereGeometry(size * 0.12, 12, 12);
+          const badgeMat = new THREE.MeshBasicMaterial({
+            color: new THREE.Color(theme === "dark" ? "#60a5fa" : "#3b82f6"),
+            transparent: true,
+            opacity: 0.9,
+          });
+          const badge = new THREE.Mesh(badgeGeo, badgeMat);
+          badge.position.set(size * 0.4, -size * 0.4, size * 0.3);
+          group.add(badge);
+
+          // − line indicator
+          const lineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+          const hLine = new THREE.Mesh(
+            new THREE.BoxGeometry(size * 0.1, size * 0.02, size * 0.02),
             lineMat
           );
-          vLine.position.set(size * 0.4, -size * 0.4, size * 0.31);
-          group.add(vLine);
+          hLine.position.set(size * 0.4, -size * 0.4, size * 0.31);
+          group.add(hLine);
         }
       }
 
       return group;
     },
-    [theme, selectedNodeId, highlightedNeighbors, searchIds, filteredLinkPairs, expandedNodeIds, expandableNodeIds]
+    [theme, selectedNodeId, highlightedNeighbors, searchIds, filteredLinkPairs, expandedNodeIds, overflowCounts]
   );
 
   const handleNodeClick = useCallback(
@@ -361,10 +382,11 @@ export default function Graph3D({
         metadata: node.metadata as Record<string, string> | undefined,
       };
 
-      // Detect click on expand/collapse badge by projecting badge 3D position to screen
+      // Detect click on expand/collapse/overflow badge
       const isExpanded = expandedNodeIds?.has(node.id) ?? false;
-      const isExpandable = expandableNodeIds?.has(node.id) ?? false;
-      if ((isExpanded || isExpandable) && onBadgeClick) {
+      const overflow = overflowCounts?.get(node.id);
+      const hasOverflow = overflow != null && overflow > 0;
+      if ((isExpanded || hasOverflow) && onBadgeClick) {
         const fg = graphRef.current;
         if (fg) {
           const connectionCount = (node.__connectionCount as number) ?? 0;
@@ -404,7 +426,7 @@ export default function Graph3D({
 
       onNodeClick(customerNode);
     },
-    [onNodeClick, onBadgeClick, expandedNodeIds, expandableNodeIds]
+    [onNodeClick, onBadgeClick, expandedNodeIds, overflowCounts]
   );
 
   return (

@@ -43,7 +43,7 @@ interface Graph2DProps {
   onBackgroundClick: () => void;
   getColor: (typeId: string, theme: ThemeMode) => string;
   expandedNodeIds?: Set<string>;
-  expandableNodeIds?: Set<string>;
+  overflowCounts?: Map<string, number>;
   onBadgeClick?: (node: CustomerNode) => void;
 }
 
@@ -81,7 +81,7 @@ export default function Graph2D({
   onBackgroundClick,
   getColor,
   expandedNodeIds,
-  expandableNodeIds,
+  overflowCounts,
   onBadgeClick,
 }: Graph2DProps) {
   const avatarCache = useRef<Map<string, HTMLImageElement>>(new Map());
@@ -310,34 +310,47 @@ export default function Graph2D({
         ctx.fillText(label, x, y + size + 2);
       }
 
-      // Expand/collapse indicator badge
+      // Expand/collapse/overflow indicator badge
       const isExpanded = expandedNodeIds?.has(nodeId) ?? false;
-      const isExpandable = expandableNodeIds?.has(nodeId) ?? false;
-      if (isExpanded || isExpandable) {
-        const badgeR = Math.max(2.5, size * 0.22);
+      const overflow = overflowCounts?.get(nodeId);
+      const hasOverflow = overflow != null && overflow > 0;
+
+      if (isExpanded || hasOverflow) {
+        const badgeR = Math.max(3, size * 0.28);
         const bx = x + size * 0.7;
         const by = y + size * 0.7;
 
-        ctx.beginPath();
-        ctx.arc(bx, by, badgeR, 0, 2 * Math.PI);
-        ctx.fillStyle = isExpanded
-          ? (theme === "dark" ? "rgba(96,165,250,0.9)" : "rgba(59,130,246,0.85)")
-          : (theme === "dark" ? "rgba(52,211,153,0.9)" : "rgba(5,150,105,0.85)");
-        ctx.fill();
+        if (hasOverflow) {
+          // Green badge with "+N" text (expand or show more)
+          ctx.beginPath();
+          ctx.arc(bx, by, badgeR, 0, 2 * Math.PI);
+          ctx.fillStyle = theme === "dark" ? "rgba(52,211,153,0.9)" : "rgba(5,150,105,0.85)";
+          ctx.fill();
 
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(bx - badgeR * 0.45, by);
-        ctx.lineTo(bx + badgeR * 0.45, by);
-        if (!isExpanded) {
-          ctx.moveTo(bx, by - badgeR * 0.45);
-          ctx.lineTo(bx, by + badgeR * 0.45);
+          const text = `+${overflow}`;
+          const fontSize = Math.max(5, badgeR * 1.1);
+          ctx.font = `700 ${fontSize}px Inter, system-ui, sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText(text, bx, by + 0.5);
+        } else if (isExpanded) {
+          // Blue badge with "−" (collapse)
+          ctx.beginPath();
+          ctx.arc(bx, by, badgeR, 0, 2 * Math.PI);
+          ctx.fillStyle = theme === "dark" ? "rgba(96,165,250,0.9)" : "rgba(59,130,246,0.85)";
+          ctx.fill();
+
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(bx - badgeR * 0.45, by);
+          ctx.lineTo(bx + badgeR * 0.45, by);
+          ctx.stroke();
         }
-        ctx.stroke();
       }
     },
-    [theme, showLabels, selectedNodeId, highlightedNeighbors, searchIds, getAvatar, filteredLinkPairs, expandedNodeIds, expandableNodeIds]
+    [theme, showLabels, selectedNodeId, highlightedNeighbors, searchIds, getAvatar, filteredLinkPairs, expandedNodeIds, overflowCounts]
   );
 
   const paintLink = useCallback(
@@ -409,10 +422,11 @@ export default function Graph2D({
     (node: NodeObject) => {
       const customerNode = buildCustomerNode(node);
 
-      // Detect click on expand/collapse badge
+      // Detect click on expand/collapse/overflow badge
       const isExpanded = expandedNodeIds?.has(node.id) ?? false;
-      const isExpandable = expandableNodeIds?.has(node.id) ?? false;
-      if ((isExpanded || isExpandable) && onBadgeClick) {
+      const overflow = overflowCounts?.get(node.id);
+      const hasOverflow = overflow != null && overflow > 0;
+      if ((isExpanded || hasOverflow) && onBadgeClick) {
         const fg = graphRef.current as ForceGraphMethods | null;
         if (fg) {
           const graphCoords = fg.screen2GraphCoords(lastMouseX, lastMouseY);
@@ -443,7 +457,7 @@ export default function Graph2D({
 
       onNodeClick(customerNode);
     },
-    [onNodeClick, onBadgeClick, expandedNodeIds, expandableNodeIds]
+    [onNodeClick, onBadgeClick, expandedNodeIds, overflowCounts]
   );
 
   return (

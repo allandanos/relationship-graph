@@ -88,12 +88,86 @@ public class BfsService {
         long elapsed = System.currentTimeMillis() - start;
         log.debug("DB-backed BFS complete: {} nodes discovered in {}ms", allVisited.size(), elapsed);
 
+        // Count neighbors for boundary nodes (last BFS level)
+        Map<String, Integer> boundaryNeighborCounts = Collections.emptyMap();
+        if (!currentLevel.isEmpty()) {
+            boundaryNeighborCounts = countNeighbors(currentLevel, allowedTypes, includeJointHolders);
+        }
+
         return BfsResult.builder()
                 .nodeDegrees(nodeDegrees)
                 .childrenOf(childrenOf)
                 .parentOf(parentOf)
                 .allVisited(allVisited)
+                .boundaryNeighborCounts(boundaryNeighborCounts)
                 .build();
+    }
+
+    private Map<String, Integer> countNeighbors(Set<String> nodeIds, Set<CounterPartyType> allowedTypes, boolean includeJointHolders) {
+        Map<String, Integer> counts = new HashMap<>();
+        List<String> idList = new ArrayList<>(nodeIds);
+
+        for (int i = 0; i < idList.size(); i += ORACLE_IN_LIMIT) {
+            List<String> batch = idList.subList(i, Math.min(i + ORACLE_IN_LIMIT, idList.size()));
+            countDirectRelationships(batch, allowedTypes, counts);
+        }
+
+        if (includeJointHolders) {
+            for (int i = 0; i < idList.size(); i += ORACLE_IN_LIMIT) {
+                List<String> batch = idList.subList(i, Math.min(i + ORACLE_IN_LIMIT, idList.size()));
+                countJointHolders(batch, counts);
+            }
+        }
+
+        return counts;
+    }
+
+    private void countDirectRelationships(List<String> batch, Set<CounterPartyType> allowedTypes,
+                                           Map<String, Integer> counts) {
+        if (allowedTypes != null && allowedTypes.isEmpty()) {
+            return;
+        }
+
+        MapSqlParameterSource params = new MapSqlParameterSource("ids", batch);
+        String typeFilter = "";
+        if (allowedTypes != null && !allowedTypes.isEmpty()) {
+            params.addValue("types", allowedTypes.stream().map(Enum::name).collect(Collectors.toList()));
+            typeFilter = " AND RELATED_PARTY_TYPE IN (:types)";
+        }
+
+        // Forward count: customerNumber -> neighbors
+        String forwardSql = "SELECT CUSTOMER_NUMBER, COUNT(*) FROM " + schemaPrefix
+                + "MB_RELATED_PARTIES WHERE STATUS = 'ACTIVE' AND CUSTOMER_NUMBER IN (:ids)" + typeFilter
+                + " GROUP BY CUSTOMER_NUMBER";
+        namedTemplate.query(forwardSql, params, rs -> {
+            counts.merge(rs.getString(1), rs.getInt(2), Integer::sum);
+        });
+
+        // Reverse count: relatedPartyNumber -> neighbors
+        String reverseSql = "SELECT RELATED_PARTY_NUMBER, COUNT(*) FROM " + schemaPrefix
+                + "MB_RELATED_PARTIES WHERE STATUS = 'ACTIVE' AND RELATED_PARTY_NUMBER IN (:ids)" + typeFilter
+                + " GROUP BY RELATED_PARTY_NUMBER";
+        namedTemplate.query(reverseSql, params, rs -> {
+            counts.merge(rs.getString(1), rs.getInt(2), Integer::sum);
+        });
+    }
+
+    private void countJointHolders(List<String> batch, Map<String, Integer> counts) {
+        MapSqlParameterSource params = new MapSqlParameterSource("ids", batch);
+
+        String sql = "SELECT car1.CUSTOMER_NUMBER, COUNT(DISTINCT car2.CUSTOMER_NUMBER) FROM "
+                + schemaPrefix + "MB_CUSTOMER_ACCOUNT_RELATIONSHIP car1 JOIN "
+                + schemaPrefix + "MB_CUSTOMER_ACCOUNT_RELATIONSHIP car2"
+                + " ON car1.ACCOUNT_NUMBER = car2.ACCOUNT_NUMBER"
+                + " WHERE car1.CUSTOMER_NUMBER IN (:ids)"
+                + " AND car1.JOIN_HOLDER_TYPE IS NOT NULL AND car1.STATUS = 'ACTIVE'"
+                + " AND car2.JOIN_HOLDER_TYPE IS NOT NULL AND car2.STATUS = 'ACTIVE'"
+                + " AND car2.CUSTOMER_NUMBER <> car1.CUSTOMER_NUMBER"
+                + " GROUP BY car1.CUSTOMER_NUMBER";
+
+        namedTemplate.query(sql, params, rs -> {
+            counts.merge(rs.getString(1), rs.getInt(2), Integer::sum);
+        });
     }
 
     private Map<String, List<String>> fetchNeighbors(Set<String> nodeIds, Set<CounterPartyType> allowedTypes, boolean includeJointHolders) {
