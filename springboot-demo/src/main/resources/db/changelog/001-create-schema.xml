@@ -4,7 +4,7 @@
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
                    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
 
-    <!-- Retail Customer -->
+    <!-- Retail Customer (MB_CUSTOMER_MASTER) — full RetailCustomer entity column set -->
     <changeSet id="001-1" author="system">
         <createTable tableName="MB_CUSTOMER_MASTER">
             <column name="CUSTOMER_NUMBER" type="VARCHAR2(50)">
@@ -14,32 +14,130 @@
             <column name="FIRST_NAME" type="VARCHAR2(100)"/>
             <column name="MIDDLE_NAME" type="VARCHAR2(100)"/>
             <column name="LAST_NAME" type="VARCHAR2(100)"/>
-            <column name="EMAIL" type="VARCHAR2(50)"/>
-            <column name="MOBILE_NUMBER" type="VARCHAR2(50)"/>
-            <column name="TIN_ID" type="VARCHAR2(50)"/>
+            <column name="FIRST_NAME_VERIFIED" type="VARCHAR2(10)"/>
+            <column name="MIDDLE_NAME_VERIFIED" type="VARCHAR2(10)"/>
+            <column name="LAST_NAME_VERIFIED" type="VARCHAR2(10)"/>
+            <column name="MOTHER_FIRST_NAME" type="VARCHAR2(100)"/>
+            <column name="MOTHER_MIDDLE_NAME" type="VARCHAR2(100)"/>
+            <column name="MOTHER_LAST_NAME" type="VARCHAR2(100)"/>
             <column name="BIRTH_DATE" type="DATE"/>
+            <column name="BIRTH_DATE_VERIFIED" type="VARCHAR2(10)"/>
+            <column name="BIRTH_CITY" type="VARCHAR2(100)"/>
+            <column name="BIRTH_CITY_VERIFIED" type="VARCHAR2(10)"/>
+            <column name="BIRTH_COUNTRY" type="VARCHAR2(100)"/>
+            <column name="BIRTH_PROVINCE" type="VARCHAR2(50)"/>
             <column name="NATIONALITY" type="VARCHAR2(100)"/>
+            <column name="NATIONALITY_VERIFIED" type="VARCHAR2(10)"/>
             <column name="SEX" type="VARCHAR2(10)"/>
             <column name="CIVIL_STATUS" type="VARCHAR2(20)"/>
+            <column name="RESIDENCY_STATUS" type="VARCHAR2(50)"/>
+            <column name="SPOUSE_FIRST_NAME" type="VARCHAR2(50)"/>
+            <column name="SPOUSE_MIDDLE_NAME" type="VARCHAR2(50)"/>
+            <column name="SPOUSE_LAST_NAME" type="VARCHAR2(50)"/>
             <column name="JOB_TITLE" type="VARCHAR2(50)"/>
             <column name="NAME_OF_EMPLOYER" type="VARCHAR2(50)"/>
+            <column name="MOBILE_NUMBER" type="VARCHAR2(50)"/>
+            <column name="MOBILE_NUMBER_VERIFIED" type="VARCHAR2(10)"/>
             <column name="ADDRESS_LINE_1" type="VARCHAR2(100)"/>
+            <column name="ADDRESS_LINE_1_VERIFIED" type="VARCHAR2(10)"/>
             <column name="ADDRESS_LINE_2" type="VARCHAR2(100)"/>
-            <column name="CITY_TEXT" type="VARCHAR2(30)"/>
-            <column name="PROVINCE_DISTRICT_TEXT" type="VARCHAR2(30)"/>
-            <column name="ZIP_CODE" type="VARCHAR2(100)"/>
+            <column name="ADDRESS_LINE_2_VERIFIED" type="VARCHAR2(10)"/>
             <column name="COUNTRY" type="VARCHAR2(100)"/>
-            <column name="CUSTOMER_STATUS" type="VARCHAR2(50)"/>
+            <column name="COUNTRY_VERIFIED" type="VARCHAR2(10)"/>
+            <column name="ZIP_CODE" type="VARCHAR2(100)"/>
+            <column name="TIN_ID" type="VARCHAR2(50)"/>
+            <column name="CUSTOMER_NO_FIN" type="VARCHAR2(50)"/>
+            <column name="PEP_LN_NEGATIVE_CHECK" type="VARCHAR2(50)"/>
+            <column name="PEP_NEGATIVE_CHECK_CODE" type="VARCHAR2(50)"/>
+            <column name="FATCA_IS_US_PERSON" type="VARCHAR2(1)"/>
+            <column name="FATCA_IS_US_FUND_TRANSFER_INSTRUCTION" type="VARCHAR2(1)"/>
+            <column name="FATCA_CITY" type="VARCHAR2(100)"/>
+            <column name="FATCA_PROVINCE" type="VARCHAR2(100)"/>
+            <column name="FATCA_COUNTRY" type="VARCHAR2(100)"/>
+            <column name="FATCA_ZIP" type="VARCHAR2(20)"/>
+            <column name="FATCA_TIN" type="VARCHAR2(20)"/>
+            <column name="FATCA_US_VISIT_IN_3YRS" type="VARCHAR2(1)"/>
+            <column name="FATCA_POWER_OF_ATTORNEY" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_SALARY" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_ALLOWANCE" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_DONATION" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_PENSION" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_SALESOFASSET" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_WINNINGS" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_INTEREST" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_BUSINESS" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_REMITTANCE" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_OTHERS" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_OTHERS_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_SALARY_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_ALLOWANCE_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_DONATION_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_PENSION_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_SALESOFASSET_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_WINNINGS_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_INTEREST_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_BUSINESS_INDUSTRY" type="VARCHAR2(100)"/>
+            <column name="SOURCE_OF_WEALTH_REMITTANCE_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="PEP_IS_GOV_MEMBER_ASSOC" type="VARCHAR2(10)"/>
+            <column name="PEP_IS_PUBLIC_POSITION" type="VARCHAR2(10)"/>
+            <column name="PEP_GOV_OFFICE" type="VARCHAR2(50)"/>
+            <column name="PEP_GOV_OFFICE_POSITION" type="VARCHAR2(50)"/>
+            <column name="PEP_IS_FAMILY_PROMINENT_PUBLIC_POSITION" type="VARCHAR2(10)"/>
+            <column name="PEP_FAMILY_NAME" type="VARCHAR2(50)"/>
+            <column name="PEP_FAMILY_GOV_OFFICE" type="VARCHAR2(50)"/>
+            <column name="PEP_FAMILY_GOV_POSITION" type="VARCHAR2(50)"/>
+            <column name="PEP_IS_CLOSE_ASSOC_PROMINENT_POSITION" type="VARCHAR2(10)"/>
+            <column name="PEP_ASSOC_NAME" type="VARCHAR2(50)"/>
+            <column name="PEP_ASSOC_GOV_OFFICE" type="VARCHAR2(50)"/>
+            <column name="PEP_ASSOC_GOV_POSITION" type="VARCHAR2(50)"/>
+            <column name="PEP_IS_AFFILIATED_WITH_METROBANK" type="VARCHAR2(10)"/>
+            <column name="PEP_TYPEOF_RELATED_PARTY" type="VARCHAR2(50)"/>
+            <column name="PEP_LN_NEGATIVE_CHECK_DATE" type="DATE"/>
+            <column name="PEP_RISK_CLASS" type="VARCHAR2(50)"/>
+            <column name="FATCA_US_INDICIA_CLASS" type="VARCHAR2(50)"/>
+            <column name="FATCA_ADDRESS_LINE1" type="VARCHAR2(50)"/>
+            <column name="FATCA_ADDRESS_LINE2" type="VARCHAR2(50)"/>
+            <column name="FATCA_BANK_NAME" type="VARCHAR2(100)"/>
+            <column name="DATE_OF_CONSENT" type="DATE"/>
+            <column name="EMAIL" type="VARCHAR2(50)"/>
+            <column name="EMAIL_VERIFIED" type="VARCHAR2(1)"/>
+            <column name="LANDLINE_FAX" type="VARCHAR2(25)"/>
+            <column name="OTP_CODE" type="VARCHAR2(10)"/>
+            <column name="OTP_DEVICE" type="VARCHAR2(30)"/>
+            <column name="CUSTOMER_PHOTO" type="CLOB"/>
+            <column name="CUSTOMER_PHOTO_ORIGINAL" type="CLOB"/>
+            <column name="CITY_TEXT" type="VARCHAR2(30)"/>
+            <column name="CITY_TEXT_VERIFIED" type="VARCHAR2(1)"/>
+            <column name="PROVINCE_DISTRICT_TEXT" type="VARCHAR2(30)"/>
+            <column name="PROVINCE_DISTRICT_TEXT_VERIFIED" type="VARCHAR2(1)"/>
+            <column name="ADDRESS_ID_FIN" type="VARCHAR2(30)"/>
+            <column name="CUSTOMER_SIGNATURE_ID" type="VARCHAR2(19)"/>
+            <column name="SM_CUST_SOURCE" type="VARCHAR2(50)"/>
+            <column name="SM_CUST_SEGMENT" type="VARCHAR2(50)"/>
+            <column name="SUB_SEGMENT" type="VARCHAR2(50)"/>
+            <column name="CUSTOMER_PROFILE" type="VARCHAR2(50)"/>
+            <column name="MARKETING_PROFILE" type="VARCHAR2(100)"/>
+            <column name="RELATIONSHIP_MANAGER" type="VARCHAR2(255)"/>
             <column name="STATUS" type="VARCHAR2(30)"/>
-            <column name="WITH_BENEFICIAL_OWNER" type="VARCHAR2(1)"/>
+            <column name="LAST_UPDATE_DATE" type="DATE"/>
+            <column name="NEXT_UPDATING_DATE" type="DATE"/>
+            <column name="CIUN_DATE" type="DATE"/>
+            <column name="CIUS_DATE" type="DATE"/>
+            <column name="NEW_SM_CUST_SEGMENT" type="VARCHAR2(50)"/>
             <column name="WITH_AUTHORIZED_REP" type="VARCHAR2(1)"/>
+            <column name="WITH_BENEFICIAL_OWNER" type="VARCHAR2(1)"/>
             <column name="WITH_AUTHORIZED_ASIG" type="VARCHAR2(1)"/>
+            <column name="METHOD_OF_CONSENT" type="VARCHAR2(50)"/>
+            <column name="HAS_CONSENT" type="VARCHAR2(50)"/>
+            <column name="VERSION_OF_CONSENT" type="VARCHAR2(50)"/>
+            <column name="CUSTOMER_STATUS" type="VARCHAR2(50)"/>
+            <column name="CIUN_BRANCH" type="VARCHAR2(110)"/>
             <column name="CREATED_DATE" type="TIMESTAMP"/>
             <column name="MODIFIED_DATE" type="TIMESTAMP"/>
         </createTable>
     </changeSet>
 
-    <!-- Corporate Customer -->
+    <!-- Corporate Customer (MB_COMMERCIAL_MASTER) — full CorporateCustomer entity column set -->
     <changeSet id="001-2" author="system">
         <createTable tableName="MB_COMMERCIAL_MASTER">
             <column name="CUSTOMER_NUMBER" type="VARCHAR2(50)">
@@ -47,22 +145,91 @@
             </column>
             <column name="BRANCH_CODE" type="VARCHAR2(50)"/>
             <column name="COMMERCIAL_NAME" type="VARCHAR2(120)"/>
+            <column name="CORPORATE_NAME_VERIFIED" type="VARCHAR2(50)"/>
             <column name="TIN" type="VARCHAR2(50)"/>
+            <column name="TIN_VERIFIED" type="VARCHAR2(50)"/>
             <column name="REGISTERED_DATE" type="DATE"/>
+            <column name="REGISTERED_DATE_VERIFIED" type="VARCHAR2(50)"/>
             <column name="COUNTRY_REGISTERED" type="VARCHAR2(50)"/>
+            <column name="CUSTOMER_NO_FIN" type="VARCHAR2(50)"/>
             <column name="SEC_REGISTRATION" type="VARCHAR2(50)"/>
+            <column name="SEC_REGISTRATION_VERIFY" type="VARCHAR2(50)"/>
+            <column name="SOURCE_OF_WEALTH_SALARY" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_SALARY_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_ALLOWANCE" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_ALLOWANCE_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_DONATION" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_DONATION_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_PENSION" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_PENSION_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_SALESOFASSET" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_SALESOFASSET_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_WINNINGS" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_WINNINGS_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_INTEREST" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_INTEREST_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_BUSINESS" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_BUSINESS_INDUSTRY" type="VARCHAR2(100)"/>
+            <column name="SOURCE_OF_WEALTH_REMITTANCE" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_REMITTANCE_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_OTHERS" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_OTHERS_INDUSTRY" type="VARCHAR2(30)"/>
             <column name="NATURE_BUSINESS" type="VARCHAR2(50)"/>
             <column name="BUSINESS_SIZE" type="VARCHAR2(50)"/>
-            <column name="CUSTOMER_STATUS" type="VARCHAR2(50)"/>
-            <column name="WITH_BENEFICIAL_OWNER" type="VARCHAR2(1)"/>
-            <column name="WITH_AUTHORIZED_REP" type="VARCHAR2(1)"/>
+            <column name="PEP_RISK_CLASS" type="VARCHAR2(50)"/>
+            <column name="L1_RISK_INDUSTRY_CLASSIFICATION" type="VARCHAR2(50)"/>
+            <column name="L2_RISK_INDUSTRY_CLASSIFICATION" type="VARCHAR2(50)"/>
+            <column name="L3_RISK_INDUSTRY_CLASSIFICATION" type="VARCHAR2(50)"/>
+            <column name="PSIC_CLASS" type="VARCHAR2(50)"/>
+            <column name="GENERAL_CLASSIFICATION" type="VARCHAR2(50)"/>
+            <column name="FATCA_IS_US_FUND_TRANSFER_INSTRUCTION" type="VARCHAR2(1)"/>
+            <column name="GLOBAL_INTERMEDIARY_ID" type="VARCHAR2(50)"/>
+            <column name="FINANCIAL_FOREIGN_ENTITY" type="VARCHAR2(1)"/>
+            <column name="PASSIVE_ACTIVE_NFFE" type="VARCHAR2(1)"/>
+            <column name="PARTICIPATING_FFE" type="VARCHAR2(1)"/>
+            <column name="PEP_LN_NEGATIVE_CHECK" type="VARCHAR2(50)"/>
+            <column name="PEP_LN_NEGATIVE_CHECK_DATE" type="DATE"/>
+            <column name="PEP_NEGATIVE_CHECK_CODE" type="VARCHAR2(50)"/>
+            <column name="PEP_IS_GOV_MEMBER_ASSOC" type="VARCHAR2(1)"/>
+            <column name="PEP_IS_PUBLIC_POSITION" type="VARCHAR2(1)"/>
+            <column name="PEP_PUBLIC_NAME" type="VARCHAR2(50)"/>
+            <column name="PEP_PUBLIC_POSITION" type="VARCHAR2(50)"/>
+            <column name="PEP_IS_FAMILY_PROMINENT_PUBLIC_POSITION" type="VARCHAR2(1)"/>
+            <column name="PEP_FAMILY_PROMINENT_PUBLIC_NAME" type="VARCHAR2(50)"/>
+            <column name="PEP_FAMILY_PROMINENT_PUBLIC_POSITION" type="VARCHAR2(50)"/>
+            <column name="PEP_IS_JOINT_BENE_OWNERSHIP" type="VARCHAR2(1)"/>
+            <column name="PEP_JOINT_BENE_OWNERSHIP_NAME" type="VARCHAR2(50)"/>
+            <column name="PEP_JOINT_BENE_OWNERSHIP_POSITION" type="VARCHAR2(50)"/>
+            <column name="PEP_IS_US_OWN" type="VARCHAR2(1)"/>
+            <column name="PEP_IS_AFFILIATED_WITH_METROBANK" type="VARCHAR2(1)"/>
+            <column name="PEP_TYPEOF_RELATED_PARTY" type="VARCHAR2(50)"/>
+            <column name="SM_CUST_SOURCE" type="VARCHAR2(100)"/>
+            <column name="SM_CUST_SEGMENT" type="VARCHAR2(100)"/>
+            <column name="CUSTOMER_SUB_SEGMENT" type="VARCHAR2(100)"/>
+            <column name="CUSTOMER_PROFILE" type="VARCHAR2(100)"/>
+            <column name="APA_GROUP" type="VARCHAR2(100)"/>
+            <column name="MARKETING_PROFILE" type="VARCHAR2(100)"/>
+            <column name="CUSTOMER_CATEGORY" type="VARCHAR2(50)"/>
             <column name="WITH_AUTHORIZED_ASIG" type="VARCHAR2(1)"/>
+            <column name="WITH_AUTHORIZED_REP" type="VARCHAR2(1)"/>
+            <column name="WITH_BENEFICIAL_OWNER" type="VARCHAR2(1)"/>
+            <column name="DATE_OF_CONSENT" type="DATE"/>
+            <column name="METHOD_OF_CONSENT" type="VARCHAR2(50)"/>
+            <column name="HAS_CONSENT" type="VARCHAR2(50)"/>
+            <column name="VERSION_OF_CONSENT" type="VARCHAR2(50)"/>
+            <column name="CUSTOMER_STATUS" type="VARCHAR2(50)"/>
+            <column name="CIUN_STATUS" type="VARCHAR2(50)"/>
+            <column name="CIUN_LAST_UPDATE_DATE" type="DATE"/>
+            <column name="CIUN_NEXT_UPDATING_DATE" type="DATE"/>
+            <column name="CIUN_DATE" type="DATE"/>
+            <column name="CIUN_BRANCH" type="VARCHAR2(100)"/>
+            <column name="PARTICULARS" type="VARCHAR2(255)"/>
             <column name="CREATED_DATE" type="TIMESTAMP"/>
             <column name="MODIFIED_DATE" type="TIMESTAMP"/>
         </createTable>
     </changeSet>
 
-    <!-- Non-Depositor Retail Customer (mirrors MB_CUSTOMER_MASTER personal fields) -->
+    <!-- Non-Depositor Retail Customer (MB_CUSTOMER_NONDEPOSITOR_MASTER) — full NonDepositorRetailCustomer entity column set -->
     <changeSet id="001-3" author="system">
         <createTable tableName="MB_CUSTOMER_NONDEPOSITOR_MASTER">
             <column name="CUSTOMER_NUMBER" type="VARCHAR2(50)">
@@ -72,27 +239,130 @@
             <column name="FIRST_NAME" type="VARCHAR2(100)"/>
             <column name="MIDDLE_NAME" type="VARCHAR2(100)"/>
             <column name="LAST_NAME" type="VARCHAR2(100)"/>
-            <column name="EMAIL" type="VARCHAR2(50)"/>
-            <column name="MOBILE_NUMBER" type="VARCHAR2(50)"/>
-            <column name="TIN_ID" type="VARCHAR2(50)"/>
+            <column name="FIRST_NAME_VERIFIED" type="VARCHAR2(10)"/>
+            <column name="MIDDLE_NAME_VERIFIED" type="VARCHAR2(10)"/>
+            <column name="LAST_NAME_VERIFIED" type="VARCHAR2(10)"/>
+            <column name="MOTHER_FIRST_NAME" type="VARCHAR2(100)"/>
+            <column name="MOTHER_MIDDLE_NAME" type="VARCHAR2(100)"/>
+            <column name="MOTHER_LAST_NAME" type="VARCHAR2(100)"/>
             <column name="BIRTH_DATE" type="DATE"/>
+            <column name="BIRTH_DATE_VERIFIED" type="VARCHAR2(10)"/>
+            <column name="BIRTH_CITY" type="VARCHAR2(100)"/>
+            <column name="BIRTH_CITY_VERIFIED" type="VARCHAR2(10)"/>
+            <column name="BIRTH_COUNTRY" type="VARCHAR2(100)"/>
+            <column name="BIRTH_PROVINCE" type="VARCHAR2(50)"/>
             <column name="NATIONALITY" type="VARCHAR2(100)"/>
+            <column name="NATIONALITY_VERIFIED" type="VARCHAR2(10)"/>
             <column name="SEX" type="VARCHAR2(10)"/>
             <column name="CIVIL_STATUS" type="VARCHAR2(20)"/>
+            <column name="RESIDENCY_STATUS" type="VARCHAR2(50)"/>
+            <column name="SPOUSE_FIRST_NAME" type="VARCHAR2(50)"/>
+            <column name="SPOUSE_MIDDLE_NAME" type="VARCHAR2(50)"/>
+            <column name="SPOUSE_LAST_NAME" type="VARCHAR2(50)"/>
             <column name="JOB_TITLE" type="VARCHAR2(50)"/>
+            <column name="NAME_OF_EMPLOYER" type="VARCHAR2(50)"/>
+            <column name="MOBILE_NUMBER" type="VARCHAR2(50)"/>
+            <column name="MOBILE_NUMBER_VERIFIED" type="VARCHAR2(10)"/>
             <column name="ADDRESS_LINE_1" type="VARCHAR2(100)"/>
+            <column name="ADDRESS_LINE_1_VERIFIED" type="VARCHAR2(10)"/>
             <column name="ADDRESS_LINE_2" type="VARCHAR2(100)"/>
+            <column name="ADDRESS_LINE_2_VERIFIED" type="VARCHAR2(10)"/>
+            <column name="COUNTRY" type="VARCHAR2(100)"/>
+            <column name="COUNTRY_VERIFIED" type="VARCHAR2(10)"/>
+            <column name="ZIP_CODE" type="VARCHAR2(100)"/>
+            <column name="TIN_ID" type="VARCHAR2(50)"/>
+            <column name="CUSTOMER_NO_FIN" type="VARCHAR2(50)"/>
+            <column name="PEP_LN_NEGATIVE_CHECK" type="VARCHAR2(50)"/>
+            <column name="PEP_NEGATIVE_CHECK_CODE" type="VARCHAR2(50)"/>
+            <column name="FATCA_IS_US_PERSON" type="VARCHAR2(1)"/>
+            <column name="FATCA_IS_US_FUND_TRANSFER_INSTRUCTION" type="VARCHAR2(1)"/>
+            <column name="FATCA_CITY" type="VARCHAR2(100)"/>
+            <column name="FATCA_PROVINCE" type="VARCHAR2(100)"/>
+            <column name="FATCA_COUNTRY" type="VARCHAR2(100)"/>
+            <column name="FATCA_ZIP" type="VARCHAR2(20)"/>
+            <column name="FATCA_TIN" type="VARCHAR2(20)"/>
+            <column name="FATCA_US_VISIT_IN_3YRS" type="VARCHAR2(1)"/>
+            <column name="FATCA_POWER_OF_ATTORNEY" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_SALARY" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_ALLOWANCE" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_DONATION" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_PENSION" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_SALESOFASSET" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_WINNINGS" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_INTEREST" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_BUSINESS" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_REMITTANCE" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_OTHERS" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_OTHERS_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_SALARY_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_ALLOWANCE_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_DONATION_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_PENSION_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_SALESOFASSET_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_WINNINGS_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_INTEREST_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_BUSINESS_INDUSTRY" type="VARCHAR2(100)"/>
+            <column name="SOURCE_OF_WEALTH_REMITTANCE_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="PEP_IS_GOV_MEMBER_ASSOC" type="VARCHAR2(10)"/>
+            <column name="PEP_IS_PUBLIC_POSITION" type="VARCHAR2(10)"/>
+            <column name="PEP_GOV_OFFICE" type="VARCHAR2(50)"/>
+            <column name="PEP_GOV_OFFICE_POSITION" type="VARCHAR2(50)"/>
+            <column name="PEP_IS_FAMILY_PROMINENT_PUBLIC_POSITION" type="VARCHAR2(10)"/>
+            <column name="PEP_FAMILY_NAME" type="VARCHAR2(50)"/>
+            <column name="PEP_FAMILY_GOV_OFFICE" type="VARCHAR2(50)"/>
+            <column name="PEP_FAMILY_GOV_POSITION" type="VARCHAR2(50)"/>
+            <column name="PEP_IS_CLOSE_ASSOC_PROMINENT_POSITION" type="VARCHAR2(10)"/>
+            <column name="PEP_ASSOC_NAME" type="VARCHAR2(50)"/>
+            <column name="PEP_ASSOC_GOV_OFFICE" type="VARCHAR2(50)"/>
+            <column name="PEP_ASSOC_GOV_POSITION" type="VARCHAR2(50)"/>
+            <column name="PEP_IS_AFFILIATED_WITH_METROBANK" type="VARCHAR2(10)"/>
+            <column name="PEP_TYPEOF_RELATED_PARTY" type="VARCHAR2(50)"/>
+            <column name="PEP_LN_NEGATIVE_CHECK_DATE" type="DATE"/>
+            <column name="PEP_RISK_CLASS" type="VARCHAR2(50)"/>
+            <column name="FATCA_US_INDICIA_CLASS" type="VARCHAR2(50)"/>
+            <column name="FATCA_ADDRESS_LINE1" type="VARCHAR2(50)"/>
+            <column name="FATCA_ADDRESS_LINE2" type="VARCHAR2(50)"/>
+            <column name="FATCA_BANK_NAME" type="VARCHAR2(100)"/>
+            <column name="DATE_OF_CONSENT" type="DATE"/>
+            <column name="EMAIL" type="VARCHAR2(50)"/>
+            <column name="EMAIL_VERIFIED" type="VARCHAR2(1)"/>
+            <column name="LANDLINE_FAX" type="VARCHAR2(25)"/>
+            <column name="OTP_CODE" type="VARCHAR2(10)"/>
+            <column name="OTP_DEVICE" type="VARCHAR2(30)"/>
+            <column name="CUSTOMER_PHOTO" type="CLOB"/>
+            <column name="CUSTOMER_PHOTO_ORIGINAL" type="CLOB"/>
             <column name="CITY_TEXT" type="VARCHAR2(30)"/>
+            <column name="CITY_TEXT_VERIFIED" type="VARCHAR2(1)"/>
             <column name="PROVINCE_DISTRICT_TEXT" type="VARCHAR2(30)"/>
-            <column name="ZIP_CODE" type="VARCHAR2(10)"/>
-            <column name="COUNTRY" type="VARCHAR2(30)"/>
+            <column name="PROVINCE_DISTRICT_TEXT_VERIFIED" type="VARCHAR2(1)"/>
+            <column name="ADDRESS_ID_FIN" type="VARCHAR2(30)"/>
+            <column name="CUSTOMER_SIGNATURE_ID" type="VARCHAR2(19)"/>
+            <column name="SM_CUST_SOURCE" type="VARCHAR2(50)"/>
+            <column name="SM_CUST_SEGMENT" type="VARCHAR2(50)"/>
+            <column name="SUB_SEGMENT" type="VARCHAR2(50)"/>
+            <column name="CUSTOMER_PROFILE" type="VARCHAR2(50)"/>
+            <column name="MARKETING_PROFILE" type="VARCHAR2(100)"/>
+            <column name="RELATIONSHIP_MANAGER" type="VARCHAR2(255)"/>
             <column name="STATUS" type="VARCHAR2(30)"/>
+            <column name="LAST_UPDATE_DATE" type="DATE"/>
+            <column name="NEXT_UPDATING_DATE" type="DATE"/>
+            <column name="CIUN_DATE" type="DATE"/>
+            <column name="CIUS_DATE" type="DATE"/>
+            <column name="NEW_SM_CUST_SEGMENT" type="VARCHAR2(50)"/>
+            <column name="WITH_AUTHORIZED_REP" type="VARCHAR2(1)"/>
+            <column name="WITH_BENEFICIAL_OWNER" type="VARCHAR2(1)"/>
+            <column name="WITH_AUTHORIZED_ASIG" type="VARCHAR2(1)"/>
+            <column name="METHOD_OF_CONSENT" type="VARCHAR2(50)"/>
+            <column name="HAS_CONSENT" type="VARCHAR2(50)"/>
+            <column name="VERSION_OF_CONSENT" type="VARCHAR2(50)"/>
+            <column name="CUSTOMER_STATUS" type="VARCHAR2(50)"/>
+            <column name="CIUN_BRANCH" type="VARCHAR2(110)"/>
             <column name="CREATED_DATE" type="TIMESTAMP"/>
             <column name="MODIFIED_DATE" type="TIMESTAMP"/>
         </createTable>
     </changeSet>
 
-    <!-- Non-Depositor Corporate Customer (mirrors MB_COMMERCIAL_MASTER corporate fields) -->
+    <!-- Non-Depositor Corporate Customer (MB_COMMERCIAL_NONDEPOSITOR_MASTER) — full NonDepositorCorporateCustomer entity column set -->
     <changeSet id="001-4" author="system">
         <createTable tableName="MB_COMMERCIAL_NONDEPOSITOR_MASTER">
             <column name="CUSTOMER_NUMBER" type="VARCHAR2(50)">
@@ -100,31 +370,168 @@
             </column>
             <column name="BRANCH_CODE" type="VARCHAR2(50)"/>
             <column name="COMMERCIAL_NAME" type="VARCHAR2(120)"/>
+            <column name="CORPORATE_NAME_VERIFIED" type="VARCHAR2(50)"/>
             <column name="TIN" type="VARCHAR2(50)"/>
+            <column name="TIN_VERIFIED" type="VARCHAR2(50)"/>
             <column name="REGISTERED_DATE" type="DATE"/>
+            <column name="REGISTERED_DATE_VERIFIED" type="VARCHAR2(50)"/>
             <column name="COUNTRY_REGISTERED" type="VARCHAR2(50)"/>
+            <column name="CUSTOMER_NO_FIN" type="VARCHAR2(50)"/>
             <column name="SEC_REGISTRATION" type="VARCHAR2(50)"/>
+            <column name="SEC_REGISTRATION_VERIFY" type="VARCHAR2(50)"/>
+            <column name="SOURCE_OF_WEALTH_SALARY" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_SALARY_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_ALLOWANCE" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_ALLOWANCE_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_DONATION" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_DONATION_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_PENSION" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_PENSION_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_SALESOFASSET" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_SALESOFASSET_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_WINNINGS" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_WINNINGS_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_INTEREST" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_INTEREST_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_BUSINESS" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_BUSINESS_INDUSTRY" type="VARCHAR2(100)"/>
+            <column name="SOURCE_OF_WEALTH_REMITTANCE" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_REMITTANCE_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_OTHERS" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_OTHERS_INDUSTRY" type="VARCHAR2(30)"/>
             <column name="NATURE_BUSINESS" type="VARCHAR2(50)"/>
-            <column name="STATUS" type="VARCHAR2(30)"/>
+            <column name="BUSINESS_SIZE" type="VARCHAR2(50)"/>
+            <column name="PEP_RISK_CLASS" type="VARCHAR2(50)"/>
+            <column name="L1_RISK_INDUSTRY_CLASSIFICATION" type="VARCHAR2(50)"/>
+            <column name="L2_RISK_INDUSTRY_CLASSIFICATION" type="VARCHAR2(50)"/>
+            <column name="L3_RISK_INDUSTRY_CLASSIFICATION" type="VARCHAR2(50)"/>
+            <column name="PSIC_CLASS" type="VARCHAR2(50)"/>
+            <column name="GENERAL_CLASSIFICATION" type="VARCHAR2(50)"/>
+            <column name="FATCA_IS_US_FUND_TRANSFER_INSTRUCTION" type="VARCHAR2(1)"/>
+            <column name="GLOBAL_INTERMEDIARY_ID" type="VARCHAR2(50)"/>
+            <column name="FINANCIAL_FOREIGN_ENTITY" type="VARCHAR2(1)"/>
+            <column name="PASSIVE_ACTIVE_NFFE" type="VARCHAR2(1)"/>
+            <column name="PARTICIPATING_FFE" type="VARCHAR2(1)"/>
+            <column name="PEP_LN_NEGATIVE_CHECK" type="VARCHAR2(50)"/>
+            <column name="PEP_LN_NEGATIVE_CHECK_DATE" type="DATE"/>
+            <column name="PEP_NEGATIVE_CHECK_CODE" type="VARCHAR2(50)"/>
+            <column name="PEP_IS_GOV_MEMBER_ASSOC" type="VARCHAR2(1)"/>
+            <column name="PEP_IS_PUBLIC_POSITION" type="VARCHAR2(1)"/>
+            <column name="PEP_PUBLIC_NAME" type="VARCHAR2(50)"/>
+            <column name="PEP_PUBLIC_POSITION" type="VARCHAR2(50)"/>
+            <column name="PEP_IS_FAMILY_PROMINENT_PUBLIC_POSITION" type="VARCHAR2(1)"/>
+            <column name="PEP_FAMILY_PROMINENT_PUBLIC_NAME" type="VARCHAR2(50)"/>
+            <column name="PEP_FAMILY_PROMINENT_PUBLIC_POSITION" type="VARCHAR2(50)"/>
+            <column name="PEP_IS_JOINT_BENE_OWNERSHIP" type="VARCHAR2(1)"/>
+            <column name="PEP_JOINT_BENE_OWNERSHIP_NAME" type="VARCHAR2(50)"/>
+            <column name="PEP_JOINT_BENE_OWNERSHIP_POSITION" type="VARCHAR2(50)"/>
+            <column name="PEP_IS_US_OWN" type="VARCHAR2(1)"/>
+            <column name="PEP_IS_AFFILIATED_WITH_METROBANK" type="VARCHAR2(1)"/>
+            <column name="PEP_TYPEOF_RELATED_PARTY" type="VARCHAR2(50)"/>
+            <column name="SM_CUST_SOURCE" type="VARCHAR2(100)"/>
+            <column name="SM_CUST_SEGMENT" type="VARCHAR2(100)"/>
+            <column name="CUSTOMER_SUB_SEGMENT" type="VARCHAR2(100)"/>
+            <column name="CUSTOMER_PROFILE" type="VARCHAR2(100)"/>
+            <column name="APA_GROUP" type="VARCHAR2(100)"/>
+            <column name="MARKETING_PROFILE" type="VARCHAR2(100)"/>
+            <column name="CUSTOMER_CATEGORY" type="VARCHAR2(50)"/>
+            <column name="WITH_AUTHORIZED_ASIG" type="VARCHAR2(1)"/>
+            <column name="WITH_AUTHORIZED_REP" type="VARCHAR2(1)"/>
+            <column name="WITH_BENEFICIAL_OWNER" type="VARCHAR2(1)"/>
+            <column name="DATE_OF_CONSENT" type="DATE"/>
+            <column name="METHOD_OF_CONSENT" type="VARCHAR2(50)"/>
+            <column name="HAS_CONSENT" type="VARCHAR2(50)"/>
+            <column name="VERSION_OF_CONSENT" type="VARCHAR2(50)"/>
+            <column name="CUSTOMER_STATUS" type="VARCHAR2(50)"/>
+            <column name="CIUN_STATUS" type="VARCHAR2(50)"/>
+            <column name="CIUN_LAST_UPDATE_DATE" type="DATE"/>
+            <column name="CIUN_NEXT_UPDATING_DATE" type="DATE"/>
+            <column name="CIUN_DATE" type="DATE"/>
+            <column name="CIUN_BRANCH" type="VARCHAR2(100)"/>
+            <column name="PARTICULARS" type="VARCHAR2(255)"/>
             <column name="CREATED_DATE" type="TIMESTAMP"/>
             <column name="MODIFIED_DATE" type="TIMESTAMP"/>
         </createTable>
     </changeSet>
 
-    <!-- Simplified RelatedParty (join table + relationship metadata) -->
+    <!-- RelatedParty (MB_RELATED_PARTIES) — full RelatedParty entity column set -->
     <changeSet id="001-5" author="system">
         <createTable tableName="MB_RELATED_PARTIES">
-            <column name="CUSTOMER_NUMBER" type="VARCHAR2(50)">
+            <column name="CUSTOMER_NUMBER" type="VARCHAR2(19)">
                 <constraints nullable="false"/>
             </column>
-            <column name="RELATED_PARTY_NUMBER" type="VARCHAR2(50)">
+            <column name="RELATED_PARTY_NUMBER" type="VARCHAR2(19)">
                 <constraints nullable="false"/>
             </column>
             <column name="RELATED_PARTY_TYPE" type="VARCHAR2(20)">
                 <constraints nullable="false"/>
             </column>
             <column name="RELATED_PARTY_CUSTOMER_TYPE" type="VARCHAR2(30)"/>
+            <column name="FIRST_NAME" type="VARCHAR2(30)"/>
+            <column name="MIDDLE_NAME" type="VARCHAR2(30)"/>
+            <column name="LAST_NAME" type="VARCHAR2(30)"/>
+            <column name="COMMERCIAL_NAME" type="VARCHAR2(120)"/>
+            <column name="BIRTH_DATE" type="DATE"/>
+            <column name="SEX" type="VARCHAR2(6)"/>
+            <column name="NATIONALITY" type="VARCHAR2(20)"/>
+            <column name="RESIDENCY_STATUS" type="VARCHAR2(20)"/>
+            <column name="BIRTH_CITY" type="VARCHAR2(30)"/>
+            <column name="BIRTH_COUNTRY" type="VARCHAR2(30)"/>
+            <column name="MOTHER_FIRST_NAME" type="VARCHAR2(30)"/>
+            <column name="MOTHER_LAST_NAME" type="VARCHAR2(30)"/>
+            <column name="MOTHER_MIDDLE_NAME" type="VARCHAR2(30)"/>
+            <column name="TIN_ID" type="VARCHAR2(20)"/>
+            <column name="PASSPORT_NUMBER" type="VARCHAR2(30)"/>
+            <column name="PASSPORT_COUNTRY" type="VARCHAR2(30)"/>
+            <column name="CIVIL_STATUS" type="VARCHAR2(30)"/>
+            <column name="SPOUSE_NAME" type="VARCHAR2(30)"/>
+            <column name="SPOUSE_FIRST_NAME" type="VARCHAR2(30)"/>
+            <column name="SPOUSE_MIDDLE_NAME" type="VARCHAR2(30)"/>
+            <column name="SPOUSE_LAST_NAME" type="VARCHAR2(30)"/>
+            <column name="JOB_TITLE" type="VARCHAR2(30)"/>
+            <column name="ADDRESS_LINE_1" type="VARCHAR2(100)"/>
+            <column name="ADDRESS_LINE_2" type="VARCHAR2(100)"/>
+            <column name="CITY_TEXT" type="VARCHAR2(30)"/>
+            <column name="PROVINCE_DISTRICT_TEXT" type="VARCHAR2(30)"/>
+            <column name="ZIP_CODE" type="VARCHAR2(10)"/>
+            <column name="COUNTRY" type="VARCHAR2(30)"/>
+            <column name="EMAIL" type="VARCHAR2(50)"/>
+            <column name="CONTACT_NUMBER" type="VARCHAR2(25)"/>
+            <column name="LANDLINE_FAX" type="VARCHAR2(25)"/>
+            <column name="DOCUMENT_ID" type="VARCHAR2(19)"/>
+            <column name="DOCUMENT_REQUIRED" type="VARCHAR2(20)"/>
+            <column name="DOCUMENT_NAME" type="VARCHAR2(50)"/>
+            <column name="DOCUMENT_CREATED_DATE" type="DATE"/>
+            <column name="DOCUMENT_ATTACHMENT" type="CLOB"/>
+            <column name="ATTACHMENT_FILENAME" type="VARCHAR2(200)"/>
+            <column name="SOURCE_OF_WEALTH_SALARY" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_SALARY_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_ALLOWANCE" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_ALLOWANCE_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_DONATION" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_DONATION_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_PENSION" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_PENSION_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_SALESOFASSET" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_SALESOFASSET_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_WINNINGS" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_WINNINGS_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_INTEREST" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_INTEREST_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_BUSINESS" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_BUSINESS_INDUSTRY" type="VARCHAR2(100)"/>
+            <column name="SOURCE_OF_WEALTH_REMITTANCE" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_REMITTANCE_INDUSTRY" type="VARCHAR2(30)"/>
+            <column name="SOURCE_OF_WEALTH_OTHERS" type="VARCHAR2(1)"/>
+            <column name="SOURCE_OF_WEALTH_OTHERS_INDUSTRY" type="VARCHAR2(30)"/>
             <column name="RELATIONSHIP_TYPE" type="VARCHAR2(40)"/>
+            <column name="PERSONAL_REL_CUSTOMER_NUMBER" type="VARCHAR2(19)"/>
+            <column name="CUSTOMER_STATUS" type="VARCHAR2(50)"/>
+            <column name="GIS_YEAR" type="VARCHAR2(4)"/>
+            <column name="COMMERCIAL_TIN" type="VARCHAR2(20)"/>
+            <column name="COMMERCIAL_REGISTERED_DATE" type="DATE"/>
+            <column name="COMMERCIAL_COUNTRY" type="VARCHAR2(30)"/>
+            <column name="SEC_REGISTRATION_NUMBER" type="VARCHAR2(20)"/>
             <column name="BENOWNER_TYPE" type="VARCHAR2(10)"/>
             <column name="SOURCE_INFO" type="VARCHAR2(10)"/>
             <column name="BENOWNER_OWNERSHIP" type="NUMBER(5,2)"/>
@@ -140,7 +547,7 @@
                        columnNames="CUSTOMER_NUMBER, RELATED_PARTY_NUMBER, RELATED_PARTY_TYPE"/>
     </changeSet>
 
-    <!-- Account Master -->
+    <!-- Account Master (MB_ACCOUNT_MASTER) — full AccountMaster entity column set -->
     <changeSet id="001-6" author="system">
         <createTable tableName="MB_ACCOUNT_MASTER">
             <column name="ACCOUNT_NUMBER" type="VARCHAR2(50)">
@@ -171,7 +578,7 @@
         </createTable>
     </changeSet>
 
-    <!-- Customer Account Relationship -->
+    <!-- Customer Account Relationship (MB_CUSTOMER_ACCOUNT_RELATIONSHIP) — full CustomerAccountRelationship entity column set -->
     <changeSet id="001-7" author="system">
         <createTable tableName="MB_CUSTOMER_ACCOUNT_RELATIONSHIP">
             <column name="CUSTOMER_NUMBER" type="VARCHAR2(50)">

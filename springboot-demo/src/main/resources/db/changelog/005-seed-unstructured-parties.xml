@@ -8,7 +8,7 @@
          party details stored directly in MB_RELATED_PARTIES.
          These represent individuals or entities not found in any of the 4 customer tables. -->
 
-    <changeSet id="006-unstructured-1" author="system">
+    <changeSet id="005-unstructured-1" author="system">
         <!-- Retail unstructured: individual not in any customer table -->
         <insert tableName="MB_RELATED_PARTIES">
             <column name="CUSTOMER_NUMBER" value="cust_001"/>
@@ -20,7 +20,7 @@
             <column name="MIDDLE_NAME" value="M"/>
             <column name="LAST_NAME" value="Delgado"/>
             <column name="EMAIL" value="roberto.delgado@mail.com"/>
-            <column name="MOBILE_NUMBER" value="+63-917-555-0101"/>
+            <column name="CONTACT_NUMBER" value="+63-917-555-0101"/>
             <column name="TIN_ID" value="TIN-921-456-789"/>
             <column name="BIRTH_DATE" valueDate="1975-08-12"/>
             <column name="NATIONALITY" value="Filipino"/>
@@ -43,7 +43,7 @@
             <column name="FIRST_NAME" value="Lars"/>
             <column name="LAST_NAME" value="Eriksen"/>
             <column name="EMAIL" value="lars.eriksen@privat.dk"/>
-            <column name="MOBILE_NUMBER" value="+45-20-555-0202"/>
+            <column name="CONTACT_NUMBER" value="+45-20-555-0202"/>
             <column name="BIRTH_DATE" valueDate="1982-11-03"/>
             <column name="NATIONALITY" value="Danish"/>
             <column name="SEX" value="M"/>
@@ -65,7 +65,7 @@
             <column name="MIDDLE_NAME" value="A"/>
             <column name="LAST_NAME" value="Al-Rashid"/>
             <column name="EMAIL" value="fatima.rashid@email.ae"/>
-            <column name="MOBILE_NUMBER" value="+971-50-555-0303"/>
+            <column name="CONTACT_NUMBER" value="+971-50-555-0303"/>
             <column name="BIRTH_DATE" valueDate="1958-02-20"/>
             <column name="NATIONALITY" value="Emirati"/>
             <column name="SEX" value="F"/>
@@ -85,7 +85,7 @@
             <column name="FIRST_NAME" value="Yuki"/>
             <column name="LAST_NAME" value="Tanaka"/>
             <column name="EMAIL" value="yuki.tanaka@mail.jp"/>
-            <column name="MOBILE_NUMBER" value="+81-90-555-0404"/>
+            <column name="CONTACT_NUMBER" value="+81-90-555-0404"/>
             <column name="BIRTH_DATE" valueDate="2003-07-28"/>
             <column name="NATIONALITY" value="Japanese"/>
             <column name="SEX" value="F"/>
@@ -107,7 +107,7 @@
             <column name="MIDDLE_NAME" value="K"/>
             <column name="LAST_NAME" value="Menon"/>
             <column name="EMAIL" value="priya.menon@gmail.com"/>
-            <column name="MOBILE_NUMBER" value="+91-98-555-0505"/>
+            <column name="CONTACT_NUMBER" value="+91-98-555-0505"/>
             <column name="BIRTH_DATE" valueDate="1990-04-14"/>
             <column name="NATIONALITY" value="Indian"/>
             <column name="SEX" value="F"/>
@@ -121,7 +121,7 @@
         </insert>
     </changeSet>
 
-    <changeSet id="006-unstructured-2" author="system">
+    <changeSet id="005-unstructured-2" author="system">
         <!-- Commercial unstructured: company not in any customer table -->
         <insert tableName="MB_RELATED_PARTIES">
             <column name="CUSTOMER_NUMBER" value="COR_D_00001"/>
@@ -130,11 +130,10 @@
             <column name="RELATIONSHIP_TYPE" value="BRT_S"/>
             <column name="STATUS" value="ACTIVE"/>
             <column name="COMMERCIAL_NAME" value="Oceanic Supply Co. Ltd."/>
-            <column name="RP_TIN" value="TIN-880-112-233"/>
-            <column name="REGISTERED_DATE" valueDate="2018-05-20"/>
-            <column name="COUNTRY_REGISTERED" value="Singapore"/>
-            <column name="SEC_REGISTRATION" value="SEC-2018-55123"/>
-            <column name="NATURE_BUSINESS" value="Marine Logistics"/>
+            <column name="COMMERCIAL_TIN" value="TIN-880-112-233"/>
+            <column name="COMMERCIAL_REGISTERED_DATE" valueDate="2018-05-20"/>
+            <column name="COMMERCIAL_COUNTRY" value="Singapore"/>
+            <column name="SEC_REGISTRATION_NUMBER" value="SEC-2018-55123"/>
             <column name="ADDRESS_LINE_1" value="10 Anson Road #25-01"/>
             <column name="CITY_TEXT" value="Singapore"/>
             <column name="ZIP_CODE" value="079903"/>
@@ -148,11 +147,10 @@
             <column name="RELATIONSHIP_TYPE" value="BRT_C"/>
             <column name="STATUS" value="ACTIVE"/>
             <column name="COMMERCIAL_NAME" value="Greenfield Agritech GmbH"/>
-            <column name="RP_TIN" value="DE-276-445-889"/>
-            <column name="REGISTERED_DATE" valueDate="2015-09-01"/>
-            <column name="COUNTRY_REGISTERED" value="Germany"/>
-            <column name="SEC_REGISTRATION" value="HRB-78234"/>
-            <column name="NATURE_BUSINESS" value="Agricultural Technology"/>
+            <column name="COMMERCIAL_TIN" value="DE-276-445-889"/>
+            <column name="COMMERCIAL_REGISTERED_DATE" valueDate="2015-09-01"/>
+            <column name="COMMERCIAL_COUNTRY" value="Germany"/>
+            <column name="SEC_REGISTRATION_NUMBER" value="HRB-78234"/>
             <column name="ADDRESS_LINE_1" value="15 Industriestrasse"/>
             <column name="CITY_TEXT" value="Munich"/>
             <column name="ZIP_CODE" value="80339"/>
@@ -166,11 +164,10 @@
             <column name="RELATIONSHIP_TYPE" value="BRT_JV"/>
             <column name="STATUS" value="ACTIVE"/>
             <column name="COMMERCIAL_NAME" value="Atlas Mining Corp."/>
-            <column name="RP_TIN" value="AU-531-009-227"/>
-            <column name="REGISTERED_DATE" valueDate="2010-03-15"/>
-            <column name="COUNTRY_REGISTERED" value="Australia"/>
-            <column name="SEC_REGISTRATION" value="ACN-142-887-654"/>
-            <column name="NATURE_BUSINESS" value="Mining &amp; Resources"/>
+            <column name="COMMERCIAL_TIN" value="AU-531-009-227"/>
+            <column name="COMMERCIAL_REGISTERED_DATE" valueDate="2010-03-15"/>
+            <column name="COMMERCIAL_COUNTRY" value="Australia"/>
+            <column name="SEC_REGISTRATION_NUMBER" value="ACN-142-887-654"/>
             <column name="ADDRESS_LINE_1" value="88 St Georges Terrace"/>
             <column name="CITY_TEXT" value="Perth"/>
             <column name="ZIP_CODE" value="6000"/>
@@ -179,7 +176,7 @@
         </insert>
     </changeSet>
 
-    <changeSet id="006-unstructured-3" author="system">
+    <changeSet id="005-unstructured-3" author="system">
         <!-- Beneficial Owner unstructured: individual not in any customer table -->
         <insert tableName="MB_RELATED_PARTIES">
             <column name="CUSTOMER_NUMBER" value="COR_D_00002"/>
@@ -241,11 +238,10 @@
             <column name="BENOWNER_ASSOCIATION" value="Parent Company"/>
             <column name="STATUS" value="ACTIVE"/>
             <column name="COMMERCIAL_NAME" value="Nordic Holdings A/S"/>
-            <column name="RP_TIN" value="DK-291-558-33"/>
-            <column name="REGISTERED_DATE" valueDate="2005-01-10"/>
-            <column name="COUNTRY_REGISTERED" value="Denmark"/>
-            <column name="SEC_REGISTRATION" value="CVR-29155833"/>
-            <column name="NATURE_BUSINESS" value="Holding Company"/>
+            <column name="COMMERCIAL_TIN" value="DK-291-558-33"/>
+            <column name="COMMERCIAL_REGISTERED_DATE" valueDate="2005-01-10"/>
+            <column name="COMMERCIAL_COUNTRY" value="Denmark"/>
+            <column name="SEC_REGISTRATION_NUMBER" value="CVR-29155833"/>
             <column name="ADDRESS_LINE_1" value="7 Bredgade"/>
             <column name="CITY_TEXT" value="Copenhagen"/>
             <column name="ZIP_CODE" value="1260"/>
@@ -254,7 +250,7 @@
         </insert>
     </changeSet>
 
-    <changeSet id="006-unstructured-4" author="system">
+    <changeSet id="005-unstructured-4" author="system">
         <!-- Authorized Representative unstructured -->
         <insert tableName="MB_RELATED_PARTIES">
             <column name="CUSTOMER_NUMBER" value="COR_D_00004"/>
@@ -265,7 +261,7 @@
             <column name="FIRST_NAME" value="Kenji"/>
             <column name="LAST_NAME" value="Watanabe"/>
             <column name="EMAIL" value="k.watanabe@lawjp.co.jp"/>
-            <column name="MOBILE_NUMBER" value="+81-80-555-0101"/>
+            <column name="CONTACT_NUMBER" value="+81-80-555-0101"/>
             <column name="TIN_ID" value="JP-MYN-1234-5678"/>
             <column name="BIRTH_DATE" valueDate="1972-03-09"/>
             <column name="NATIONALITY" value="Japanese"/>
@@ -288,7 +284,7 @@
             <column name="MIDDLE_NAME" value="B"/>
             <column name="LAST_NAME" value="Okafor"/>
             <column name="EMAIL" value="amara.okafor@consulting.ng"/>
-            <column name="MOBILE_NUMBER" value="+234-805-555-0202"/>
+            <column name="CONTACT_NUMBER" value="+234-805-555-0202"/>
             <column name="TIN_ID" value="NG-TIN-992-887-123"/>
             <column name="BIRTH_DATE" valueDate="1988-09-22"/>
             <column name="NATIONALITY" value="Nigerian"/>
@@ -308,11 +304,10 @@
             <column name="RELATIONSHIP_TYPE" value="CPT_AUTHREP"/>
             <column name="STATUS" value="ACTIVE"/>
             <column name="COMMERCIAL_NAME" value="Clifford &amp; Associates LLP"/>
-            <column name="RP_TIN" value="UK-TIN-881-223-445"/>
-            <column name="REGISTERED_DATE" valueDate="2008-06-01"/>
-            <column name="COUNTRY_REGISTERED" value="United Kingdom"/>
-            <column name="SEC_REGISTRATION" value="OC-382194"/>
-            <column name="NATURE_BUSINESS" value="Legal Services"/>
+            <column name="COMMERCIAL_TIN" value="UK-TIN-881-223-445"/>
+            <column name="COMMERCIAL_REGISTERED_DATE" valueDate="2008-06-01"/>
+            <column name="COMMERCIAL_COUNTRY" value="United Kingdom"/>
+            <column name="SEC_REGISTRATION_NUMBER" value="OC-382194"/>
             <column name="ADDRESS_LINE_1" value="10 Fleet Street"/>
             <column name="CITY_TEXT" value="London"/>
             <column name="ZIP_CODE" value="EC4Y 1AU"/>

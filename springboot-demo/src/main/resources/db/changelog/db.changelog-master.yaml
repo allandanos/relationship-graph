@@ -8,6 +8,4 @@ databaseChangeLog:
   - include:
       file: db/changelog/004-add-indexes.xml
   - include:
-      file: db/changelog/005-add-related-party-details.xml
-  - include:
-      file: db/changelog/006-seed-unstructured-parties.xml
+      file: db/changelog/005-seed-unstructured-parties.xml

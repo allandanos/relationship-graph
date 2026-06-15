@@ -90,7 +90,7 @@
             <column name="COUNTRY_REGISTERED" type="STRING"/>
             <column name="SEC_REGISTRATION" type="STRING"/>
             <column name="NATURE_BUSINESS" type="STRING"/>
-            <column name="STATUS" type="STRING"/>
+            <column name="CUSTOMER_STATUS" type="STRING"/>
             <column name="CREATED_DATE" type="DATE"/>
         </loadData>
     </changeSet>
