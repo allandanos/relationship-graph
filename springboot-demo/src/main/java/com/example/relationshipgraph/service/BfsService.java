@@ -137,7 +137,7 @@ public class BfsService {
 
         // Forward count: customerNumber -> neighbors
         String forwardSql = "SELECT CUSTOMER_NUMBER, COUNT(*) FROM " + schemaPrefix
-                + "MB_RELATED_PARTIES WHERE STATUS = 'ACTIVE' AND CUSTOMER_NUMBER IN (:ids)" + typeFilter
+                + "MB_RELATED_PARTIES WHERE (STATUS IS NULL OR STATUS = 'ACTIVE') AND CUSTOMER_NUMBER IN (:ids)" + typeFilter
                 + " GROUP BY CUSTOMER_NUMBER";
         namedTemplate.query(forwardSql, params, rs -> {
             counts.merge(rs.getString(1), rs.getInt(2), Integer::sum);
@@ -145,7 +145,7 @@ public class BfsService {
 
         // Reverse count: relatedPartyNumber -> neighbors
         String reverseSql = "SELECT RELATED_PARTY_NUMBER, COUNT(*) FROM " + schemaPrefix
-                + "MB_RELATED_PARTIES WHERE STATUS = 'ACTIVE' AND RELATED_PARTY_NUMBER IN (:ids)" + typeFilter
+                + "MB_RELATED_PARTIES WHERE (STATUS IS NULL OR STATUS = 'ACTIVE') AND RELATED_PARTY_NUMBER IN (:ids)" + typeFilter
                 + " GROUP BY RELATED_PARTY_NUMBER";
         namedTemplate.query(reverseSql, params, rs -> {
             counts.merge(rs.getString(1), rs.getInt(2), Integer::sum);
@@ -159,10 +159,13 @@ public class BfsService {
                 + schemaPrefix + "MB_CUSTOMER_ACCOUNT_RELATIONSHIP car1 JOIN "
                 + schemaPrefix + "MB_CUSTOMER_ACCOUNT_RELATIONSHIP car2"
                 + " ON car1.ACCOUNT_NUMBER = car2.ACCOUNT_NUMBER"
+                + " JOIN " + schemaPrefix + "MB_ACCOUNT_MASTER am"
+                + " ON am.ACCOUNT_NUMBER = car1.ACCOUNT_NUMBER"
                 + " WHERE car1.CUSTOMER_NUMBER IN (:ids)"
-                + " AND car1.JOIN_HOLDER_TYPE IS NOT NULL AND car1.STATUS = 'ACTIVE'"
-                + " AND car2.JOIN_HOLDER_TYPE IS NOT NULL AND car2.STATUS = 'ACTIVE'"
+                + " AND car1.JOIN_HOLDER_TYPE IS NOT NULL AND (car1.STATUS IS NULL OR car1.STATUS = 'ACTIVE')"
+                + " AND car2.JOIN_HOLDER_TYPE IS NOT NULL AND (car2.STATUS IS NULL OR car2.STATUS = 'ACTIVE')"
                 + " AND car2.CUSTOMER_NUMBER <> car1.CUSTOMER_NUMBER"
+                + " AND am.ACCOUNT_STATUS NOT IN ('ACCSTATCLOSED', 'ACCTSTATCLOSED')"
                 + " GROUP BY car1.CUSTOMER_NUMBER";
 
         namedTemplate.query(sql, params, rs -> {
@@ -201,7 +204,7 @@ public class BfsService {
 
         // Forward: customerNumber → relatedPartyNumber
         String forwardSql = "SELECT CUSTOMER_NUMBER, RELATED_PARTY_NUMBER FROM " + schemaPrefix
-                + "MB_RELATED_PARTIES WHERE STATUS = 'ACTIVE' AND CUSTOMER_NUMBER IN (:ids)" + typeFilter;
+                + "MB_RELATED_PARTIES WHERE (STATUS IS NULL OR STATUS = 'ACTIVE') AND CUSTOMER_NUMBER IN (:ids)" + typeFilter;
         log.debug("Forward SQL for batch {}: {}", batch, forwardSql);
         namedTemplate.query(forwardSql, params, rs -> {
             adjacency.computeIfAbsent(rs.getString(1), k -> new ArrayList<>()).add(rs.getString(2));
@@ -209,7 +212,7 @@ public class BfsService {
 
         // Reverse: relatedPartyNumber → customerNumber
         String reverseSql = "SELECT RELATED_PARTY_NUMBER, CUSTOMER_NUMBER FROM " + schemaPrefix
-                + "MB_RELATED_PARTIES WHERE STATUS = 'ACTIVE' AND RELATED_PARTY_NUMBER IN (:ids)" + typeFilter;
+                + "MB_RELATED_PARTIES WHERE (STATUS IS NULL OR STATUS = 'ACTIVE') AND RELATED_PARTY_NUMBER IN (:ids)" + typeFilter;
         log.debug("Reverse SQL for batch {}: {}", batch, reverseSql);
         namedTemplate.query(reverseSql, params, rs -> {
             adjacency.computeIfAbsent(rs.getString(1), k -> new ArrayList<>()).add(rs.getString(2));
@@ -227,10 +230,13 @@ public class BfsService {
                     + schemaPrefix + "MB_CUSTOMER_ACCOUNT_RELATIONSHIP car1 JOIN "
                     + schemaPrefix + "MB_CUSTOMER_ACCOUNT_RELATIONSHIP car2"
                     + " ON car1.ACCOUNT_NUMBER = car2.ACCOUNT_NUMBER"
+                    + " JOIN " + schemaPrefix + "MB_ACCOUNT_MASTER am"
+                    + " ON am.ACCOUNT_NUMBER = car1.ACCOUNT_NUMBER"
                     + " WHERE car1.CUSTOMER_NUMBER IN (:ids)"
-                    + " AND car1.JOIN_HOLDER_TYPE IS NOT NULL AND car1.STATUS = 'ACTIVE'"
-                    + " AND car2.JOIN_HOLDER_TYPE IS NOT NULL AND car2.STATUS = 'ACTIVE'"
-                    + " AND car2.CUSTOMER_NUMBER <> car1.CUSTOMER_NUMBER";
+                    + " AND car1.JOIN_HOLDER_TYPE IS NOT NULL AND (car1.STATUS IS NULL OR car1.STATUS = 'ACTIVE')"
+                    + " AND car2.JOIN_HOLDER_TYPE IS NOT NULL AND (car2.STATUS IS NULL OR car2.STATUS = 'ACTIVE')"
+                    + " AND car2.CUSTOMER_NUMBER <> car1.CUSTOMER_NUMBER"
+                    + " AND am.ACCOUNT_STATUS NOT IN ('ACCSTATCLOSED', 'ACCTSTATCLOSED')";
 
             namedTemplate.query(sql, params, rs -> {
                 adjacency.computeIfAbsent(rs.getString(1), k -> new ArrayList<>()).add(rs.getString(2));
