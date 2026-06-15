@@ -1,4 +1,4 @@
-import { Routes, Route, useSearchParams } from "react-router-dom";
+import { Routes, Route, useSearchParams, useLocation } from "react-router-dom";
 import { GraphDataProvider } from "./context/GraphDataContext";
 import RelationshipGraph from "./components/graph/RelationshipGraph";
 import RelationshipTable from "./components/table/RelationshipTable";
@@ -13,13 +13,17 @@ function TableRoute() {
 
 export default function App() {
   const [searchParams] = useSearchParams();
+  const location = useLocation();
   const rootCustomer = searchParams.get("root") || "cust_001";
+  const mode = location.pathname.startsWith("/rest") ? "rest" : "stream";
 
   return (
-    <GraphDataProvider rootCustomer={rootCustomer}>
+    <GraphDataProvider key={mode} rootCustomer={rootCustomer} mode={mode}>
       <Routes>
         <Route path="/" element={<GraphRoute />} />
         <Route path="/table" element={<TableRoute />} />
+        <Route path="/rest" element={<GraphRoute />} />
+        <Route path="/rest/table" element={<TableRoute />} />
       </Routes>
     </GraphDataProvider>
   );

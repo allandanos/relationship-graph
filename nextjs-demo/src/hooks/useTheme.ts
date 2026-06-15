@@ -3,15 +3,21 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import type { ThemeMode } from "@/types/graph";
 
+const DEFAULT_THEME: ThemeMode = "dark";
+
 function getStoredTheme(): ThemeMode {
-  if (typeof window === "undefined") return "dark";
+  if (typeof window === "undefined") return DEFAULT_THEME;
   const stored = localStorage.getItem("graph-theme");
-  return stored === "light" || stored === "dark" ? stored : "dark";
+  return stored === "light" || stored === "dark" ? stored : DEFAULT_THEME;
 }
 
 export function useTheme() {
-  const [theme, setThemeState] = useState<ThemeMode>(getStoredTheme);
+  const [theme, setThemeState] = useState<ThemeMode>(DEFAULT_THEME);
   const selfId = useRef(Symbol());
+
+  useEffect(() => {
+    setThemeState(getStoredTheme());
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);

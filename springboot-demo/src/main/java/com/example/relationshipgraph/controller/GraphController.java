@@ -26,7 +26,7 @@ public class GraphController {
     @GetMapping("/graph")
     public ResponseEntity<GraphResponse> getGraph(
             @RequestParam String rootCustomer,
-            @RequestParam(defaultValue = "5") int maxDegree,
+            @RequestParam(defaultValue = "1") int maxDegree,
             @RequestParam(required = false) Set<String> linkTypes) {
 
         GraphPageRequest request = GraphPageRequest.builder()
@@ -50,7 +50,7 @@ public class GraphController {
     @GetMapping(value = "/graph/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public SseEmitter streamGraph(
             @RequestParam String rootCustomer,
-            @RequestParam(defaultValue = "5") int maxDegree,
+            @RequestParam(defaultValue = "1") int maxDegree,
             @RequestParam(required = false) Set<String> linkTypes) {
 
         SseEmitter emitter = new SseEmitter(300_000L);

@@ -320,13 +320,14 @@ public class GraphService {
         }
         if (linkTypes.contains("CPT_BENOWNER")) result.add(CounterPartyType.CPT_BENOWNER);
         Set<String> persrelSubtypes = new HashSet<>(Arrays.asList(
-                "RT-PER", "RT-BUSASSOC", "RT-ATTORNEY", "RT-CHILD",
+                "RT-PER", "RT-CHILD",
                 "RT-GUARDIAN", "RT-PARENT", "RT-PARTNER", "RT-RELATIVE",
                 "RT-SPOUSE", "RT-WARD"));
         for (String subtype : persrelSubtypes) {
             if (linkTypes.contains(subtype)) result.add(CounterPartyType.CPT_PERSREL);
         }
         if (linkTypes.contains("CPT_BIZREL")
+                || linkTypes.contains("RT-BUSASSOC") || linkTypes.contains("RT-ATTORNEY")
                 || linkTypes.contains("BRT_C") || linkTypes.contains("BRT_S")
                 || linkTypes.contains("BRT_JV")) {
             result.add(CounterPartyType.CPT_BIZREL);
@@ -690,6 +691,9 @@ public class GraphService {
             case "CPT_PERSREL":
                 return "CPT_PERSREL";
             case "CPT_BIZREL":
+                return "CPT_BIZREL";
+            case "RT-BUSASSOC":
+            case "RT-ATTORNEY":
                 return "CPT_BIZREL";
             case "JOINT_HOLDER_OR":
             case "JOINT_HOLDER_AND":

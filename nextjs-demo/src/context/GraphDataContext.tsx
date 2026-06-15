@@ -33,15 +33,17 @@ const GraphDataContext = createContext<GraphDataContextType | null>(null);
 
 export function GraphDataProvider({
   rootCustomer,
+  mode = "stream",
   children,
 }: {
   rootCustomer: string;
+  mode?: "stream" | "rest";
   children: ReactNode;
 }) {
   const [loadTypes, setLoadTypes] = useState<Set<string>>(
     () => new Set(["CPT_PERSREL"])
   );
-  const graphData = useGraphData({ rootCustomer, linkTypes: loadTypes });
+  const graphData = useGraphData({ rootCustomer, linkTypes: loadTypes, mode });
   const [expandedNodeIds, setExpandedNodeIds] = useState<Set<string>>(
     () => new Set()
   );

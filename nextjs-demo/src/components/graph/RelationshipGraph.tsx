@@ -7,6 +7,7 @@ import type {
   CustomerNode,
   CustomerType,
   RelationshipType,
+  RelationshipLink,
   ThemeMode,
 } from "@/types/graph";
 import { useGraphDataContext } from "@/context/GraphDataContext";
@@ -155,6 +156,7 @@ export default function RelationshipGraph() {
     }
     // Expanded node children: capped by pages
     for (const expandedId of expandedNodeIds) {
+      visible.add(expandedId);
       const allChildren = childrenOf.get(expandedId) ?? [];
       const pages = nodeSiblingPages.get(expandedId) ?? 1;
       const cap = pages * MAX_SIBLINGS;
@@ -198,22 +200,32 @@ export default function RelationshipGraph() {
   }, [childrenOf, visibleNodeIds, expandedNodeIds, nodeSiblingPages, rootCustomer, graph]);
 
   const allNodes = payload?.nodes ?? [];
-  const allLinks = payload?.links ?? [];
 
-  // Filter nodes/links by expand/collapse visibility
+  // Filter nodes by expand/collapse visibility
   const visibleNodes = useMemo(
     () => allNodes.filter((n) => visibleNodeIds.has(n.id)),
     [allNodes, visibleNodeIds]
   );
-  const visibleLinks = useMemo(
-    () =>
-      allLinks.filter((l) => {
-        const src = typeof l.source === "string" ? l.source : l.source;
-        const tgt = typeof l.target === "string" ? l.target : l.target;
-        return visibleNodeIds.has(src) && visibleNodeIds.has(tgt);
-      }),
-    [allLinks, visibleNodeIds]
-  );
+
+  // Derive visible links from the graphology graph (single source of truth for edges).
+  // payload.links loses duplicate links during expand merges, but the graph retains all edges.
+  const visibleLinks = useMemo(() => {
+    if (!graph) return [];
+    const result: RelationshipLink[] = [];
+    graph.forEachEdge((_edge, attrs, source, target) => {
+      if (visibleNodeIds.has(source) && visibleNodeIds.has(target)) {
+        result.push({
+          source,
+          target,
+          type: (attrs.type as string) ?? "",
+          strength: (attrs.strength as number) ?? 0.5,
+          since: attrs.since as string | undefined,
+          metadata: attrs.metadata as Record<string, string> | undefined,
+        });
+      }
+    });
+    return result;
+  }, [graph, visibleNodeIds, graphEpoch]);
 
   // Relationship type filter — visual hiding via filteredLinkPairs
   const filteredLinkPairs = useMemo(() => {
@@ -524,7 +536,8 @@ export default function RelationshipGraph() {
         onShowLabelsChange={setShowLabels}
         activeTypes={initialized}
         onActiveTypesChange={setActiveTypes}
-        totalNodes={payload?.meta?.totalNodes ?? 0}
+        totalNodes={graph?.order ?? 0}
+        totalLinks={graph?.size ?? 0}
         visibleNodes={visibleNodes.length}
         visibleLinks={visibleLinks.length}
         searchQuery={query}

@@ -15,6 +15,7 @@ interface GraphControlsProps {
   activeTypes: Set<string>;
   onActiveTypesChange: (types: Set<string>) => void;
   totalNodes: number;
+  totalLinks: number;
   visibleNodes: number;
   visibleLinks: number;
   searchQuery: string;
@@ -35,6 +36,7 @@ export default function GraphControls({
   activeTypes,
   onActiveTypesChange,
   totalNodes,
+  totalLinks,
   visibleNodes,
   visibleLinks,
   searchQuery,
@@ -265,7 +267,7 @@ export default function GraphControls({
           {visibleNodes} / {totalNodes} nodes
         </span>
         <span style={{ opacity: 0.4 }}>|</span>
-        <span>{visibleLinks} links</span>
+        <span>{visibleLinks} / {totalLinks} links</span>
       </div>
 
       {/* Relationship type filter */}

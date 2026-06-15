@@ -2,12 +2,13 @@
 
 import { useState, useEffect } from "react";
 
+const DEFAULT_WIDTH = 1024;
+
 export function useBreakpoint() {
-  const [width, setWidth] = useState<number>(
-    typeof window !== "undefined" ? window.innerWidth : 1024
-  );
+  const [width, setWidth] = useState<number>(DEFAULT_WIDTH);
 
   useEffect(() => {
+    setWidth(window.innerWidth);
     const handleResize = () => setWidth(window.innerWidth);
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
