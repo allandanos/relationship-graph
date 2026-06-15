@@ -1,5 +1,6 @@
 package com.example.relationshipgraph.model.entity;
 
+import com.example.relationshipgraph.model.converter.CustomerTypeConverter;
 import com.example.relationshipgraph.model.enums.CustomerType;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -28,7 +29,7 @@ public class CustomerAccountRelationship extends BaseAuditEntity {
     private String accountNumber;
 
     @Column(name = "CUSTOMER_TYPE", length = 50)
-    @Enumerated(EnumType.STRING)
+    @Convert(converter = CustomerTypeConverter.class)
     private CustomerType customerType;
 
     @Column(name = "JOIN_HOLDER_TYPE", length = 30)

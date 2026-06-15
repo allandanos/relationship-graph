@@ -443,10 +443,10 @@ public class GraphService {
                         .type("commercial")
                         .tags(Collections.<String>emptyList())
                         .metadata(buildCommercialMetadata(
-                                unstructured.getRpTin(), unstructured.getRegisteredDate(),
-                                unstructured.getCountryRegistered(), unstructured.getSecRegistration(),
-                                unstructured.getNatureBusiness(), null,
-                                null, unstructured.getCreatedDate()))
+                                unstructured.getCommercialTin(), unstructured.getCommercialRegisteredDate(),
+                                unstructured.getCommercialCountry(), unstructured.getSecRegistrationNumber(),
+                                null, null,
+                                unstructured.getCustomerStatus(), unstructured.getCreatedDate()))
                         .build();
             }
             return NodeDTO.builder()
@@ -457,7 +457,7 @@ public class GraphService {
                     .type("retail")
                     .tags(Collections.<String>emptyList())
                     .metadata(buildRetailMetadata(
-                            unstructured.getMobileNumber(), unstructured.getTinId(),
+                            unstructured.getContactNumber(), unstructured.getTinId(),
                             unstructured.getBirthDate(), unstructured.getNationality(),
                             unstructured.getSex(), unstructured.getCivilStatus(),
                             unstructured.getJobTitle(), null,
