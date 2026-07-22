@@ -82,6 +82,65 @@ Frontend demos share the same core — graphology for graph algorithms, react-fo
 }
 ```
 
+## Graph Build & Interaction Logic
+
+The graph builds up **incrementally** — it never loads the whole network at once. The first load fetches only the root's immediate (degree-1) neighbors for one relationship type; deeper levels and other types are pulled in as you interact. This logic is identical whether you run against the live backend (SSE/REST) or the standalone IndexedDB simulator.
+
+### State that drives it
+
+- **`activeTypes`** — the relationship types currently checked in the filter UI (the checkbox state).
+- **`loadTypes`** — the types used for the *initial* load. It is always `{ CPT_PERSREL }` (reset on every root change) and never grows — additional types are layered in via expand merges, not by re-running the initial query.
+- **`expandedNodeIds`** — the set of nodes the user has expanded (their children are fetched and visible).
+
+### Initial load
+
+- Query: `linkTypes={ CPT_PERSREL }`, `maxDegree=1`.
+- Returns the root + its degree-1 Personal-Relationship neighbors. Each neighbor carries a `neighborCount` hint (how many more neighbors it has) so the UI can show a "+N" expand badge without pre-fetching deeper levels.
+
+### Toggle a filter type ON (e.g. add *Beneficial Owner*)
+
+- An incremental effect computes `addedTypes` = the types **newly** checked (the diff vs. the previous active set).
+- It issues a degree-1 fetch for **only `addedTypes`** — once for the **root**, then once for **every currently-expanded node**:
+  - `expandNode(root, addedTypes)`
+  - `expandNode(expandedNode, addedTypes)` … for each expanded node
+- Each result is **merged** into the existing graph (duplicate nodes/edges skipped). So yes — toggling a type on iterates a fetch over the root plus all expanded nodes, scoped to the newly-added type only.
+
+### Toggle a filter type OFF
+
+- **No fetch.** The incremental effect detects no newly-added types and returns early.
+- Links of the unchecked type are **visually hidden** (rendered dim/transparent via `filteredLinkPairs`) — the underlying nodes/edges stay in the graph. This keeps the force simulation stable and makes re-toggling instant.
+
+### Click a node's badge → Expand
+
+- Fires `expandNode(node, activeTypes)` — i.e. `linkTypes` = the **full currently-active set** (all checked types), `maxDegree=1`.
+- That node's degree-1 neighbors (for all active types) are fetched and merged in. A node is fetched at most once (a guard prevents duplicate fetches).
+- **"+N" indicator behavior:**
+  - *Before expand:* `+N` = the node's `neighborCount` hint minus its already-visible neighbors (signals "expandable").
+  - *After expand:* `+N` = its fetched children count minus the 20-per-page cap (paging).
+  - When all children are paged through (`+N` reaches 0), the next badge click **collapses** instead.
+
+### Click "+N" → Show more
+
+- Reveals the next 20 children (increments a page counter). **No fetch** — the children are already in the graph; only visibility changes.
+
+### Click → Collapse
+
+- Only available once a node's overflow is exhausted. Removes the node (and its descendants, and their page counters) from the expanded set.
+- **No fetch, no data removal** — descendants simply become invisible. The graph data is retained so re-expanding is instant. The root can never be collapsed (only paged).
+
+### Quick reference
+
+| Action | `linkTypes` passed | Fetches? | Iterates over expanded nodes? |
+|---|---|---|---|
+| Initial load | `{ CPT_PERSREL }` | Yes (`maxDegree=1`) | — |
+| Filter ON | `addedTypes` (diff only) | Yes, per node | Root + all expanded |
+| Filter OFF | — | No (visual hide) | — |
+| Expand node | full `activeTypes` | Yes (once per node) | — |
+| Show more (+N) | — | No (page reveal) | — |
+| Collapse | — | No (visibility only) | — |
+
+> Clicking a node **body** (not the badge) only *selects* it — highlights the shortest path from root and its direct neighbors. It does not fetch or expand.
+
 ## Tech Stack
 
 ### Frontend

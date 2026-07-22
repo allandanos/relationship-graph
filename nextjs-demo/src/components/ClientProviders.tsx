@@ -7,7 +7,7 @@ import { GraphDataProvider } from "@/context/GraphDataContext";
 function GraphProviderInner({ children }: { children: ReactNode }) {
   const searchParams = useSearchParams();
   const pathname = usePathname();
-  const rootCustomer = searchParams.get("root") || "cust_001";
+  const rootCustomer = searchParams.get("root") || "HUB_0500";
   const mode = pathname?.startsWith("/rest") ? "rest" : "stream";
 
   return (

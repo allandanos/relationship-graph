@@ -14,7 +14,7 @@ function TableRoute() {
 export default function App() {
   const [searchParams] = useSearchParams();
   const location = useLocation();
-  const rootCustomer = searchParams.get("root") || "cust_001";
+  const rootCustomer = searchParams.get("root") || "HUB_0500";
   const mode = location.pathname.startsWith("/rest") ? "rest" : "stream";
 
   return (

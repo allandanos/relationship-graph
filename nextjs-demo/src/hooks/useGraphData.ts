@@ -1,4 +1,3 @@
-"use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import Graph from "graphology";
@@ -10,9 +9,11 @@ import type {
   StreamNodesEvent,
   StreamLinksEvent,
 } from "@/types/graph";
+import { simulateGraph } from "@/lib/staticGraph";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "";
-const DEFAULT_ROOT = "cust_001";
+const STATIC = !API_URL;
+const DEFAULT_ROOT = "HUB_0500";
 const EXPAND_DEGREE = 1;
 
 export interface GraphPageParams {
@@ -59,6 +60,98 @@ export function useGraphData(params: GraphPageParams) {
     maxDepth: 0,
   });
 
+  // Build the graphology graph from a full payload (REST + static initial).
+  const applyInitial = useCallback((data: GraphPayload) => {
+    const g = new Graph({ multi: false, type: "undirected" });
+    const degMap = new Map<string, number>();
+    for (const node of data.nodes) {
+      try {
+        g.addNode(node.id, { ...node });
+      } catch {
+        // Skip duplicate nodes
+      }
+      if (node.degree != null) degMap.set(node.id, node.degree);
+    }
+    for (const link of data.links) {
+      const src = typeof link.source === "string" ? link.source : (link.source as string);
+      const tgt = typeof link.target === "string" ? link.target : (link.target as string);
+      if (!g.hasNode(src) || !g.hasNode(tgt)) continue;
+      try {
+        g.addUndirectedEdge(src, tgt, { ...link });
+      } catch {
+        // Skip duplicate edges
+      }
+    }
+
+    const totalNodes = data.meta?.totalNodes ?? data.nodes.length;
+    const totalLinks = data.meta?.totalLinks ?? data.links.length;
+    const maxDepth = data.meta?.maxDepth ?? 0;
+
+    graphRef.current = g;
+    nodesRef.current = data.nodes;
+    linksRef.current = data.links;
+    degreesRef.current = degMap;
+    statsRef.current = {
+      totalNodes,
+      totalLinks,
+      receivedNodes: data.nodes.length,
+      receivedLinks: data.links.length,
+      currentDegree: maxDepth,
+      maxDepth,
+    };
+
+    setPayload(data);
+    setGraph(g);
+    setDegrees(new Map(degMap));
+    setLoading(false);
+    setStreaming(false);
+    setGraphEpoch(1);
+    setStreamStats({ ...statsRef.current });
+  }, []);
+
+  // Merge a payload into the existing graph (REST + static expand).
+  const applyExpand = useCallback((data: GraphPayload) => {
+    const g = graphRef.current;
+    if (!g) return;
+
+    const existingIds = new Set(nodesRef.current.map((n) => n.id));
+    const newNodes: CustomerNode[] = [];
+
+    for (const node of data.nodes) {
+      try {
+        g.addNode(node.id, { ...node });
+      } catch {
+        if (node.neighborCount != null) {
+          g.mergeNodeAttributes(node.id, { neighborCount: node.neighborCount });
+        }
+      }
+      if (!existingIds.has(node.id)) {
+        newNodes.push(node);
+      }
+    }
+
+    const newLinks: RelationshipLink[] = [];
+    for (const link of data.links) {
+      const src = typeof link.source === "string" ? link.source : (link.source as string);
+      const tgt = typeof link.target === "string" ? link.target : (link.target as string);
+      if (!g.hasNode(src) || !g.hasNode(tgt)) continue;
+      try {
+        g.addUndirectedEdge(src, tgt, { ...link });
+        newLinks.push(link);
+      } catch {
+        // Skip duplicate edges
+      }
+    }
+
+    nodesRef.current = [...nodesRef.current, ...newNodes];
+    linksRef.current = [...linksRef.current, ...newLinks];
+    setGraphEpoch((v) => v + 1);
+    setPayload((prev) =>
+      prev ? { ...prev, nodes: [...nodesRef.current], links: [...linksRef.current] } : prev
+    );
+    setStreaming(false);
+  }, []);
+
   useEffect(() => {
     setLoading(true);
     setError(null);
@@ -80,20 +173,18 @@ export function useGraphData(params: GraphPageParams) {
       maxDepth: 0,
     };
 
-    // Static file fallback: no streaming
-    if (!API_URL) {
-      fetch("/sample-data.json")
-        .then((res) => {
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          return res.json();
-        })
-        .then((data: GraphPayload) => {
-          setPayload(data);
+    // Static (standalone, no backend): slice the captured HUB_0500 snapshot.
+    if (STATIC) {
+      setStreaming(true);
+      simulateGraph(rootCustomer, EXPAND_DEGREE, linkTypes, {
+        mode,
+        operation: "initial",
+      })
+        .then(applyInitial)
+        .catch((err: unknown) => {
+          setError(err instanceof Error ? err.message : "Failed to load graph snapshot");
           setLoading(false);
-        })
-        .catch((err) => {
-          setError(err.message);
-          setLoading(false);
+          setStreaming(false);
         });
       return;
     }
@@ -115,53 +206,7 @@ export function useGraphData(params: GraphPageParams) {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return res.json();
         })
-        .then((data: GraphPayload) => {
-          const g = new Graph({ multi: false, type: "undirected" });
-          const degMap = new Map<string, number>();
-          for (const node of data.nodes) {
-            try {
-              g.addNode(node.id, { ...node });
-            } catch {
-              // Skip duplicate nodes
-            }
-            if (node.degree != null) degMap.set(node.id, node.degree);
-          }
-          for (const link of data.links) {
-            const src = typeof link.source === "string" ? link.source : (link.source as string);
-            const tgt = typeof link.target === "string" ? link.target : (link.target as string);
-            if (!g.hasNode(src) || !g.hasNode(tgt)) continue;
-            try {
-              g.addUndirectedEdge(src, tgt, { ...link });
-            } catch {
-              // Skip duplicate edges
-            }
-          }
-
-          const totalNodes = data.meta?.totalNodes ?? data.nodes.length;
-          const totalLinks = data.meta?.totalLinks ?? data.links.length;
-          const maxDepth = data.meta?.maxDepth ?? 0;
-
-          graphRef.current = g;
-          nodesRef.current = data.nodes;
-          linksRef.current = data.links;
-          degreesRef.current = degMap;
-          statsRef.current = {
-            totalNodes,
-            totalLinks,
-            receivedNodes: data.nodes.length,
-            receivedLinks: data.links.length,
-            currentDegree: maxDepth,
-            maxDepth,
-          };
-
-          setPayload(data);
-          setGraph(g);
-          setDegrees(new Map(degMap));
-          setLoading(false);
-          setStreaming(false);
-          setGraphEpoch(1);
-          setStreamStats({ ...statsRef.current });
-        })
+        .then((data: GraphPayload) => applyInitial(data))
         .catch((err) => {
           setError(err.message);
           setLoading(false);
@@ -294,11 +339,25 @@ export function useGraphData(params: GraphPageParams) {
     return () => {
       es.close();
     };
-  }, [rootCustomer, linkTypesKey, mode]);
+  }, [rootCustomer, linkTypesKey, mode, applyInitial]);
 
   const expandNode = useCallback(
     (nodeId: string, expandLinkTypes?: Set<string>) => {
-      if (!API_URL || !graphRef.current) return;
+      if (!graphRef.current) return;
+
+      // Static (standalone) mode: slice the snapshot from this node.
+      if (STATIC) {
+        setStreaming(true);
+        simulateGraph(nodeId, EXPAND_DEGREE, expandLinkTypes, {
+          mode,
+          operation: "expand",
+        })
+          .then(applyExpand)
+          .catch(() => {
+            setStreaming(false);
+          });
+        return;
+      }
 
       const sp = new URLSearchParams();
       sp.set("rootCustomer", nodeId);
@@ -316,47 +375,7 @@ export function useGraphData(params: GraphPageParams) {
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             return res.json();
           })
-          .then((data: GraphPayload) => {
-            const g = graphRef.current;
-            if (!g) return;
-
-            const existingIds = new Set(nodesRef.current.map((n) => n.id));
-            const newNodes: CustomerNode[] = [];
-
-            for (const node of data.nodes) {
-              try {
-                g.addNode(node.id, { ...node });
-              } catch {
-                if (node.neighborCount != null) {
-                  g.mergeNodeAttributes(node.id, { neighborCount: node.neighborCount });
-                }
-              }
-              if (!existingIds.has(node.id)) {
-                newNodes.push(node);
-              }
-            }
-
-            const newLinks: RelationshipLink[] = [];
-            for (const link of data.links) {
-              const src = typeof link.source === "string" ? link.source : (link.source as string);
-              const tgt = typeof link.target === "string" ? link.target : (link.target as string);
-              if (!g.hasNode(src) || !g.hasNode(tgt)) continue;
-              try {
-                g.addUndirectedEdge(src, tgt, { ...link });
-                newLinks.push(link);
-              } catch {
-                // Skip duplicate edges
-              }
-            }
-
-            nodesRef.current = [...nodesRef.current, ...newNodes];
-            linksRef.current = [...linksRef.current, ...newLinks];
-            setGraphEpoch((v) => v + 1);
-            setPayload((prev) =>
-              prev ? { ...prev, nodes: [...nodesRef.current], links: [...linksRef.current] } : prev
-            );
-            setStreaming(false);
-          })
+          .then((data: GraphPayload) => applyExpand(data))
           .catch(() => {
             setStreaming(false);
           });
@@ -437,7 +456,7 @@ export function useGraphData(params: GraphPageParams) {
         es.close();
       };
     },
-    [mode]
+    [mode, applyExpand]
   );
 
   const getNodeDegree = useCallback(
